@@ -1,0 +1,8 @@
+(footprint "CR2032_3034TR" (layer "F.Cu")  (attr smd)
+(fp_text reference "REF**" (at 0 -1 0) (layer "F.Fab") hide (effects (font (size .7 .7) (thickness .11))))
+(fp_text value "CR2032_3034TR" (at 0 1 0) (layer "F.Fab") hide (effects (font (size .7 .7) (thickness .11))))
+(pad "1" smd rect (at 0.0000 -10.9850 0) (size 5.8 1.8) (layers "F.Cu" "F.Mask" "F.Paste") )
+(pad "2" smd rect (at 0.0000 0.0000 0) (size 5 5) (layers "F.Cu" "F.Mask" ) )
+(pad "3" smd rect (at 0.0000 10.9850 0) (size 5.8 1.8) (layers "F.Cu" "F.Mask" "F.Paste") )
+(fp_rect (start -8.06 -10.605) (end 8.06 10.605) (stroke (width .1) (type default)) (fill none) (layer "F.Fab"))
+(fp_poly (pts (xy -3.2 -12.08) (xy 3.2 -12.08) (xy 3.2 -10.95) (xy 8.35 -10.95) (xy 8.35 -6.5) (xy 10.35 -4) (xy 10.35 4) (xy 8.35 6.5) (xy 8.35 10.95) (xy 3.2 10.95) (xy 3.2 12.08) (xy -3.2 12.08) (xy -3.2 10.95) (xy -8.35 10.95) (xy -8.35 6.5) (xy -10.35 4) (xy -10.35 -4) (xy -8.35 -6.5) (xy -8.35 -10.95) (xy -3.2 -10.95))(stroke(width .05)(type default))(fill none)(layer "F.CrtYd")))
