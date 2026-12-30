@@ -1,3 +1,5 @@
+**[Rev R ・ 50 Ωで−800 mV目標、2.5 V LDO、31.15 × 25.5 mm](pulser-417/rev-r/)**
+
 **[Rev K ・ 立ち下がりの振れを抑えたPMT模擬パルサー](pulser-417/rev-k/)**
 
 **[Rev J ・ 側面電源スイッチ、CR2032、横付けSMA / LEMO 00](pulser-417/rev-j/)**
