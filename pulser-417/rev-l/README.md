@@ -4,7 +4,7 @@
 
 ![部品面を裏返した状態](docs/bottom.png)
 
-[パッド位置・直径 mm](docs/probes.csv)（この向きの左上原点、右と下が正）・[回路図](docs/circuit.pdf)・[KiCad共通版](docs/PP417-L-KiCad.zip)・[KiCad SMA専用](jlcpcba/SMA-only-KiCad.zip)・[M2ケース](../rev-k/nuts/)
+[パッド位置・直径 mm](docs/probes.csv)（この向きの左上原点、右と下が正）・[回路図](docs/circuit.pdf)・[KiCad共通版](docs/PP417-L-KiCad.zip)・[KiCad SMA専用](jlcpcba/SMA-only-KiCad.zip)・[小型M2ケース・LEMO干渉確認](compact/)・[従来のM2ケース](../rev-k/nuts/)
 
 ## 到着時の確認
 
