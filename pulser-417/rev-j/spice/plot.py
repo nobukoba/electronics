@@ -1,0 +1,32 @@
+from PIL import Image,ImageFont,ImageDraw
+from pathlib import Path
+import numpy as np
+root=Path(__file__).resolve().parent
+x,g,a,b=np.loadtxt(root/'profiles.csv',delimiter=',',skiprows=1).T
+im=Image.new('RGB',(2160,1160),'white')
+d=ImageDraw.Draw(im)
+def label(x,y,t,size=19,color='#1a3146',anchor='lm'):
+    d.text((x*2,y*2),t,color,ImageFont.truetype('arial.ttf',size*2),anchor=anchor)
+def line(p,c,w=1):
+    d.line([(i*2,j*2) for i,j in p],c,width=w*2,joint='curve')
+X=lambda t:95+(t+3)*52
+Y=lambda v:145-3.25*v
+label(48,37,'PM4  /  Plastic scintillator + PMT',28)
+label(1030,37,'3.0 V     50 ohm     25 C',18,anchor='rm')
+for h in range(-100,1,20):
+    line([(95,Y(h)),(1031,Y(h))],'#d8e3ea')
+    label(80,Y(h),str(h),17,anchor='rm')
+for i in [-3,0,2,4,6,8,10,12,15]:
+    line([(X(i),112),(X(i),500)],'#d8e3ea')
+    label(X(i),518,str(i),17,anchor='mm')
+label(48,113,'mV',16)
+label(555,552,'Time from leading 50% crossing (ns)',18,anchor='mm')
+for y,c,i,name in [(a,'#c78234',380,'Previous BOM'),(b,'#008878',693,'Selected BOM'),(g,'#192d50',82,'PM4 scaled to -100 mV')]:
+    line([(i,82),(i+44,82)],c,4)
+    label(i+55,82,name,18)
+    if y is g:
+        for t,v in zip(x[::10],y[::10]):
+            u,w=X(t)*2,Y(v)*2
+            d.ellipse((u-4,w-4,u+4,w+4),fill=c)
+    else: line(list(zip(X(x),Y(y))),c,3)
+im.resize((1080,580),Image.Resampling.LANCZOS).save(root/'wave.png')

@@ -18,17 +18,17 @@ catalog={
 'od':('SN74LVC1G38DCKR','C485079','Texas Instruments','SC70_5'),
 '1k':('0603WAF1001T5E','C21190','UNI-ROYAL','R0603'),
 '22k':('0603WAF2202T5E','C31850','UNI-ROYAL','R0603'),
-'470':('0603WAF4700T5E','C23179','UNI-ROYAL','R0603'),
-'56':('0603WAF560JT5E','C25196','UNI-ROYAL','R0603'),
+'560':('0603WAF5600T5E','C23204','UNI-ROYAL','R0603'),
+'120':('0603WAF1200T5E','C22787','UNI-ROYAL','R0603'),
 '22p':('CL10C220JB8NNNC','C1653','Samsung','C0603'),
 '10p':('CL10C100JB8NNNC','C1634','Samsung','C0603'),
-'5p6':('0603CG5R6C500NT','C1674','FH','C0603'),
+'3p9':('0603CG3R9C500NT','C1662','FH','C0603'),
 '18p':('CL10C180JB8NNNC','C1647','Samsung','C0603'),
 '1n':('CC0603JRNPO9BN102','C106246','YAGEO','C0603'),
 '100n':('CC0603KRX7R9BB104','C14663','YAGEO','C0603'),
 '4n7':('0603B472K500NT','C53987','FH','C0603'),
 '10u':('CL21A106KAYNNNE','C15850','Samsung','C0805')}
-# SHIELD is battery positive and zero reference. VEE is battery negative.
+# SHIELD is switched battery positive and coax reference. VEE is battery negative.
 P='SHIELD'
 N='VEE'
 # key, nets in pad order, center x/y, counterclockwise rotation
@@ -43,8 +43,8 @@ parts={
 'R3':('105k',['OUT',N],3.45,17.45,-90),
 'R4':('105k',['OUT','EN'],7.4,18.85,0),
 'C6':('1n',['EN',N],27.5,17.5,180),
-'R5':('470',['MATCH','AC'],10.2,12.4,0),
-'R6':('56',['MATCH',P],8.5,14.5,-90),
+'R5':('560',['MATCH','AC'],10.2,12.4,0),
+'R6':('120',['MATCH',P],8.5,14.5,-90),
 'C7':('4n7',['OUT','MATCH'],6.85,12.4,0),
 'C3':('100n',[P,N],24.75,7.65,0),
 'C4':('100n',[P,N],17.8,3.7,0),
@@ -52,8 +52,8 @@ parts={
 'C8':('10u',[P,N],13.2,16.7,0),
 'C9':('10p',['MATCH',P],8.5,10.3,90),
 'R7':('22k',['DRV',P],9.87,10.1,90),
-'C10':('5p6',['AC','DRV'],10.65,14.55,-90),
-'C11':('18p',['DRV',P],11.25,10.1,90),
+'C10':('3p9',['AC','DRV'],10.65,14.55,-90),
+'C11':('22p',['DRV',P],11.25,10.1,90),
 'SW1':('MSK12C02',[P,'BAT_P','unconnected-(SW1-OFF-Pad3)',P],10.8,24,0),
 'BT1':('clip',['BAT_P',N,'BAT_P'],17.9,12.4,0),
 'J1':('sma',[P,P,P,P,'OUT'],3.5,12.4,180)}
