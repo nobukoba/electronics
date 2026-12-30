@@ -1,6 +1,6 @@
 # 携帯型 NIM パルサー 417 開発メモ
 
-**Rev 2・構想検証用。製造不可。** Phillips Scientific Model 417 を参照した独自設計。純正回路や機構の複製ではない。出力は LEMO 00、50 Ω。
+**Rev 2・構想検証用。製造不可。** Phillips Scientific Model 417 を参照した独自設計。純正回路や機構の複製ではない。出力は 50 Ω。小型化のため [SMA 両面実装案](cad/sma/) と [費用試算](assembly/) を追加。以下の Rev 2 は LEMO 00 の比較案。
 
 ## ファイル案内
 
