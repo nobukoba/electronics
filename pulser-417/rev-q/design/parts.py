@@ -1,0 +1,97 @@
+"""Rev Q design source. Dimensions in mm, origin at PCB top left, viewed from top."""
+from pathlib import Path
+import csv, json, uuid, math
+ROOT=Path(__file__).resolve().parents[1]
+
+SMA_ONLY=(ROOT/'sma-only.flag').exists()
+PCB=ROOT/'pcb'
+SCH=ROOT/'schematics'
+def uid(s): return str(uuid.uuid5(uuid.NAMESPACE_URL,'nobukoba/electronics/417/Q/'+s))
+def write(f,t): f.write_text(t.strip()+'\n',encoding='utf8')
+def xy(x,y):return f'{x:.4f} {y:.4f}'
+catalog={
+'ldo':('TPS7A0225PDBVR','C1693617','Texas Instruments','SOT23_5'),
+'220':('0603WAF2200T5E','C22962','UNI-ROYAL','R0603'),
+'MSK12C02':('MSK12C02','C431540','SHOU HAN','SW_MSK12C02'),
+'gate':('SN74LVC1G132DBVR','C403723','Texas Instruments','SOT23_5'),
+'clip':('3034TR','C5213768','Keystone','CR2032_3034TR'),
+'lemo':('EPL.00.250.NTN','C3195418','LEMO','J1_EDGE_EPL'),
+'sma':('BWSMA-KE-P001','C496550','BAT WIRELESS','J1_EDGE_EPL'),
+'105k':('0603WAF1053T5E','C16840','UNI-ROYAL','R0603'),
+'od':('SN74LVC1G38DCKR','C485079','Texas Instruments','SC70_5'),
+'1k':('0603WAF1001T5E','C21190','UNI-ROYAL','R0603'),
+'22k':('0603WAF2202T5E','C31850','UNI-ROYAL','R0603'),
+'1p':('0603CG1R0C500NT','C37117','FH','C0603'),
+'330':('0603WAF3300T5E','C23138','UNI-ROYAL','R0603'),
+'180':('0603WAF1800T5E','C22828','UNI-ROYAL','R0603'),
+'120':('0603WAF1200T5E','C22787','UNI-ROYAL','R0603'),
+'22p':('CL10C220JB8NNNC','C1653','Samsung','C0603'),
+'10p':('CL10C100JB8NNNC','C1634','Samsung','C0603'),
+'3p9':('0603CG3R9C500NT','C1662','FH','C0603'),
+'18p':('CL10C180JB8NNNC','C1647','Samsung','C0603'),
+'1n':('CC0603JRNPO9BN102','C106246','YAGEO','C0603'),
+'100n':('CC0603KRX7R9BB104','C14663','YAGEO','C0603'),
+'4n7':('0603B472K500NT','C53987','FH','C0603'),
+'10u':('CL21A106KAYNNNE','C15850','Samsung','C0805')}
+if SMA_ONLY:
+    catalog['sma']=(*catalog['sma'][:3],'BWSMA_KE_P001')
+# SHIELD is regulated positive and coax reference. VEE is battery negative.
+P='SHIELD'
+N='VEE'
+# key, nets in pad order, center x/y, counterclockwise rotation
+parts={
+'U1':('gate',['TIME','EN',N,'CLK',P],24.8,10.5,0),
+'U2':('gate',[P,'DELAY',N,'INV',P],17.8,6.5,0),
+'U3':('od',['INV','CLK',N,'DRV',P],13.85,11.45,0),
+'R1':('105k',['CLK','TIME'],24.8,5.7,0),
+'C1':('1n',['TIME',N],28.25,8.65,-90),
+'R2':('1k',['CLK','DELAY'],18.95,10.6,90),
+'C2':('22p',['DELAY',N],20.75,7.35,-90),
+'R3':('105k',['OUT',N],3.45,17.45,-90),
+'R4':('105k',['OUT','EN'],7.4,18.85,0),
+'C6':('1n',['EN',N],27.5,17.5,180),
+'R5':('220',['MATCH','MID'],10.2,12.4,0),
+'R6':('330',['MATCH',P],7.75,14.5,-90),
+'C7':('4n7',['OUT','MATCH'],6.85,12.4,0),
+'C3':('100n',[P,N],24.75,7.65,0),
+'C4':('100n',[P,N],17.8,3.7,0),
+'C5':('100n',[P,N],13.45,8.6,0),
+'C8':('10u',[P,N],22.30,22.7,90),
+'C9':('10p',['MATCH',P],8.5,10.3,90),
+'R7':('22k',['DRV',P],9.87,10.1,90),
+'C10':('3p9',['AC','DRV'],10.2,15.45,0),
+'C11':('18p',['DRV',P],11.25,10.1,90),
+'R8':('220',['AC','MID'],10.2,13.75,0),
+'C12':('1p',['MID',P],12.32,14.15,-90),
+'SW1':('MSK12C02',['VIN','BAT_P','unconnected-(SW1-OFF-Pad3)',P],10.8,23.7,0),
+'U4':('ldo',['VIN',N,'VIN',N,P],19.3,22.7,180),
+'C13':('10u',['VIN',N],16.16,22.7,-90),
+'BT1':('clip',['BAT_P',N,'BAT_P'],17.9,12.25,0),
+'J1':('sma',[P,P,P,P,'OUT'],3.5,12.4,180)}
+holes=[(x,y) for x in (1.8,28.15) for y in (2.4,23.1)]
+# Retain reference coordinates from Rev A for tracks. Extend the leading edge.
+front=.6
+parts={r:(k,ns,round(x+front-(1.4 if x>=23 else 0),4),y,a) for r,(k,ns,x,y,a) in parts.items()}
+holes=[(round(x+front,4),y) for x,y in holes]
+def source(k):
+    if k=='lemo': return 'https://web.lemo.com/ged_drw/CD-EPL.00.250.NTN-01-en.pdf'
+    return 'https://jlcpcb.com/partdetail/'+catalog[k][1]
+nets=['']+sorted({n for k,ns,*_ in parts.values() for n in ns})
+number=nets.index
+def value(k):
+    return {'ldo':'TPS7A0225','od':'74LVC1G38','gate':'74LVC1G132','clip':'CR2032 / 3034TR','sma':'BWSMA-KE-P001' if SMA_ONLY else 'SMA / LEMO 00','lemo':'LEMO 00 / FIT ONE'}.get(k,k)
+def padlist(fp):
+    # Pad geometry as mounted. No paste on bare battery terminal or hand-soldered connector.
+    if fp=='SW_MSK12C02':
+        return [(x,-1.95,.6,1.3,'B',True) for x in (2.25,-.75,-2.25)]+[(x,y,1.05,.7,'B',True) for x in (-3.675,3.675) for y in (-1.1,1.1)]
+    if fp=='SC70_5':
+        return [(.8375,y,1.025,.35,'B',True) for y in (-.65,0,.65)]+[(-.8375,y,1.025,.35,'B',True) for y in (.65,-.65)]
+    if fp=='SOT23_5':
+        return [(1.3,y,1.1,.6,'B',True) for y in (-.95,0,.95)]+[(-1.3,y,1.1,.6,'B',True) for y in (.95,-.95)]
+    if fp=='CR2032_3034TR':
+        return [(0,-10.985,5.8,1.8,'F',True),(0,0,5,5,'F',False),(0,10.985,5.8,1.8,'F',True)]
+    if fp=='BWSMA_KE_P001':return []
+    if fp=='J1_EDGE_EPL':
+        return [(x,y,1.6,1.6,'F',False) for x,y in [(-2.54,2.54),(-2.54,-2.54),(2.54,-2.54),(2.54,2.54),(0,0)]]
+    a,w,h=(1,1,1.35) if fp=='C0805' else (.85,.9,.95)
+    return [(x,0,w,h,'B',True) for x in (-a,a)]
