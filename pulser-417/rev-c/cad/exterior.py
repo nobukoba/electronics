@@ -104,7 +104,10 @@ def mesh(parts):
 def models():
     data={}
     for mode in ['sma','lemo']:
-        data['C'+mode]=mesh(build(mode))
+        fit=loadstep(here/'fit'/('fit-'+mode+'.step'))
+        cols=['b7c3cc']+(['ddad53']*4 if mode=='sma' else ['bfc7cf'])+['373d44']*17+['8797a5']*4+['20465c','30657c','1e896e']
+        assert len(cols)==len(fit)
+        data['C'+mode]=mesh(zip(cols,fit))
         old=loadstep(here.parents[1]/'rev-b/cad'/('fit-'+mode+'.step'))
         colors=['b6c3cd','d7a347','ed813a','ad9852','dba451' if mode=='sma' else 'adbcc5','8597a3','d3ae6f','343b4d']+(['b69955'] if mode=='sma' else [])+['303449']*17+['778692']*4+['18394b','27536a','198272']
         assert len(old)==len(colors)
@@ -115,7 +118,8 @@ if __name__=='__main__':
     packed=base64.b64encode(gzip.compress(json.dumps(data,separators=(',',':')).encode(),mtime=0)).decode()
     if (here/'template.html').exists():
         (here/'viewer.html').write_text((here/'template.html').read_text(encoding='utf8').replace('MODEL_DATA',packed),encoding='utf8')
-    if (here/'render.py').exists():
+    if '--concept' in __import__('sys').argv:
+        for m in ('sma','lemo'): data['C'+m]=mesh(build(m))
         from render import render
         render(data)
 

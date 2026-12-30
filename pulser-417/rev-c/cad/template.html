@@ -3,13 +3,14 @@
 *{box-sizing:border-box}body{font:15px "Segoe UI",Meiryo,sans-serif;color:#193949;background:#f2f5f7;max-width:1180px;margin:auto;padding:2vw}h1{font-size:clamp(23px,4vw,36px);margin:8px 0 16px}small{color:#12706f;letter-spacing:3px}nav{display:flex;flex-wrap:wrap;gap:6px}button{border:1px solid #b4c5cf;border-radius:7px;background:white;color:#193949;padding:9px 15px;cursor:pointer;font:inherit}button.active{background:#174959;color:white}canvas{width:100%;height:min(57vh,690px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}p{line-height:1.7}footer{color:#456171}strong{font-size:18px}i{width:12px}hr{border:0;border-top:1px solid #bccdd4}
 </style>
 <small>417  /  POCKET PULSER</small><h1>外観とサイズの比較</h1>
-<nav><button data-v="C" class="active">Rev C　はんだ付け案</button><button data-v="B">Rev B　交換パネル</button><i></i><button data-m="sma" class="active">SMA</button><button data-m="lemo">LEMO 00</button></nav>
+<nav><button data-v="C" class="active">Rev C　端子選択式</button><button data-v="B">Rev B　交換パネル</button><i></i><button data-m="sma" class="active">SMA</button><button data-m="lemo">LEMO 00</button></nav>
 <canvas aria-label="3Dモデル"></canvas>
 <strong id="size">モデルを読み込み中…</strong><p id="note"></p>
-<nav><button id="reset">斜め</button><button id="front">端子側</button><button id="top">上面</button><button id="side">側面</button><button id="plus">＋</button><button id="minus">−</button></nav>
+<nav><button id="cover">蓋を外す</button><button id="reset">斜め</button><button id="front">端子側</button><button id="top">上面</button><button id="side">側面</button><button id="plus">＋</button><button id="minus">−</button></nav>
 <hr><footer>ドラッグで回転、ホイールで拡大・縮小。寸法は端子・ねじ頭を除く筐体の値です。</footer>
 <script>
 const el=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let covered=true;el("cover").onclick=()=>{covered=!covered;el("cover").textContent=covered?"蓋を外す":"蓋を戻す";redraw()};
 let v='C',m='sma',az=.7,alt=.47,zoom=1,models,scheduled=false;
 function redraw(){if(!scheduled&&models){scheduled=true;requestAnimationFrame(draw)}}
 function draw(){
@@ -20,6 +21,7 @@ function draw(){
  const a=Math.cos(az),b=Math.sin(az),c=Math.cos(alt),d=Math.sin(alt),k=Math.min(w/65,h/47)*zoom;
  const p=new Float64Array(9),center=v==='C'?16:19;
  for(const [color,q] of models[v+m]){
+  if(!covered&&["8797a5","30657c","778692","27536a"].includes(color))continue;
   let value=parseInt(color,16);
   for(let j=0;j<q.length;j+=9){
    for(let t=0;t<9;t+=3){
@@ -42,8 +44,8 @@ function draw(){
   }
  }
  ctx.putImageData(f,0,0);
- el('size').textContent='Rev '+v+'   /   '+(m==='sma'?'SMA':'LEMO 00')+'     •     '+(v==='C'?'39 × 28 × 14':'45.5 × 28 × 13.6')+' mm';
- el('note').textContent=v==='C'?'外観検討モデル。端子とねじはイメージです。内部基板、固定方法、開口寸法は未確定です。':'組立検討モデル。端子は占有領域を示す簡略形状です。';
+ el('size').textContent='Rev '+v+'   /   '+(m==='sma'?'SMA':'LEMO 00')+'     •     '+(v==='C'?'39.2 × 28 × 15.7':'45.5 × 28 × 13.6')+' mm';
+ el('note').textContent=v==='C'?'同一PCBに端子を1個だけ実装。部品とねじ頭は簡略形状。試作前の組立検討用です。':'組立検討モデル。端子は占有領域を示す簡略形状です。';
 }
 document.querySelectorAll('[data-v],[data-m]').forEach(btn=>btn.onclick=()=>{
  v=btn.dataset.v||v;m=btn.dataset.m||m;

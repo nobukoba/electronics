@@ -1,3 +1,5 @@
+**[最新の Rev C ・ 端子はんだ付け選択式の PCB と組立モデル](rev-c/)**
+
 # Pocket Pulser 417 ・ Rev A
 
 Phillips Scientific Model 417 を参考にした独自設計。CR2032 1個で動作し、50 Ω 終端の機器へ負パルスを送る。両面実装、SMA 出力。交換式は [Rev B の共通基板とパネル](rev-b/) を参照。**試作前。実測と JLC の実装審査は未完了。**

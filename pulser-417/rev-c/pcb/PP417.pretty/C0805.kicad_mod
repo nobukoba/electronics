@@ -1,0 +1,7 @@
+(footprint "C0805" (layer "F.Cu")  (attr smd)
+(fp_text reference "REF**" (at 0 -1 0) (layer "F.Fab") hide (effects (font (size .7 .7) (thickness .11))))
+(fp_text value "C0805" (at 0 1 0) (layer "F.Fab") hide (effects (font (size .7 .7) (thickness .11))))
+(pad "1" smd rect (at -1.0000 0.0000 0) (size 1 1.35) (layers "F.Cu" "F.Mask" "F.Paste") )
+(pad "2" smd rect (at 1.0000 0.0000 0) (size 1 1.35) (layers "F.Cu" "F.Mask" "F.Paste") )
+(fp_rect (start -1.0 -0.625) (end 1.0 0.625) (stroke (width .1) (type default)) (fill none) (layer "F.Fab"))
+(fp_rect (start -1.68 -0.87) (end 1.68 0.87) (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd")))
