@@ -73,11 +73,13 @@ def make(mode):
     # Slide slot open during PCB insertion, then a tongue closes the upper wall.
     sx=x0+placed['SW1'][2]
     sy=W-y0-placed['SW1'][3]
-    base=cut(base,box(sx-3,-1,1.6,6,2.1,H))
-    lid=join(lid,box(sx-2.65,0,4,5.3,1,H-3.95))
+    base=cut(base,box(sx-3.5,-1,1.2,7,2.1,H))
+    lid=join(lid,box(sx-3.15,0,4,6.3,1,H-3.95))
+    # Back clearance for the captured wings, open at the top for assembly.
+    base=cut(base,box(sx-6.7,.75,1.2,13.4,1,H))
     # O and I on the side, as seen looking at the switch, connector at left.
-    base=cut(base,cut(pin(sx-4.75,-.1,3,.94,.45,(0,1,0)),pin(sx-4.75,-.2,3,.46,1,(0,1,0))))
-    base=cut(base,box(sx+4.45,-.1,2,.55,.45,2))
+    base=cut(base,cut(pin(sx-7.85,-.1,3,.94,.45,(0,1,0)),pin(sx-7.85,-.2,3,.46,1,(0,1,0))))
+    base=cut(base,box(sx+7.6,-.1,2,.55,.45,2))
     cx=x0+placed['BT1'][2]
     parts={'cell-holder':join(pin(cx,15,zt,10.2,3.4),box(cx-8.3,3,zt,16.6,24,4.4))}
     # Drill the same five PTHs for either assembly option.
@@ -124,7 +126,25 @@ def make(mode):
             sweep=box(sx-1.45,sy-2.85,zb-1.25,2.9,1.5,1)
             for obj in [base,lid,pcb]:
                 assert abs(volume(BRepAlgoAPI_Common(sweep,obj).Shape()))<1e-7
-            parts[ref]=join(sw,box(sx-1.45,sy-2.85,zb-1.25,1.3,1.5,1))
+            # The open fork slips over the existing tab without glue.
+            assert abs(sy-2.85-.55)<1e-6
+            def slider(x):
+                face=box(x-1.9,-.8,1.45,3.8,2,2.1)
+                wings=box(x-5.2,1,1.45,10.4,.8,1.75)
+                return cut(join(face,wings),box(x-.95,.15,1,1.9,2,3))
+            def tab(x):
+                return box(x-.65,sy-2.85,zb-1.25,1.3,1.5,1)
+            # Continuous bounding envelopes including 0.30 mm play per side.
+            for env in (box(sx-3,-.8,1.45,6,2,2.1),box(sx-6.3,1,1.45,12.6,.8,1.75)):
+                for obj in (base,lid,pcb,sw):
+                    assert abs(volume(BRepAlgoAPI_Common(env,obj).Shape()))<1e-7
+            for travel in (-.8,0,.8):
+                for play in (-.3,0,.3):
+                    a=slider(sx+travel+play)
+                    assert abs(volume(BRepAlgoAPI_Common(a,tab(sx+travel)).Shape()))<1e-7
+            parts[ref]=join(sw,tab(sx-.8))
+            parts['slider']=slider(sx-.8)
+            print('SW1 PASS, travel 1.6, cap sweep 2.2, projection 0.8')
             continue
         w,d,h={'od':(2.7,2.15,1.2),'gate':(3.25,3.1,1.6),'10u':(2.2,1.5,1.55)}.get(key,(1.75,.95,1.0))
         if abs(ang)==90: w,d=d,w
@@ -178,11 +198,11 @@ def make(mode):
             solids.Next()
             assert not solids.More(),name
         assert assembly.Transfer(s,STEPControl_AsIs)==IFSelect_RetDone
-        if name not in ('base','lid','board'):
+        if name not in ('base','lid','board','slider'):
             continue
-        suffix=mode if name!='board' else 'common'
+        suffix=mode if name in ('base','lid') else 'common'
         filename=str(dest/f'{name}-{suffix}.step')
-        if printed and name in ('base','lid'):
+        if printed and name in ('base','lid','slider'):
             from OCP.BRepMesh import BRepMesh_IncrementalMesh
             from OCP.StlAPI import StlAPI_Writer
             import struct
