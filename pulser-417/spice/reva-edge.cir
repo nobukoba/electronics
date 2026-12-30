@@ -1,0 +1,33 @@
+* Rev A / edge model. Reference 0 = battery positive. Clock starts low.
+.param BAT=3 VTFR=.56167 TPD=3.5n RON=15 STEPPS=10p
+Vbat vee 0 {-BAT}
+V1 clk 0 PULSE({-BAT} 0 5n 1n 1n 50u 100u)
+R2 clk delay 330
+C2 delay vee 12p
+Cin delay vee 4.5p
+* Only rising CLK and rising DELAY: U2 switch with transport delay.
+B2 d 0 V=-BAT*(.5+.5*tanh((V(delay,vee)-VTFR*BAT)/.08))
+T2 d 0 inv 0 Z0=50 TD={TPD} REL=100 ABS=1e20
+Rinv inv 0 50
+* U3 NAND with same threshold, effective finite slew and driver resistance
+B3 y 0 V=-BAT*(.5+.5*tanh((min(V(clk,vee),V(inv,vee))-VTFR*BAT)/.12))
+T3 y 0 z 0 Z0=50 TD={TPD} REL=100 ABS=1e20
+Rz z 0 50
+Eisolate ramp 0 z 0 1
+Rrise ramp slew 100
+Cslew slew 0 4p
+Ebuf ideal 0 slew 0 1
+Rdriver ideal drv {RON}
+R5 drv match 91
+R6 match 0 150
+C7 match out 4.7n
+R3 out vee 105k
+R4 out en 105k
+C6 en vee 1n
+Tline out 0 scope 0 Z0=50 TD=5n REL=100 ABS=1e20
+Rscope scope 0 50
+.tran {STEPPS} 48n
+.meas tran peak MIN v(scope)
+.meas tran width400 TRIG v(scope) VAL=-0.4 FALL=1 TARG v(scope) VAL=-0.4 RISE=1
+.meas tran current MAX i(Ebuf)
+.end

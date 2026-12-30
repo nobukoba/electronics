@@ -1,0 +1,30 @@
+* Rev A / slow model. Reference 0 = battery positive = SMA shell
+.param BAT=3 VTH=1.685 VTL=0.990
+Vbat vee 0 {-BAT}
+* No RF pulses in this model. U3 idles high.
+R5 0 match 91
+R6 match 0 150
+C7 match out 4.7n
+R3 out vee 105k
+R4 out en 105k
+C6 en vee 1n
+Vplug plug 0 PWL(0 0 99.9u 0 100u 1 1.4m 1 1.4001m 0)
+Sload out term plug 0 contact
+Rload term 0 50
+.model contact sw(ron=.01 roff=1e12 vt=.5 vh=.05)
+R1 clk timing 105k
+C1 timing vee 1n
+Cin timing vee 3.5p
+* Behavioral Schmitt NAND, both inputs must be high to pull down.
+.model gate sw(ron=1 roff=1e10 vt={(VTH+VTL)/2} vh={(VTH-VTL)/2})
+S1 latch middle timing vee gate
+S2 middle vee en vee gate
+Rpull latch 0 100k
+B1 clk 0 V=V(latch)
+.tran 50n 3m
+.meas tran period TRIG v(clk) VAL=-1.5 RISE=3 TARG v(clk) VAL=-1.5 RISE=4
+.meas tran f_hz PARAM='1/period'
+.meas tran idle_before MIN v(clk) FROM=0 TO=90u
+.meas tran idle_after MIN v(clk) FROM=2.6m TO=3m
+.meas tran offset AVG v(out) FROM=.9m TO=1.1m
+.end

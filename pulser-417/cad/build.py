@@ -40,32 +40,40 @@ def volume(s):
     return p.Mass()
 
 if sma:
-    # Concept only. Edge-launch envelope, not the footprint of a selected part.
-    L,W,H=36,28,11.6
+    # Rev A, top-view board coordinates have Y increasing toward the viewer.
+    sys.path.insert(0,str(root.parent/'design'))
+    from parts import parts as placed, holes as pcb_holes
+    L,W,H=36,28,12.3
     x0,y0=2.1,1.6
     dx,dy=31.9,24.8
-    holes=list(product((5,32),(4,24)))
-    pcb=box(x0,y0,5,dx,dy,1)
+    holes=[(x0+x,W-y0-y) for x,y in pcb_holes]
+    zb,zt=5.5,7.1
+    pcb=box(x0,y0,zb,dx,dy,1.6)
     base=cut(box(0,0,0,L,W,H),box(1.5,1,1.2,L-2.7,W-2,H))
-    # Open slot lets the populated board drop in from above.
-    base=cut(base,box(-1,9,1.5,4,10,12))
+    base=cut(base,box(-1,9,1.35,4,10,12))
     lid=box(0,0,H,L,W,1.4)
-    parts={'cell-holder':join(pin(21.4,14,6,10.2,3.4),box(13.1,2,6,16.6,24,4.4)),
-           'electronics':box(9,7,2,24,14,3),
-           'barrel':pin(-8,14,5.5,3.35,10.1,(1,0,0)),
-           'top-pad':box(x0,9.5,6,6,9,2.8),
-           'bottom-pad':box(x0,9.5,2.2,6,9,2.8)}
+    # 6.5 square flange x 1.5, barrel 8.0, PCB end at x0. Signal on B.
+    parts={'cell-holder':join(pin(21.4,14,zt,10.2,3.4),box(13.1,2,zt,16.6,24,4.4)),
+           'flange':box(.6,10.75,1.8,1.5,6.5,6.5),
+           'barrel':pin(-7.4,14,5.05,3.125,8,(1,0,0)),
+           'top-tabs':box(x0,11,zt,4,6,.95),
+           'bottom-tabs':box(x0,11,zb-.95,4,6,.95)}
+    for ref,(key,_,x,y,ang) in placed.items():
+        if ref in ('J1','BT1'): continue
+        w,d,h={'gate':(3.25,3.1,1.6),'10u':(2.2,1.5,1.55)}.get(key,(1.75,.95,1.0))
+        if abs(ang)==90: w,d=d,w
+        parts[ref]=box(x0+x-w/2,W-y0-y-d/2,zb-h,w,d,h)
     for i,(x,y) in enumerate(holes):
-        base=join(base,pin(x,y,1.2,2.35,3.8))
-        base=cut(base,pin(x,y,1.4,.85,4))
-        pcb=cut(pcb,pin(x,y,4,1.15,3))
-        if x==5:
-            foot=pin(x,y,6,2.35,H-6)
+        base=join(base,pin(x,y,1.2,2.35,zb-1.2))
+        base=cut(base,pin(x,y,1.4,.85,4.5))
+        pcb=cut(pcb,pin(x,y,5,1.15,3))
+        if x<10:
+            foot=pin(x,y,zt,2.35,H-zt)
         else:
-            foot=cut(box(x-1.7,y-2.35,6,4.05,4.7,H-6),box(x-2,y-1.3,5,2,2.6,7))
+            foot=cut(box(x-1.7,y-2.35,zt,4.05,4.7,H-zt),box(x-2,y-1.3,6,2,2.6,7))
         lid=join(lid,foot)
         lid=cut(lid,pin(x,y,5,1.3,10))
-        parts[f'head{i}']=pin(x,y,13,2,1.6)
+        parts[f'head{i}']=pin(x,y,H+1.4,2,1.6)
 else:
     # R1.5 pocket. Front web 1.5, other walls and floor 1.2.
     pocket=box(3,1.2,1.2,L-5.7,W-2.4,H)
@@ -183,7 +191,7 @@ else:
     assert corner_clearance > .18
     print("OK rear radial clearance",corner_clearance)
 board=f"""(kicad_pcb (version 20221018) (generator pulser417)
- (general (thickness 1))
+ (general (thickness {1.6 if sma else 1}))
  (paper "A4")
  (layers (0 "F.Cu" signal) (31 "B.Cu" signal)
  (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen")
