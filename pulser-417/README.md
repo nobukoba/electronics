@@ -1,3 +1,5 @@
+**[Rev J ・ 側面電源スイッチ、CR2032、横付けSMA / LEMO 00](rev-j/)**
+
 **[Rev I ・ CR2032、横付けSMA / LEMO 00選択基板と平らなケース](rev-i/)**
 
 **[Rev H ・ 34 mmケースとTI公式モデルによる解析](rev-h/)**
