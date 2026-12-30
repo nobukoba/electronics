@@ -1,0 +1,13 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+BT1,1,CR2032 / 3034TR,Keystone,3034TR,C5213768,https://jlcpcb.com/partdetail/C5213768
+"C1,C6",2,1n,YAGEO,CC0603JRNPO9BN102,C106246,https://jlcpcb.com/partdetail/C106246
+C2,1,12p,TDK,CGA3E2C0G1H120JT0Y0N,C342888,https://jlcpcb.com/partdetail/C342888
+"C3,C4,C5",3,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+C7,1,4n7,FH,0603B472K500NT,C53987,https://jlcpcb.com/partdetail/C53987
+C8,1,10u,Samsung,CL21A106KAYNNNE,C15850,https://jlcpcb.com/partdetail/C15850
+J1,1,U.FL 50R,Hirose,U.FL-R-SMT-1(80),C88374,https://jlcpcb.com/partdetail/C88374
+"R1,R3,R4",3,105k,UNI-ROYAL,0603WAF1053T5E,C16840,https://jlcpcb.com/partdetail/C16840
+R2,1,330,UNI-ROYAL,0603WAF3300T5E,C23138,https://jlcpcb.com/partdetail/C23138
+R5,1,91,UNI-ROYAL,0603WAF910JT5E,C25199,https://jlcpcb.com/partdetail/C25199
+R6,1,150,UNI-ROYAL,0603WAF1500T5E,C22808,https://jlcpcb.com/partdetail/C22808
+"U1,U2,U3",3,74LVC1G132,Texas Instruments,SN74LVC1G132DBVR,C403723,https://jlcpcb.com/partdetail/C403723
