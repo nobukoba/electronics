@@ -60,7 +60,7 @@ def rounded(z,h):
         e.Next()
     return op.Shape()
 def make(mode):
-    H=11.65 if mode=="sma" else 12.65
+    H=12.30 if mode=="sma" else 12.65
     pcb=box(x0,y0,zb,dx,dy,1.6)
     base=cut(rounded(0,H),box(1,1,1.2,L-2,W-2,H))
     base=cut(base,box(-1,-1,H-1.6,L+2,W+2,3))
@@ -140,19 +140,40 @@ def make(mode):
         w,d,h={'od':(2.7,2.15,1.2),'gate':(3.25,3.1,1.6),'10u':(2.2,1.5,1.55)}.get(key,(1.75,.95,1.0))
         if abs(ang)==90: w,d=d,w
         parts[ref]=box(x0+x-w/2,W-y0-y-d/2,zb-h,w,d,h)
+    # Z=0 is the floor exterior. All dimensions are in mm.
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeCone
+    def cone(x,y,z,r0,r1,h):
+        return BRepPrimAPI_MakeCone(gp_Ax2(gp_Pnt(x,y,z),gp_Dir(0,0,1)),r0,r1,h).Shape()
+    # TRUSCO Y826-0212, nominal 90 degree head with 0.20 rim.
+    # TRUSCO Y0SB-M2L2D3 installed 0.10 below the PCB.
+    top=13.5
+    tip=top-12
+    assert .14 < H+1.35-top < .51 and tip-.9>.5
     for i,(x,y) in enumerate(holes):
-        base=join(base,pin(x,y,1.2,2.35,zb-1.2))
-        base=cut(base,pin(x,y,1.1,.85,5))
+        base=join(base,pin(x,y,1.15,3.1,zb-1.15))
+        base=cut(base,pin(x,y,.90,1.525,3))
         pcb=cut(pcb,pin(x,y,zb-.5,1.15,3))
         if x<x0+5:
-            foot=pin(x,y,zt,2.35,H-zt)
+            foot=pin(x,y,zt,2.6,H-zt)
         else:
-            foot=cut(box(x-1.7,y-2.35,zt,4.05,4.7,H-zt),box(x-2,y-1.3,5,2,2.6,8))
+            foot=box(x-1.95,y-2.55,zt,4.25,5.1,H-zt)
         lid=join(lid,foot)
-        seat=11.35
         lid=cut(lid,pin(x,y,4,1.2,13))
-        lid=cut(lid,pin(x,y,seat,2.2,4))
-        parts[f'head{i}']=pin(x,y,seat,2,1.4)
+        lid=cut(lid,cone(x,y,top-1.1,1.1,2.25,1.15))
+        lid=cut(lid,pin(x,y,top-.10,2.3,2))
+        # Envelopes only, the thread and knurl are not modeled.
+        screw=join(pin(x,y,tip,1,10.85),cone(x,y,top-1.2,1,2,1))
+        screw=join(screw,pin(x,y,top-.2,2,.2))
+        for angle in (0,1):
+            w,d=(.48,2.35) if angle else (2.35,.48)
+            screw=cut(screw,box(x-w/2,y-d/2,top-.55,w,d,.7))
+        parts[f'head{i}']=screw
+        parts[f'insert{i}']=cut(pin(x,y,1.4,1.65,2),pin(x,y,1.3,1,2.2))
+    # Print the pilot holes. Use the expanded bore only for installed fit.
+    printed_base=base
+    for x,y in holes:
+        base=cut(base,pin(x,y,1.4,1.65,2.1))
+    print('M2 PASS',mode,'head recess',round(H+1.35-top,2),'engagement',round(3.4-tip,2),'bottom gap',round(tip-.9,2))
     assert min(y0-1,L-1-x0-dx,W-1-y0-dy)>.49
 
     parts.update(base=base,lid=lid,board=pcb)
@@ -191,6 +212,9 @@ def make(mode):
         assert assembly.Transfer(s,STEPControl_AsIs)==IFSelect_RetDone
         if name not in ('base','lid','board'):
             continue
+        if name=='base':
+            s=printed_base
+            assert BRepCheck_Analyzer(s).IsValid()
         suffix=mode if name!='board' else 'common'
         filename=str(dest/f'{name}-{suffix}.step')
         if printed and name in ('base','lid'):
@@ -229,7 +253,7 @@ def make(mode):
         t=gp_Trsf()
         t.SetTranslation(gp_Vec(0,0,lift))
         for key,obj in parts.items():
-            if key in ('lid','base') or key.startswith('head'): continue
+            if key in ('lid','base') or key.startswith(('head','insert')): continue
             lifted=BRepBuilderAPI_Transform(obj,t,True).Shape()
             assert abs(volume(BRepAlgoAPI_Common(base,lifted).Shape()))<1e-6,(key,lift)
     reader=STEPControl_Reader()
