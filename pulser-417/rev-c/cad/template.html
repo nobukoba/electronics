@@ -1,0 +1,65 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>417 • 3D CAD</title>
+<style>
+*{box-sizing:border-box}body{font:15px "Segoe UI",Meiryo,sans-serif;color:#193949;background:#f2f5f7;max-width:1180px;margin:auto;padding:2vw}h1{font-size:clamp(23px,4vw,36px);margin:8px 0 16px}small{color:#12706f;letter-spacing:3px}nav{display:flex;flex-wrap:wrap;gap:6px}button{border:1px solid #b4c5cf;border-radius:7px;background:white;color:#193949;padding:9px 15px;cursor:pointer;font:inherit}button.active{background:#174959;color:white}canvas{width:100%;height:min(57vh,690px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}p{line-height:1.7}footer{color:#456171}strong{font-size:18px}i{width:12px}hr{border:0;border-top:1px solid #bccdd4}
+</style>
+<small>417  /  POCKET PULSER</small><h1>外観とサイズの比較</h1>
+<nav><button data-v="C" class="active">Rev C　はんだ付け案</button><button data-v="B">Rev B　交換パネル</button><i></i><button data-m="sma" class="active">SMA</button><button data-m="lemo">LEMO 00</button></nav>
+<canvas aria-label="3Dモデル"></canvas>
+<strong id="size">モデルを読み込み中…</strong><p id="note"></p>
+<nav><button id="reset">斜め</button><button id="front">端子側</button><button id="top">上面</button><button id="side">側面</button><button id="plus">＋</button><button id="minus">−</button></nav>
+<hr><footer>ドラッグで回転、ホイールで拡大・縮小。寸法は端子・ねじ頭を除く筐体の値です。</footer>
+<script>
+const el=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+let v='C',m='sma',az=.7,alt=.47,zoom=1,models,scheduled=false;
+function redraw(){if(!scheduled&&models){scheduled=true;requestAnimationFrame(draw)}}
+function draw(){
+ scheduled=false;
+ const scale=Math.min(2,1600/canvas.clientWidth,1100/canvas.clientHeight);
+ const w=canvas.width=Math.round(canvas.clientWidth*scale), h=canvas.height=Math.round(canvas.clientHeight*scale);
+ const f=ctx.createImageData(w,h),z=new Float32Array(w*h).fill(-1e6),buf=new Uint32Array(f.data.buffer);
+ const a=Math.cos(az),b=Math.sin(az),c=Math.cos(alt),d=Math.sin(alt),k=Math.min(w/65,h/47)*zoom;
+ const p=new Float64Array(9),center=v==='C'?16:19;
+ for(const [color,q] of models[v+m]){
+  let value=parseInt(color,16);
+  for(let j=0;j<q.length;j+=9){
+   for(let t=0;t<9;t+=3){
+    let x=q[j+t]-center,y=q[j+t+1]-14,u=q[j+t+2]-7,r=b*x+a*y;
+    p[t]=w/2+k*(a*x-b*y);p[t+1]=h/2-k*(r*d+u*c);p[t+2]=k*(-r*c+u*d)
+   }
+   const x=p[0],y=p[1],dx=p[3]-x,dy=p[4]-y,dz=p[5]-p[2],ex=p[6]-x,ey=p[7]-y,ez=p[8]-p[2],det=dx*ey-dy*ex;
+   if(det>=-1e-7)continue;
+   let nx=dz*ey-dy*ez,ny=dx*ez-dz*ex,nz=-det,mag=Math.hypot(nx,ny,nz);
+   const light=.55+.57*Math.max(0,(-.32*nx-.68*ny+.65*nz)/mag),spec=Math.pow(Math.max(0,(-.21*nx-.48*ny+.85*nz)/mag),14)*((value>>16)>95?90:22);
+   const channel=n=>Math.min(255,(n&255)*light+spec)|0;
+   const rgb=0xff000000|channel(value>>16)|(channel(value>>8)<<8)|(channel(value)<<16);
+   let l=Math.max(0,Math.ceil(Math.min(x,p[3],p[6]))),r=Math.min(w-1,Math.max(x,p[3],p[6])),low=Math.max(0,Math.ceil(Math.min(y,p[4],p[7]))),high=Math.min(h-1,Math.max(y,p[4],p[7]));
+   for(let Y=low;Y<=high;Y++)for(let X=l;X<=r;X++){
+    let u=((X-x)*ey-(Y-y)*ex)/det,t=((Y-y)*dx-(X-x)*dy)/det;
+    if(u< -1e-6||t< -1e-6||u+t>1.000001)continue;
+    const i=Y*w+X,D=p[2]+u*dz+t*ez;
+    if(D>z[i]){z[i]=D;buf[i]=rgb}
+   }
+  }
+ }
+ ctx.putImageData(f,0,0);
+ el('size').textContent='Rev '+v+'   /   '+(m==='sma'?'SMA':'LEMO 00')+'     •     '+(v==='C'?'39 × 28 × 14':'45.5 × 28 × 13.6')+' mm';
+ el('note').textContent=v==='C'?'外観検討モデル。端子とねじはイメージです。内部基板、固定方法、開口寸法は未確定です。':'組立検討モデル。端子は占有領域を示す簡略形状です。';
+}
+document.querySelectorAll('[data-v],[data-m]').forEach(btn=>btn.onclick=()=>{
+ v=btn.dataset.v||v;m=btn.dataset.m||m;
+ document.querySelectorAll('[data-v],[data-m]').forEach(e=>e.classList.toggle('active',e.dataset.v===v||e.dataset.m===m));redraw()
+});
+function view(x,y){az=x;alt=y;zoom=1;redraw()}
+el('reset').onclick=()=>view(.7,.47);el('top').onclick=()=>view(0,Math.PI/2);el('front').onclick=()=>view(Math.PI/2,0);el('side').onclick=()=>view(0,0);
+function resize(n){zoom=Math.max(.4,Math.min(4,zoom*n));redraw()}
+el('plus').onclick=()=>resize(1.18);el('minus').onclick=()=>resize(1/1.18);
+canvas.onwheel=e=>{e.preventDefault();resize(Math.exp(-e.deltaY*.001))};
+let last;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e};
+canvas.onpointermove=e=>{if(!canvas.hasPointerCapture(e.pointerId))return;az+=(e.clientX-last.clientX)*.009;alt=Math.max(-1.57,Math.min(1.57,alt+(e.clientY-last.clientY)*.009));last=e;redraw()};
+window.onresize=redraw;
+async function init(){
+ const bytes=Uint8Array.from(atob('MODEL_DATA'),ch=>ch.charCodeAt(0));
+ models=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();redraw()
+}
+init().catch(e=>{el('size').textContent='最新のEdgeまたはChromeで開いてください。'+e});
+</script></html>

@@ -29,3 +29,5 @@ KiCad で編集するには ZIP を展開して pulser-417.kicad_pro を開く�
 [周波数 CSV](spice/results/reva-rate.csv) のしきい値例で約 7.93〜12.10 kHz。[出力 CSV](spice/results/reva-edge.csv) では同じ出力抵抗で 2.7 V 時に −0.703 V。実 IC の電圧依存性や寄生、電池内部抵抗を含む保証値ではない。NIM 適合と原機との一致は未確認。
 
 [旧 LEMO 案](legacy-LEMO.md)、cad/mjf、cad/cnc、spice/output.cir、simulate.py、wave.png は比較用の旧資料。Rev A には reva 系の結果を使う。
+
+[Rev C の外観と Rev B の比較・3Dビューア](rev-c/)
