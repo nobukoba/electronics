@@ -1,0 +1,131 @@
+"""Generate editable FreeCAD exterior models from adjacent concept STEP files."""
+from pathlib import Path
+import os, traceback
+import FreeCAD as App, FreeCADGui as Gui, Part
+V=App.Vector
+folder=Path(__file__).resolve().parent
+testdir=os.environ.get('PP417_BUILD')
+def log(s):
+    if testdir:
+        with open(Path(testdir)/'fc-status.txt','a',encoding='utf8') as f:f.write(s+'\n')
+    else: App.Console.PrintMessage(s+'\n')
+def build(mode):
+    ref=Part.read(str(folder/('concept-'+mode+'.step'))).Solids
+    d=App.newDocument('PP417_'+mode)
+    d.Label='417  /  Rev C  /  '+('SMA' if mode=='sma' else 'LEMO 00')
+    def obj(k,n):
+        return d.addObject(k,n)
+    prm=obj('App::VarSet','Size')
+    prm.Label='01   寸法  /  mm'
+    for k,v in [('CaseLength',39),('CaseWidth',28),('PortDiameter',7.7)]:
+        prm.addProperty('App::PropertyLength',k,'Case')
+        setattr(prm,k,v)
+    def bind(o,k,e):
+        o.setExpression(k,e.replace('@',prm.Name+'.'))
+    def color(o,c):
+        o.ViewObject.ShapeColor=tuple(int(c[i:i+2],16)/255. for i in (0,2,4))
+        o.ViewObject.DisplayMode='Shaded'
+        o.ViewObject.Deviation=.15
+    def block(n,xyz,h,L,W,R):
+        b=obj('Part::Box',n)
+        b.Placement=App.Placement(V(*xyz),App.Rotation())
+        b.Height=h
+        bind(b,'Length',L)
+        bind(b,'Width',W)
+        d.recompute()
+        if R:
+            a=obj('Part::Fillet',n+'Round')
+            a.Base=b
+            a.Edges=[(i,R,R) for i in range(1,13)]
+            b.Visibility=False
+            return a
+        return b
+    def minus(base,tool,n):
+        r=obj('Part::Cut',n)
+        r.Base=base
+        r.Tool=tool
+        base.Visibility=False
+        tool.Visibility=False
+        return r
+    outer=block('Blank',(0,0,0),12.35,'@CaseLength','@CaseWidth',1.25)
+    void=block('Pocket',(1.6,1.4,1.4),13,'@CaseLength - 3 mm','@CaseWidth - 2.8 mm',0)
+    port=obj('Part::Cylinder','Port')
+    port.Height=4
+    port.Placement=App.Placement(V(-1,14,7),App.Rotation(V(0,1,0),90))
+    bind(port,'Radius','@PortDiameter / 2')
+    bind(port,'Placement.Base.y','@CaseWidth / 2')
+    shell=minus(minus(outer,void,'Hollow'),port,'Case')
+    shell.Label='02   ケース'
+    color(shell,'18394b')
+    lid=block('Cover',(0,0,12.35),1.65,'@CaseLength','@CaseWidth',.45)
+    screws=obj('App::DocumentObjectGroup','Fasteners')
+    screws.Label='04   ねじ頭（外観）'
+    heads=[]
+    for i in range(4):
+        hole=obj('Part::Cylinder','Bore')
+        hole.Height=3
+        hole.Radius=1.15
+        hole.Placement=App.Placement(V(0,0,12),App.Rotation())
+        cap=obj('Part::Feature','Head')
+        cap.Shape=ref[i+1]
+        screws.addObject(cap)
+        color(cap,'778692')
+        heads.append(cap)
+        for k,pos,expr in [('x',35 if i>1 else 5,'@CaseLength - 4 mm' if i>1 else '5 mm'),('y',24 if i%2 else 4,'@CaseWidth - 4 mm' if i%2 else '4 mm')]:
+            bind(hole,'Placement.Base.'+k,expr)
+            bind(cap,'Placement.Base.'+k,expr+' - '+str(pos)+' mm + '+str(getattr(cap.Placement.Base,k))+' mm')
+        lid=minus(lid,hole,'Lid')
+    lid.Label='03   蓋'
+    color(lid,'27536a')
+    jack=obj('App::DocumentObjectGroup','Jack')
+    jack.Label='05   '+mode.upper()+'（外観）'
+    cols=['be873e','d49b42']+['efb95a']*9+['f4eee1','be873e'] if mode=='sma' else ['abbac2','ced7dc','9aadb6','202832','d69a46']
+    assert len(cols)==len(ref)-6
+    for idx,(s,c) in enumerate(zip(ref[6:],cols)):
+        o=obj('Part::Feature','JackPart')
+        o.Shape=s
+        color(o,c)
+        jack.addObject(o)
+        bind(o,'Placement.Base.y','@CaseWidth / 2 - 14 mm + '+str(o.Placement.Base.y)+' mm')
+    d.recompute()
+    for a,b in [(shell,ref[0]),(lid,ref[5])]:
+        log(a.Name+' '+str(a.Shape.Volume)+' vs '+str(b.Volume))
+        assert a.Shape.isValid() and abs(a.Shape.Volume-b.Volume)<.01
+    prm.CaseLength=41
+    prm.CaseWidth=29
+    d.recompute()
+    assert abs(lid.Shape.BoundBox.XLength-41)<.01 and abs(shell.Shape.BoundBox.YLength-29)<.01
+    prm.CaseLength=39
+    prm.CaseWidth=28
+    d.recompute()
+    assert all('Invalid' not in a.State for a in d.Objects)
+    for a in d.Objects:
+        if hasattr(a,'Shape'): a.Visibility=a in [shell,lid]+heads+jack.Group
+    def orient():
+        v=Gui.activeDocument().activeView()
+        v.setCameraOrientation(App.Rotation(V(1,-.8,0),V(0,0,1),V(-.8,-1,.75),'ZXY'))
+        v.fitAll()
+        Gui.updateGui()
+    orient()
+    out=folder/('PP417-C-'+mode+'.FCStd')
+    d.saveAs(str(out))
+    App.closeDocument(d.Name)
+    saved=App.openDocument(str(out))
+    saved.recompute()
+    orient()
+    solids=[a.Shape for a in saved.Objects if hasattr(a,'Shape') and a.Visibility]
+    log('Reopened '+str(len(solids))+' bodies')
+    assert len(solids)==len(ref) and all(a.isValid() for a in solids)
+    assert abs(sum(a.Volume for a in solids)-sum(a.Volume for a in ref))<.02
+    log('PASS '+mode)
+    if testdir:App.closeDocument(saved.Name)
+try:
+    log('START '+str(App.Version()[:3]))
+    for choice in ('sma','lemo'):build(choice)
+    log('DONE')
+except Exception:
+    log(traceback.format_exc())
+finally:
+    if testdir:
+        from PySide import QtCore
+        QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)
