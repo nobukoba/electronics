@@ -1,5 +1,7 @@
 # PP417 Rev U　CR2032・2.5 V安定化電源・M2皿ねじ4本
 
+**[設計の知見](docs/lessons.md) ｜ [6構成の試作ZIP](packages/) ｜ [初回測定](docs/bench.md)**
+
 50 Ω直結で **約−800 mV**、半値幅約3.14 ns（ngspice単発解析、未実測）。Rev Tと同じ31.15 × 25.5 mm、TPS7A0225、取付穴4個、測定点10個。ケース形状と測定点の位置を維持。端子込み29点、21品種。**試作用。U3の瞬時電流と繰り返し動作の確認前に量産しないこと。**
 
 [回路図](docs/circuit.pdf)・[共通KiCad](docs/PP417-U-KiCad.zip)・[SMA専用KiCad](jlcpcba/SMA-only-KiCad.zip)・[部品型番](assembly/parts-U.csv)・[試験条件と解析結果](spice/)
@@ -32,7 +34,7 @@ SW1のON接点を入力VINへ変更。U4の1 INと3 ENをVIN、2 GNDと4 NCをVE
 
 ## 起動試験
 
-[パッドの位置](docs/probes.csv)と[Rev Lの測定手順](../rev-l/)を参照。ただし電源回路が変わったため以下を優先する。
+[Rev Uの測定手順と故障切り分け](docs/bench.md)・[パッドの位置](docs/probes.csv)・[記録用CSV](docs/bench.csv)
 
 - 電池を抜き、SW1をONにして1とC13の1番の導通を確認。1とGの直結は想定していない。短絡がないことを確認してから電池を入れる。
 - 独立した電池式テスターで1−2は電池電圧、C13の1番−2はON時のVIN、G−2は安定化中に約2.5 V。接地型オシロのグランドはGか同軸外導体のみ。TP2に接地しない。

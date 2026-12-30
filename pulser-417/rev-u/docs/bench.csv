@@ -1,0 +1,1 @@
+board_id,variant,J1,cell_loaded_V,VIN_V,LDO_V,temp_C,cable_type,length_m,termination_ohm,scope,bandwidth_MHz,sample_GSa_s,averages,rate_kHz,baseline_mV,peak_relative_mV,FWHM_ns,fall_10_90_ns,recovery_90_10_ns,reverse_mV,avg_current_mA,trace_file,notes

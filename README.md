@@ -1,3 +1,9 @@
+## [携帯型パルサー 417 ・ Rev U](pulser-417/rev-u/)
+
+CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。PMT波形の再現にはRLC版を推奨。
+
+[設計の知見](pulser-417/rev-u/docs/lessons.md) ｜ [試作用データ6構成](pulser-417/rev-u/packages/) ｜ [初回測定・故障切り分け](pulser-417/rev-u/docs/bench.md)
+
 **[Rev T共通基板 ・ RC版とRLC版の比較、選択用BOM](pulser-417/rev-t/variants/)**
 
 **[Rev T ・ PMT波形を82 nHで整形、50 Ω直結で約−800 mV](pulser-417/rev-t/)**
