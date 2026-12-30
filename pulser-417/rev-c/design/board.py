@@ -19,6 +19,19 @@ def fptext(r,lib=False):
     if k=='lemo':
         s[0]=s[0].replace('(attr smd)','(attr through_hole)')
         s.append('(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/LEMO-EPL.00.250.NTN.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 180)))')
+    if SMA_BUILD:
+        if k=='lemo' and not lib:
+            s.pop()  # no mechanical model at the unpopulated position
+            s[0]=s[0].replace('attr through_hole','attr through_hole dnp')
+        model={'CR2032_3034TR':'${KIPRJMOD}/BT1.step','BWSMA_KE_P001':'${KIPRJMOD}/J1.step',
+               'R0603':'Resistor_SMD.3dshapes/R_0603_1608Metric.step',
+               'C0603':'Capacitor_SMD.3dshapes/C_0603_1608Metric.step',
+               'C0805':'Capacitor_SMD.3dshapes/C_0805_2012Metric.step',
+               'SOT23_5':'Package_TO_SOT_SMD.3dshapes/SOT-23-5.step'}.get(fp)
+        if model:
+            if k not in ('sma','clip'):model='${KICAD10_3DMODEL_DIR}/'+model
+            rot=180 if k=='gate' else 0
+            s.append(f'(model "{model}" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 {rot})))')
     if not lib:
         mpn,code,brand,_=catalog[k]
         for key,val in [('MPN',mpn),('LCSC',code),('Manufacturer',brand),('Datasheet',source(k))]:

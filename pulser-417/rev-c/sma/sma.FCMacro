@@ -1,0 +1,79 @@
+"""FreeCAD 26.3: mount the KiCad PCB assembly in the Rev C SMA housing."""
+from pathlib import Path
+import os,traceback
+import FreeCAD as App,FreeCADGui as Gui,Part
+root=Path(__file__).resolve().parent
+test=os.getenv('PP417_BUILD')
+V=App.Vector
+def log(s):
+    if test:
+        with open(Path(test)/'sma-status.txt','a') as f:f.write(s+'\n')
+    else:App.Console.PrintMessage(s+'\n')
+def build():
+    housing=Part.read(str(root.parent/'cad/fit/fit-sma.step')).Solids[-7:-1]
+    parts=Part.read(str(root/'board.step')).Solids
+    assert len(parts)==38 and len(housing)==6
+    # KiCad STEP origin on lower-left laminate face, not the outer copper.
+    for ob in parts: ob.translate(V(1.8,1.6,5.335))
+    cell=Part.makeCylinder(10,3.2,V(24.9,14,6.93))
+    for a in housing+[cell]:
+        for b in parts:
+            if a.BoundBox.intersect(b.BoundBox):
+                assert a.common(b).Volume<1e-6,(a.BoundBox,b.BoundBox)
+    jack=[p for p in parts if p.BoundBox.XMin<1.801 and p.BoundBox.XMax<6]
+    assert len(jack)==15
+    assert abs(min(p.BoundBox.XMin for p in jack)+7.7)<.001
+    assert min(p.distToShape(housing[4])[0] for p in jack)>.29
+    assert min(p.distToShape(housing[5])[0] for p in jack)>.4
+    board=[p for p in parts if p.BoundBox.XLength>35]
+    assert len(board)==1
+    clip=[p for p in parts if p.BoundBox.ZMax>7 and p.BoundBox.XMin>10]
+    assert len(clip)==5
+    smt=[p for p in parts if p not in jack+board+clip]
+    assert len(smt)==17
+    d=App.newDocument('PP417_SMA')
+    d.Label='PP417 Rev C / J1 SMA'
+    def add(label,shapes,color):
+        feat=d.addObject('Part::Feature','Component')
+        feat.Label=label
+        feat.Shape=Part.makeCompound(shapes)
+        feat.ViewObject.ShapeColor=tuple(int(color[i:i+2],16)/255. for i in (0,2,4))
+        feat.ViewObject.DisplayMode='Shaded'
+        feat.ViewObject.Deviation=.13
+    add('J1 / BWSMA-KE-P001',jack,'dca342')
+    add('PCB',board,'16816b')
+    add('SMT',smt,'404752')
+    add('BT1 / 3034TR',clip,'aebcc4')
+    add('CR2032',[cell],'ced5de')
+    add('Base',[housing[4]],'20465c')
+    add('Lid',[housing[5]],'30657c')
+    add('M2 heads',housing[:4],'8597ad')
+    d.recompute()
+    def view():
+        v=Gui.activeDocument().activeView()
+        v.setCameraOrientation(App.Rotation(V(1,-.9,0),V(0,0,1),V(-.9,-1,1.15),'ZXY'))
+        v.fitAll()
+        Gui.updateGui()
+        return v
+    view()
+    path=root/'PP417-C-SMA.FCStd'
+    d.saveAs(str(path))
+    App.closeDocument(d.Name)
+    d=App.openDocument(str(path))
+    d.recompute()
+    assert sum(len(o.Shape.Solids) for o in d.Objects)==45
+    assert all(o.Shape.isValid() for o in d.Objects)
+    Part.makeCompound([o.Shape for o in d.Objects]).exportStep(str(root/'PP417-C-SMA.step'))
+    assert len(Part.read(str(root/'PP417-C-SMA.step')).Solids)==45
+    view().saveImage(str(root/'closed.png'),1000,700,'Current')
+    for o in d.Objects:
+        if o.Label in ('Lid','M2 heads'):o.Visibility=False
+    view().saveImage(str(root/'open.png'),1000,700,'Current')
+    log('PASS 45 solids; J1 clearances to base/lid mm: '+str([round(min(p.distToShape(x)[0] for p in jack),4) for x in housing[4:]]))
+    if test:App.closeDocument(d.Name)
+try:build()
+except Exception:log(traceback.format_exc())
+finally:
+    if test:
+        from PySide import QtCore
+        QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)

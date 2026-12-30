@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv, json, uuid, math
 ROOT=Path(__file__).resolve().parents[1]
+SMA_BUILD=False
 PCB=ROOT/'pcb'
 SCH=ROOT/'schematics'
 def uid(s): return str(uuid.uuid5(uuid.NAMESPACE_URL,'nobukoba/electronics/417/C/'+s))
@@ -56,7 +57,10 @@ def source(k):
     return 'https://jlcpcb.com/partdetail/'+catalog[k][1]
 nets=['']+sorted({n for k,ns,*_ in parts.values() for n in ns})
 number=nets.index
-def value(k):return {'gate':'74LVC1G132','clip':'CR2032 / 3034TR','sma':'SMA / FIT ONE','lemo':'LEMO 00 / FIT ONE'}.get(k,k)
+def value(k):
+    if SMA_BUILD and k in ('sma','lemo'):
+        return 'SMA 50R' if k=='sma' else 'LEMO 00 DNP'
+    return {'gate':'74LVC1G132','clip':'CR2032 / 3034TR','sma':'SMA / FIT ONE','lemo':'LEMO 00 / FIT ONE'}.get(k,k)
 def padlist(fp):
     # Pad geometry as mounted. No paste on bare battery terminal or wave-soldered SMA.
     if fp=='SOT23_5':

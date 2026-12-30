@@ -27,6 +27,8 @@ def build(tmp):
     for file in ['pulser-417.kicad_pro','pulser-417.kicad_pcb','fp-lib-table']:
         shutil.copy(PCB/file,project)
     shutil.copytree(PCB/'PP417.pretty',project/'PP417.pretty')
+    if SMA_BUILD:
+        for name in ('J1.step','BT1.step'): shutil.copy(PCB/name,project)
     sch=project/'pulser-417.kicad_sch'
     pcb=project/'pulser-417.kicad_pcb'
     print('KiCad',cli('version'))
@@ -38,6 +40,7 @@ def build(tmp):
     pins={(node.get('ref'),int(node.get('pin'))):n.get('name') for n in xml.findall('./nets/net') for node in n.findall('node')}
     expected={(ref,i):net for ref,(_,ns,*_) in parts.items() for i,net in enumerate(ns,1)}
     assert pins==expected
+    omit={'J2'} if SMA_BUILD else {'J1','J2'}
     grouped={}
     for comp in xml.findall('./components/comp'):
         ref=comp.get('ref')
@@ -45,7 +48,9 @@ def build(tmp):
         data={f.get('name'):f.text for f in comp.findall('fields/field')}
         mpn,code,maker,fp=catalog[key]
         assert data['MPN']==mpn and (data.get('LCSC') or '')==code and data['Manufacturer']==maker
-        if ref in ('J1','J2'): continue
+        if SMA_BUILD:
+            assert (comp.find("./property[@name='dnp']") is not None)==(ref=='J2'),ref
+        if ref in omit: continue
         grouped.setdefault(key,[]).append(ref)
     cli('pcb','export','pos','--format','csv','--units','mm','--side','both','--smd-only','--use-drill-file-origin','-o',tmp/'pos.csv',pcb)
     pos=[]
@@ -56,11 +61,11 @@ def build(tmp):
             assert catalog[key][3]==row['Package']
             assert abs(float(row['PosX'])-x)<1e-5 and abs(float(row['PosY'])-24.8+y)<1e-5
             assert (float(row['Rot'])-a)%360==0 and row['Side']==('top' if ref=='BT1' else 'bottom')
-            if ref=='J1':continue
+            if ref in omit:continue
             pos.append([ref,f'{x:.3f}',f'{24.8-y:.3f}',row['Side'].capitalize(),a%360])
-    assert sorted(ref for g in grouped.values() for ref in g)==sorted(r[0] for r in pos)==sorted(set(parts)-{'J1','J2'})
-    csvfile('select-one.csv',['Ref','Maker','MPN','Source'],[[r,catalog[k][2],catalog[k][0],source(k)] for r,k in [('J1','sma'),('J2','lemo')]])
-    print(len(pins),'pins,',len(pos),'SMT placements,',len(grouped),'order codes checked')
+    assert sorted(ref for g in grouped.values() for ref in g)==sorted(r[0] for r in pos)==sorted(set(parts)-omit)
+    if not SMA_BUILD: csvfile('select-one.csv',['Ref','Maker','MPN','Source'],[[r,catalog[k][2],catalog[k][0],source(k)] for r,k in [('J1','sma'),('J2','lemo')]])
+    print(len(pins),'pins,',len(pos),'placements,',len(grouped),'order codes checked')
     csvfile('CPL-C.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],pos)
     csvfile('BOM-C.csv',['Comment','Designator','Footprint','LCSC Part #'],
             [[catalog[k][0],','.join(sorted(rs)),catalog[k][3],catalog[k][1]] for k,rs in grouped.items()])
@@ -68,7 +73,7 @@ def build(tmp):
             [[','.join(rs),len(rs),value(k),catalog[k][2],catalog[k][0],catalog[k][1],'https://jlcpcb.com/partdetail/'+catalog[k][1]] for k,rs in grouped.items()])
     cli('sch','export','pdf','-o',ROOT/'docs/circuit.pdf',sch)
     for side in ('top','bottom'):
-        cli('pcb','render','--width','1100','--height','850','--side',side,'--quality','basic','--background','opaque','-o',ROOT/'docs'/(side+'.png'),pcb)
+        cli('pcb','render','--width','1100','--height','850','--zoom','.74' if SMA_BUILD else '1','--side',side,'--quality','basic','--background','opaque','-o',ROOT/'docs'/(side+'.png'),pcb)
     ger=tmp/'gerber'
     ger.mkdir()
     cli('pcb','export','gerbers','--use-drill-file-origin','--layers','F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts','-o',str(ger)+os.sep,pcb)

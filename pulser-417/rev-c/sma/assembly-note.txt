@@ -1,0 +1,7 @@
+PP417 Rev C - SMA assembly review only
+Fit J1 BWSMA-KE-P001 (C496550), leave J2 empty. 19 placements.
+J1 straddles LEFT PCB edge. Pin 5 on BOTTOM, shield tabs on BOTH faces.
+J1 CPL point = land centroid (2.30, 12.40 mm), not body center.
+No solder paste for J1. Please verify rotation and 1.70 mm slot fit on finished 1.60 mm PCB.
+Connector protrusion 9.50 mm. Do not mount across a 2 mm panel gap.
+Confirm depanelization sequence and separate soldering operation before production.

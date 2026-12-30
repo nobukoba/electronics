@@ -61,7 +61,7 @@ def place(r,x,y):
         wire(px,py,ex,ey)
         label(net,ex,ey,a==0)
     body.append(f'''(symbol(lib_id "PP417:{key}")(at {xy(x,y)} 0)(unit 1)
-    (in_bom yes)(on_board yes)(dnp no)(uuid {uid(r)}) {fields} {pl}
+    (in_bom yes)(on_board yes)(dnp {'yes' if SMA_BUILD and r=='J2' else 'no'})(uuid {uid(r)}) {fields} {pl}
     (instances(project "pulser-417"(path "/{page}"(reference "{r}")(unit 1)))))''')
 text('417   /   NEGATIVE PULSE GENERATOR',17,21,2.4)
 text('REV C     |     3 V COIN CELL     |     50 OHM LOAD     |     ENGINEERING PROTOTYPE',136,21,1.38)
@@ -108,7 +108,7 @@ place('BT1',55.88,149.86)
 place('C8',147.32,149.86)
 place('J1',217.17,123.19)
 place('J2',261.62,123.19)
-text('Install J1 OR J2 after PCBA. Never populate both.',202,138,1.16)
+text('FIT J1 SMA ONLY. J2 = DNP. Pin 5 on bottom.' if SMA_BUILD else 'Install J1 OR J2 after PCBA. Never populate both.',202,138,1.16)
 text('Supply bypass   /   C3, C4, C5 at U1, U2, U3',114,135.89)
 text('Battery positive = SHIELD = coax shell',19,166,1.32)
 text('VEE = battery negative. Do not ground VEE.',19,171,1.32)
@@ -125,4 +125,6 @@ lib='\n'.join(s.replace('(symbol "'+k+'"','(symbol "PP417:'+k+'"',1) for k,s in 
 sheet=f'''(kicad_sch (version 20231120)(generator "pp417")(uuid {page})(paper "A4")
 (title_block(title "417 | selectable pocket pulser")(rev "C")(company "nobukoba / electronics"))
 (lib_symbols {lib})'''+'\n'.join(body)+'(sheet_instances(path "/" (page "1"))))'
+if SMA_BUILD:
+    sheet=sheet.replace('selectable pocket pulser','SMA pocket pulser').replace('REV C     |','REV C SMA |')
 write(SCH/'pulser-417.kicad_sch',sheet)
