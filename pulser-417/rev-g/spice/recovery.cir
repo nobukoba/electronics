@@ -1,0 +1,47 @@
+* Rev G PMT / edge model. Reference 0 = battery positive. Clock starts low.
+.param BAT=3 VTFR=.56167 TPD=3.5n RON=15 STEPPS=5p
+Vbat vee 0 {-BAT}
+V1 clk 0 PULSE({-BAT} 0 5n 1n 1n 50u 100u)
+R2 clk delay 1k
+C2 delay vee 22p
+Cin delay vee 4.5p
+* Only rising CLK and rising DELAY: U2 switch with transport delay.
+B2 d 0 V=-BAT*(.5+.5*tanh((V(delay,vee)-VTFR*BAT)/.08))
+T2 d 0 inv 0 Z0=50 TD={TPD} REL=100 ABS=1e20
+Rinv inv 0 50
+* U3 NAND with half-supply threshold, effective finite slew and driver resistance
+B3 y 0 V=-BAT*(.5+.5*tanh((min(V(clk,vee),V(inv,vee))-.5*BAT)/.12))
+T3 y 0 z 0 Z0=50 TD={TPD} REL=100 ABS=1e20
+Rz z 0 50
+Eisolate ramp 0 z 0 1
+Rrise ramp slew 100
+Cslew slew 0 4p
+* Open drain: voltage-dependent sink, limited to a nominal 24 mA.
+* Test assumptions, no vendor macro-model. Return is via R7.
+Bod drv vee I={max(0,min(1,-V(slew)/BAT))*0.024*tanh(V(drv,vee)/(RON*0.024))}
+Cdrv drv 0 4p
+C11 drv 0 8.2p
+R7 drv 0 22k
+C10 drv ac 5.6p
+R5 ac match 470
+R6 match 0 56
+C9 match 0 10p
+C7 match out 4.7n
+R3 out vee 105k
+R4 out en 105k
+C6 en vee 1n
+* Single common launch, assumed parasitics including the short PCB route
+.param Ljack=2n Cpad=1p
+Cpth out 0 {Cpad}
+Ljack out front {Ljack}
+Cjack front 0 1p
+Tline front 0 scope 0 Z0=50 TD=5n REL=100 ABS=1e20
+Rscope scope 0 50
+.tran 50p 51u 0 50p
+.meas tran baseline FIND v(scope) AT=1n
+.meas tran negative MIN v(scope) FROM=10n TO=40n
+.meas tran rebound MAX v(scope) FROM=40n TO=5u
+.meas tran end_reset FIND v(drv) AT=5u
+.meas tran trailing_min MIN v(scope) FROM=49u TO=51u
+.meas tran trailing_max MAX v(scope) FROM=49u TO=51u
+.end

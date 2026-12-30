@@ -1,0 +1,6 @@
+baseline            =  -1.427891e-03
+negative            =  -1.027946e-01 at=  1.642500e-08
+rebound             =  4.877317e-04 at=  4.922500e-08
+end_reset           =  -9.732359e-06
+trailing_min        =  -1.427891e-03 at=  5.001217e-05
+trailing_max        =  -1.427891e-03 at=  5.002262e-05
