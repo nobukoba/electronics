@@ -1,6 +1,8 @@
+**[Rev D ・ 同じ5穴にL字SMAまたはLEMO 00を実装する小型パルサー](rev-d/)**
+
 **[Rev C SMA 実装仕様・設計と発注前確認データ](rev-c/sma/)**
 
-**[最新の Rev C ・ 端子はんだ付け選択式の PCB と組立モデル](rev-c/)**
+**[Rev C ・ 端子はんだ付け選択式の PCB と組立モデル](rev-c/)**
 
 # Pocket Pulser 417 ・ Rev A
 

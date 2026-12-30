@@ -1,3 +1,5 @@
+**[Rev D ・ 同じ5穴にL字SMAまたはLEMO 00を実装する小型パルサー](pulser-417/rev-d/)**
+
 # 携帯型 NIM パルサー 417
 
 [Rev A の回路図と基板](pulser-417/) ｜ [KiCad 一式](pulser-417/docs/PP417-A-KiCad.zip) ｜ [ケース](pulser-417/cad/sma/) ｜ [部品と予算](pulser-417/assembly/)
