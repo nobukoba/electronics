@@ -1,0 +1,30 @@
+"""Confirm bottom copper, exposed mask and absence of stencil on all ten probes."""
+from pathlib import Path
+import csv,zipfile,re
+root=Path(__file__).resolve().parents[1]
+with (root/'docs/probes.csv').open() as f:rows=list(csv.reader(f))[1:]
+assert [r[1] for r in rows]==['BAT_P','VEE','SHIELD','EN','TIME','CLK','DELAY','INV','DRV','SHIELD']
+for k in ['shared-SMA','shared-LEMO','SMA-only']:
+    d=root/'jlcpcba'/k
+    with zipfile.ZipFile(d/(k+'-Gerber.zip')) as z:
+        def layer(ext):return z.read(next(x for x in z.namelist() if x.endswith(ext))).decode()
+        cu,mask,paste=map(layer,['.gbl','.gbs','.gbp'])
+        for ref,net,x,y,dia in rows:
+            pos=f'X{round((29-float(x))*1e6)}Y{round((25.5-float(y))*1e6)}D03*'
+            for layerdata in (cu,mask):
+                assert layerdata.count(pos)==1
+                before=layerdata.split(pos)[0]
+                tool=re.findall(r'^D(\d+)\*',before,re.M)[-1]
+                assert f'%ADD{tool}C,{float(dia):.6f}*%' in layerdata
+                if layerdata==cu:
+                    assert re.findall(r'%TO.N,([^*]+)',before)[-1]==net
+                    assert re.findall(r'%TO.P,([^,]+),',before)[-1]==ref
+            assert pos not in paste and ',TP' not in paste
+    for typ in ['BOM','CPL']:
+        p=k+'-'+typ+'.csv'
+        data=(d/p).read_text()
+        old=root.parent/'rev-k/jlcpcba'
+        prior=old/k/p if typ=='CPL' else old/'margin'/(k+'-margin-BOM.csv')
+        assert 'TP' not in data
+        if typ=='BOM': assert data==prior.read_text()
+    print(k,'10 pads verified, BOM unchanged')
