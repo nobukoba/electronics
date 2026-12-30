@@ -1,8 +1,10 @@
 # 携帯型パルサー 417
 
-CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。PMT波形の再現にはRLC版を推奨。
+CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。[Rev V](rev-v/) でコイル2個の案を追加。比較試作では1個のRLC版と同じ条件で測る。
 
-[設計の知見](rev-u/docs/lessons.md) ｜ [試作用データ6構成](rev-u/packages/) ｜ [初回測定・故障切り分け](rev-u/docs/bench.md)
+[Rev Vの解析](rev-v/spice/) ｜ [Rev V試作9構成](rev-v/packages/)
+
+[Rev Uの設計の知見](rev-u/docs/lessons.md) ｜ [Rev U試作用データ6構成](rev-u/packages/) ｜ [初回測定・故障切り分け](rev-u/docs/bench.md)
 
 **[Rev U ・ RCの立ち下がりを改善、同じ基板にRLCも実装可能](rev-u/)**
 

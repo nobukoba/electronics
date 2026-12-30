@@ -1,0 +1,13 @@
+PP417 Rev V / Standard double-sided assembly / 31.15 x 25.5 mm
+Fit exactly the J1 part in the BOM. Please flag any part shortage or incompatibility before production. Do not omit J1 or substitute a different connector.
+Top view, lower left datum, mm. Check orientation against copper before release.
+J1 points LEFT (-X), axis Y=13.100. No stencil at J1. Allow for connector overhang and assembly after SMT. Keep tabs clear of J1 and SW1.
+C496550 only: edge launch, slide fully against left edge X=0, signal finger on TOP. Solder both pairs of shield fingers. Confirm finished board fits nominal 1.7 mm gap. On shared board, check solder wicking into overlapping PTHs.
+C3195418 only: right-angle LEMO on top. Center signal X=4.100 Y=13.100. Please confirm a finished PTH range of 0.80-0.90 mm for all five J1 holes, nominal 0.85 mm, per LEMO P10. Flag any exception.
+BT1 top: contact tabs X=18.500, Y=2.265 and 24.235. No solder on bare central cell contact. Do not install battery.
+SW1 bottom: actuator toward -Y. Locators (9.9,1.8) and (12.9,1.8). Pin 1 (13.65,3.75).
+Bottom IC pin 1 pad centers viewed through top: U1 (25.30,15.95), U2 (19.70,19.95), U3 (15.2875,14.70).
+TP1-TP10 are bare ENIG test pads, no paste or parts. Please confirm panel rails, J1 post-SMT soldering and depanelized delivery before release.
+U4 bottom TPS7A0225PDBVR pin 1 at X18.600 Y1.850, pad 5 at X21.200 Y1.850 viewed from top. Check pin 1 against library. Pin 4 intentionally tied to VEE per TI.
+
+Fit both inductors and C14. Check L1 and L2 land patterns and clearance before assembly.

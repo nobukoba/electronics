@@ -1,0 +1,3 @@
+scenario,diameter_mm,reach_mm,base_gap_mm,lid_gap_mm,pcb_gap_mm,min_gap_mm
+AF8,9.2376,5.4100,2.6900,2.6900,4.0900,2.6900
+oversize,10.0000,6.0000,2.1000,2.1000,3.5000,2.1000
