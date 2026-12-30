@@ -1,3 +1,5 @@
+**[Rev U ・ RCの立ち下がりを改善、同じ基板にRLCも実装可能](rev-u/)**
+
 **[Rev T共通基板 ・ RC版とRLC版の比較、選択用BOM](rev-t/variants/)**
 
 **[Rev T ・ PMT波形を82 nHで整形、50 Ω直結で約−800 mV](rev-t/)**

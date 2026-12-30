@@ -1,0 +1,74 @@
+* Rev U, SW1 on, TI PSpice macros. Global zero = cell negative, coax shield = vp
+.include SN74LVC1G132.cir
+.include SN74LVC1G38.cir
+.param BAT=3
+Vbat cell 0 {BAT}
+Rb cell raw 15
+Rsw raw vin 0.1
+C13 vin 0 10u
+Iq vin 0 25n
+Breg reg 0 V=max(0,min(2.5,v(vin)-0.05))
+Rreg reg vp 0.25
+Bload vin 0 I=max(0,i(Breg)*(-1))
+Ct6 clk vp .15p
+Ct7 delay vp .15p
+Ct8 inv vp .15p
+Lpkg drv pin 1n
+Rbulk vp cb 0.12
+C8 cb 0 10u
+Rlocal vp dec 0.05
+C3 dec 0 100n
+C4 dec 0 100n
+C5 dec 0 100n
+Vtime sense 0 PULSE(2.5 0 10n 2n 2n 50u 100u)
+XU1 clk sense en vp 0 SN74LVC1G132
+R2 clk delay 1k
+C2 delay 0 22p
+XU2 inv vp delay vp 0 SN74LVC1G132
+Vs drv sink 0
+XU3 sink inv clk vp 0 SN74LVC1G38
+R9 pad9 post 18
+Cpin pin vp 0.55p
+Cstray post vp 0.63p
+R7 pin vp 22k
+LC10 post lC10 0.6n
+RC10 lC10 rC10 0.1
+C10 rC10 ac 27p
+Lpad5 mid pad5 0.35n
+Lpad9 pin pad9 0.35n
+Lpad1 ac pad1 0.35n
+R_L1 pad1 mid 1
+L14 post la .6n
+R14 la lb .1
+C14 lb vp 6.8p
+LC12 mid l12 0.6n
+RC12 l12 c12 0.1
+C12 c12 vp 3.9p
+R5 pad5 match 5.1
+R6 match vp 22000
+LC9 match lC9 0.6n
+RC9 lC9 rC9 0.1
+C9 rC9 vp 1p
+LC7 match lC7 0.6n
+RC7 lC7 rC7 0.1
+C7 rC7 out 4.7n
+R3 out 0 105k
+R4 out en 105k
+C6 en 0 1n
+Cvia out vp 0.5p
+Lvia out bstart 1.5n
+Tpad bstart vp bend vp Z0=49.9045837 TD=25.842327360000002p
+Lcontact bend jack 0.5n
+Ccontact jack vp 0.5p
+Tcable jack vp front vp Z0=50 TD=5.054001442396243e-09
+Rscope front vp 50
+Ediff diff 0 front vp 1
+.options method=gear temp=25
+.tran 2p 58n
+.control
+set noaskquit
+run
+wrdata samples.tsv v(diff) i(Vs) v(vin) v(vp)
+quit
+.endc
+.end
