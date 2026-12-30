@@ -1,0 +1,12 @@
+* 417 concept, single external termination. Ideal high-idle CMOS with assumed Ron.
+Vgate drv 0 PULSE(3.3 0 20n 1n 1n 7n 100u)
+Rdriver drv pad 15
+Rseries pad ac 85
+Cblock ac jack 4.7n
+Rshunt jack 0 100
+Tcoax jack 0 scope 0 Z0=50 TD=5n
+Rscope scope 0 50
+.tran 20p 120n
+.measure tran minimum MIN v(scope) FROM=24n TO=40n
+.measure tran width TRIG v(scope) VAL=-0.41 FALL=1 TARG v(scope) VAL=-0.41 RISE=1
+.end
