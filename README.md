@@ -1,3 +1,5 @@
+**[Rev T共通基板 ・ RC版とRLC版の比較、選択用BOM](pulser-417/rev-t/variants/)**
+
 **[Rev T ・ PMT波形を82 nHで整形、50 Ω直結で約−800 mV](pulser-417/rev-t/)**
 
 **[Rev S ・ U3電流低減と電磁界解析、50 Ω直結で約−800 mV](pulser-417/rev-s/)**
