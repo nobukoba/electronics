@@ -3,6 +3,7 @@ from pathlib import Path
 import csv, json, uuid, math
 ROOT=Path(__file__).resolve().parents[1]
 
+SMA_ONLY=(ROOT/'sma-only.flag').exists()
 PCB=ROOT/'pcb'
 SCH=ROOT/'schematics'
 def uid(s): return str(uuid.uuid5(uuid.NAMESPACE_URL,'nobukoba/electronics/417/J/'+s))
@@ -12,7 +13,7 @@ catalog={
 'MSK12C02':('MSK12C02','C431540','SHOU HAN','SW_MSK12C02'),
 'gate':('SN74LVC1G132DBVR','C403723','Texas Instruments','SOT23_5'),
 'clip':('3034TR','C5213768','Keystone','CR2032_3034TR'),
-'lemo':('EPL.00.250.NTN','','LEMO','J1_EDGE_EPL'),
+'lemo':('EPL.00.250.NTN','C3195418','LEMO','J1_EDGE_EPL'),
 'sma':('BWSMA-KE-P001','C496550','BAT WIRELESS','J1_EDGE_EPL'),
 '105k':('0603WAF1053T5E','C16840','UNI-ROYAL','R0603'),
 'od':('SN74LVC1G38DCKR','C485079','Texas Instruments','SC70_5'),
@@ -28,6 +29,8 @@ catalog={
 '100n':('CC0603KRX7R9BB104','C14663','YAGEO','C0603'),
 '4n7':('0603B472K500NT','C53987','FH','C0603'),
 '10u':('CL21A106KAYNNNE','C15850','Samsung','C0805')}
+if SMA_ONLY:
+    catalog['sma']=(*catalog['sma'][:3],'BWSMA_KE_P001')
 # SHIELD is switched battery positive and coax reference. VEE is battery negative.
 P='SHIELD'
 N='VEE'
@@ -68,7 +71,7 @@ def source(k):
 nets=['']+sorted({n for k,ns,*_ in parts.values() for n in ns})
 number=nets.index
 def value(k):
-    return {'od':'74LVC1G38','gate':'74LVC1G132','clip':'CR2032 / 3034TR','sma':'SMA / LEMO 00','lemo':'LEMO 00 / FIT ONE'}.get(k,k)
+    return {'od':'74LVC1G38','gate':'74LVC1G132','clip':'CR2032 / 3034TR','sma':'BWSMA-KE-P001' if SMA_ONLY else 'SMA / LEMO 00','lemo':'LEMO 00 / FIT ONE'}.get(k,k)
 def padlist(fp):
     # Pad geometry as mounted. No paste on bare battery terminal or hand-soldered connector.
     if fp=='SW_MSK12C02':
@@ -79,6 +82,7 @@ def padlist(fp):
         return [(1.3,y,1.1,.6,'B',True) for y in (-.95,0,.95)]+[(-1.3,y,1.1,.6,'B',True) for y in (.95,-.95)]
     if fp=='CR2032_3034TR':
         return [(0,-10.985,5.8,1.8,'F',True),(0,0,5,5,'F',False),(0,10.985,5.8,1.8,'F',True)]
+    if fp=='BWSMA_KE_P001':return []
     if fp=='J1_EDGE_EPL':
         return [(x,y,1.6,1.6,'F',False) for x,y in [(-2.54,2.54),(-2.54,-2.54),(2.54,-2.54),(2.54,2.54),(0,0)]]
     a,w,h=(1,1,1.35) if fp=='C0805' else (.85,.9,.95)

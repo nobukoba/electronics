@@ -19,7 +19,7 @@ def fptext(r,lib=False):
     name=fp if lib else 'PP417:'+fp
     s=[f'(footprint "{name}" (layer "{side}.Cu") {loc} (attr smd)']
     if k=='sma':
-        s[0]=s[0].replace('(attr smd)','(attr through_hole)')
+        if not SMA_ONLY:s[0]=s[0].replace('(attr smd)','(attr through_hole)')
         s.append('(model "${KIPRJMOD}/J1.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 180)))')
     else:
         model={
@@ -51,9 +51,10 @@ def fptext(r,lib=False):
     if k=='sma':
         # Local +X points towards the board edge, mounted at 180 degrees.
         # Front shield holes share the SMA ground fingers. J1 has no stencil.
-        for i,v,layer in [(1,2.54,'F'),(2,-2.54,'F'),(3,-2.54,'B'),(4,2.54,'B'),(5,0,'F')]:
+        offset,span,gap=(1.4,'4.8 1.2',2.55) if SMA_ONLY else (1.6,'4.4 1.3',2.54)
+        for i,v,layer in [(1,gap,'F'),(2,-gap,'F'),(3,-gap,'B'),(4,gap,'B'),(5,0,'F')]:
             net='' if lib else f'(net {number(ns[i-1])} "{ns[i-1]}")'
-            s.append(f'(pad "{i}" smd rect (at 1.60 {v} {a}) (size 4.4 1.3) (layers "{layer}.Cu" "{layer}.Mask") {net})')
+            s.append(f'(pad "{i}" smd rect (at {offset} {v} {a}) (size {span}) (layers "{layer}.Cu" "{layer}.Mask") {net})')
     if k=='MSK12C02':
         for u in (-1.5,1.5):
             s.append(f'(pad "" np_thru_hole circle (at {u} 0)(size .9 .9)(drill .9)(layers "*.Cu" "*.Mask"))')
@@ -101,7 +102,14 @@ silk('ON',16.3,21.25)
 for r,(x,y) in zip(parts,[(24.8,13.35),(14.1,5.35),(13.3,14.3),(24.8,4.3),(29.4,6.55),(17.7,9.7),(21.3,4.7),(1.65,17.7),(7.4,20.05),(26.7,19.1),(9.85,18.1),(8.1,17.25),(3.55,8.32),(27.6,5.6),(17.8,2.25),(12.55,6.9),(13.2,18.4),(8.1,8.25),(10.15,8.1),(10.4,16.7),(10.55,6.75)]):
     silk(r,x-1.4 if x>=23 else x,y,'B',.8)
 # Fast path on B.Cu from U3.4 to shared OUT.
-track('OUT',(3.5,12.4),(4.84,12.4),(6,12.4),w=.55)
+tap=5.15 if SMA_ONLY else 4.84
+if SMA_ONLY:
+    track('OUT',(2.1,12.4),(tap,12.4),w=.55,side='F')
+    via('OUT',tap,12.4)
+    for v in (9.85,14.95):via(P,6.05,v)
+    track('OUT',(tap,12.4),(6,12.4),w=.55)
+else:
+    track('OUT',(3.5,12.4),(4.84,12.4),(6,12.4),w=.55)
 track('MATCH',(7.7,12.4),(8.5,12.4),(9.35,12.4),w=.48)
 track('MATCH',(8.5,12.4),(8.5,13.65),w=.35)
 track('MATCH',(8.5,12.4),(8.5,11.15),w=.35)
@@ -109,8 +117,8 @@ track('AC',(11.05,12.4),(10.65,13.7),w=.35)
 track('DRV',(13.0125,12.1),(12.12,12.1),(12.12,14.85),(11.57,15.4),(10.65,15.4),w=.30)
 track('DRV',(12.12,12.1),(12.12,11.57),(11.25,10.95),(9.87,10.95),w=.30)
 track(P,(8.5,9.45),(8.7,9.25),(9.87,9.25),(11.25,9.25),(12.55,9.25),w=.35)
-track('OUT',(4.84,12.4),(4.84,16.10),(4.45,16.60),(3.45,16.60),w=.2)
-track('OUT',(4.84,16.10),(5.4,16.55),(5.4,17),(5.4,18.4),(5.85,18.85),(6.55,18.85),w=.2)
+track('OUT',(tap,12.4),(tap,16.10),(4.45,16.60),(3.45,16.60),w=.2)
+track('OUT',(tap,16.10),(5.4,16.55),(5.4,17),(5.4,18.4),(5.85,18.85),(6.55,18.85),w=.2)
 track('EN',(8.25,18.85),(9.1,19.7),(27,19.7),(28.35,18.65),(28.35,17.5),(28.35,11.65),(27.2,10.5),(26.1,10.5),w=.2)
 track('TIME',(25.65,5.7),(26.6,5.7),(27.7,6.8),(27.7,8.2),(27.7,9),(27.15,9.55),(26.1,9.55))
 track('CLK',(23.5,11.45),(21.1,11.45),(18.95,11.45),(14.6875,11.45))
