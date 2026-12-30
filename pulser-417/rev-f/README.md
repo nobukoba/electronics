@@ -1,5 +1,7 @@
 # Pocket Pulser 417 · Rev F
 
+[PMTアナログ試験用の別実装（約−100 mV、50 Ω）](pmt/)
+
 **試作前、未発注。** 回路と PCB を更新。Rev E のケース、端子位置、電池、両面実装を維持した。
 
 ![ngspice comparison, simulated only](spice/results/compare.png)
