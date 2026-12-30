@@ -1,6 +1,6 @@
 # Pocket Pulser 417 ・ Rev A
 
-Phillips Scientific Model 417 を参考にした独自設計。CR2032 1個で動作し、50 Ω 終端の機器へ負パルスを送る。両面実装、SMA 出力。[着脱式の LEMO 00 変換](assembly/README.md#着脱式-lemo-00-出力) に対応する設計。**試作前。実測と JLC の実装審査は未完了。**
+Phillips Scientific Model 417 を参考にした独自設計。CR2032 1個で動作し、50 Ω 終端の機器へ負パルスを送る。両面実装、SMA 出力。次版は [SMA または LEMO 00 を1個選んで装着](assembly/README.md#出力端子の選択) する計画。**試作前。実測と JLC の実装審査は未完了。**
 
 [回路図 PDF](docs/circuit.pdf) ｜ [KiCad 10 一式](docs/PP417-A-KiCad.zip) ｜ [表面](docs/top.png) ｜ [裏面](docs/bottom.png) ｜ [ケース STEP](cad/sma/fit-draft.step)
 
