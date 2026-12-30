@@ -1,0 +1,37 @@
+* Rev G, TI PSpice macros. Global zero = cell negative, coax shield = vp
+.include SN74LVC1G132.cir
+.include SN74LVC1G38.cir
+.param BAT=3
+Vbat vp 0 {BAT}
+Vtime sense 0 PULSE({BAT} 0 10n 2n 2n 50u 100u)
+XU1 clk sense en vp 0 SN74LVC1G132
+R2 clk delay 1k
+C2 delay 0 22p
+XU2 inv vp delay vp 0 SN74LVC1G132
+XU3 drv inv clk vp 0 SN74LVC1G38
+C11 drv vp 8.2p
+Cstray drv vp 0.001p
+R7 drv vp 22k
+C10 drv ac 5.6p
+R5 ac match 470
+R6 match vp 56
+C9 match vp 10p
+C7 match out 4.7n
+R3 out 0 105k
+R4 out en 105k
+C6 en 0 1n
+Cpth out vp 1p
+Ljack out front 2n
+Cjack front vp 1p
+Tline front vp scope vp Z0=50 TD=5n REL=100 ABS=1e20
+Rscope scope vp 50
+Ediff diff 0 scope vp 1
+.options method=gear temp=25
+.tran 10p 85n
+.control
+set noaskquit
+run
+wrdata samples.tsv v(diff) v(clk) v(inv) v(drv)
+quit
+.endc
+.end

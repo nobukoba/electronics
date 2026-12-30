@@ -1,0 +1,3 @@
+mode,BAT,C11_pF,Cstray_pF,R5,C9_pF,swing_mV,FWHM_ns,lead_ns,recovery_ns,charge_pC,peak_mV,RMSE_mV,rebound_mV
+feedback,3,18,3,470,10,97.73785,3.56201,0.78648,6.46896,8.38054,-99.30413,4.29707,1.53872
+forced,3,18,3,470,10,97.73785,3.56201,0.78648,6.46896,8.38054,-99.30413,4.29707,1.53873
