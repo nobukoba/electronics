@@ -1,15 +1,15 @@
 # PP417 Rev K　側面電源スイッチ・CR2032・横付けSMA / LEMO 00
 
-**[皿ねじ＋市販六角ナットのケース（M2・M3）](nuts/)**。熱圧入不要。小型優先ならM2の4本止め。
+**標準ケースは[M2皿ねじ＋六角ナットの4本止め](nuts/)です。** SMA・LEMO 00ともに市販の[TRUSCO Y826-0212](https://axel.as-1.co.jp/asone/d/69-9298-48/)を4本使用。[標準ケース用金具表](nuts/m2/cad/hardware.csv)。熱圧入不要。
 
-**[JLC3DPのM3インサート対応ケースはこちら](m3/)**。以下は小型のM2版。基板は共通。
+別仕様は[M3ナット式](nuts/#m3後部2本止め)、[M3インサート式](m3/)、下記末尾のM2インサート式。基板は共通。
 
 プラスチックシンチレータ＋PMT模擬用。試作候補。共通基板を基本とし、J1はどちらか1個だけをはんだ付けする。ケースは端子の軸高に合わせて上下セットで選ぶ。交換パネルなし。
 
 |端子|ケース本体 mm|端子込み mm|3Dデータ|JLC3DP用 STL|
 |---|---|---|---|---|
-|[BWSMA-KE-P001](https://jlcpcb.com/partdetail/C496550) 横付け|34 × 29 × 13.65|42 × 29 × 13.65|[FreeCAD](cad/fit/PP417-fit-sma.FCStd) · [STEP](cad/fit/fit-sma.step)|[下](cad/fit/base-sma.stl) · [上](cad/fit/lid-sma.stl)|
-|[EPL.00.250.NTN](https://web.lemo.com/ged_drw/CD-EPL.00.250.NTN-01-en.pdf) L字|34 × 29 × 14|42.44 × 29 × 14|[FreeCAD](cad/fit/PP417-fit-lemo.FCStd) · [STEP](cad/fit/fit-lemo.step)|[下](cad/fit/base-lemo.stl) · [上](cad/fit/lid-lemo.stl)|
+|[BWSMA-KE-P001](https://jlcpcb.com/partdetail/C496550) 横付け|34 × 29 × 13.65|42 × 29 × 13.65|[FreeCAD](nuts/m2/cad/fit/PP417-fit-sma.FCStd) · [STEP](nuts/m2/cad/fit/fit-sma.step)|[下](nuts/m2/cad/fit/base-sma.stl) · [上](nuts/m2/cad/fit/lid-sma.stl)|
+|[EPL.00.250.NTN](https://web.lemo.com/ged_drw/CD-EPL.00.250.NTN-01-en.pdf) L字|34 × 29 × 14|42.44 × 29 × 14|[FreeCAD](nuts/m2/cad/fit/PP417-fit-lemo.FCStd) · [STEP](nuts/m2/cad/fit/fit-lemo.step)|[下](nuts/m2/cad/fit/base-lemo.stl) · [上](nuts/m2/cad/fit/lid-lemo.stl)|
 
 操作つまみの追加造形は不要。端子に合わせて上下ケースを各1個造形する。旧型とは上下セットで交換する。
 
@@ -46,13 +46,15 @@ R5 150 Ω、R8 330 Ω、C12 2 pF、R6 120 Ω、C10 3.9 pF、C11 22 pF に更新�
 - [Gerber試作版](gerber/PP417-K-single-DRAFT.zip) は単板31 × 25.8 mm、2層1.6 mm、1 oz、ENIG、ビアテント想定。両面 [BOM](assembly/BOM-K-DNP-J1.csv) と [CPL](assembly/CPL-K-DNP-J1.csv) はJ1を除く25点。JLCに面付け、端面加工、電池接点の無ペースト、部品の向きを確認する。
 - J1は[選択部品](assembly/select-one.csv)。C496550の図面（2025年7月 p.6）を基に表の信号と表裏のシールドに幅1.3 × 長さ4.4 mmのランドを設計。LEMO用5穴はピッチ5.08 mm角と中心、仕上がり径0.85 mm想定。先端側の2穴がSMA外脚の下に入る。両方ともJ1はペーストなし。JLCの一般的な実装対応表示だけではこの共用パターンの可否は未確定。JLC一括なら手付け工程と穴へのはんだ流れを事前相談する。
 - 電池を外した状態で、SMAの中心ピンを表にして基板端まで差し込む。公称スロット1.7 mmで余裕は0.1 mm。板厚とめっき込みの現物を確認し、無理に押し込まない。外脚を対角に仮止めし、中心と外脚4点を仕上げる。LEMOは表から差し込み裏ではんだ付け。各端子で信号と外導体の短絡、導通、引張と挿抜を確認する。
-- PA12想定。基板を入れる前に下ケース4か所にインサートを熱圧入する。CR2032は＋を上。金具と造形用データの区別は下記参照。
+- 標準ケースはPA12想定。底面に六角ナットを4個入れ、基板とCR2032（＋を上）を収めてふたを皿ねじで固定する。[組立手順](nuts/#組み立て)を参照。
 - [ナット掃引](cad/fit/nut-sweep.step) は同軸で回転・挿入する想定。[隙間](cad/nut-check.csv) は対辺8 mm・先端から5.41 mmで2.59 mm、外径10 mm・6 mmで2.00 mm。工具や大径ブーツは別確認。各組立STEPの37ソリッドで公称干渉なし。端子、ホルダ、部品は簡略形状。はんだ盛り、組立公差は未評価。
 - [Rev KのTIモデル解析と公差](spice/) を参照。配線・端子変更による寄生は未抽出。外導体はSW1経由で電池＋、VEEは電池−で接地しない。50 Ω終端で負パルスの振幅、半値幅、反射を両端子で確認する。高電圧重畳端子へ接続しない。
 
 再生成はPythonで design/schematic.py → design/board.py → cad/build.py（OCP、KiCad 10のLEMOモデル）→ KiCadでゾーン再充填・保存 → design/verify.py（kicad-cli）→ FreeCADで cad/fit.FCMacro。KiCad 10.0.9でERC、DRC、未配線、回路図との差分は各0件。
 
-## ケース用金具（SMA / LEMO 00 共通）
+## 別仕様専用　M2インサート式の金具と組立手順（標準ナット式には不要）
+
+インサート式には[専用の造形データ](cad/fit/)を使用する。
 
 [機構部品表](cad/hardware.csv) は基板実装用の部品表と別管理。金具は下記各4点。タッピングねじの旧ケースと混用しない。
 

@@ -9,7 +9,9 @@
 |M3 SMA|41 × 29 × 13.65|49 × 29 × 13.65|[下](m3/cad/fit/base-sma.stl)・[上](m3/cad/fit/lid-sma.stl)|[FreeCAD](m3/cad/fit/PP417-fit-sma.FCStd)・[STEP](m3/cad/fit/fit-sma.step)|
 |M3 LEMO|41 × 29 × 14|49.44 × 29 × 14|[下](m3/cad/fit/base-lemo.stl)・[上](m3/cad/fit/lid-lemo.stl)|[FreeCAD](m3/cad/fit/PP417-fit-lemo.FCStd)・[STEP](m3/cad/fit/fit-lemo.step)|
 
-## M2　4本止め
+## M2　4本止め（標準）
+
+[購入用の金具表](m2/cad/hardware.csv)。皿ねじは頭を含む全長12 mm、頭径4 mm、頭部厚さ1.2 mmのステンレス全ねじ。20本入り1袋で5台分。ふたの入口径は4.6 mm、皿角は設計値90°。
 
 [TRUSCO Y826-0212](https://axel.as-1.co.jp/asone/d/69-9298-48/)（M2×12、ピッチ0.4）と[ウィルコ UNT-02](https://wilco.jp/products/U/UNT.html)（対辺4、厚さ1.6 mm）を各4個。基板の取付穴を使用。底面に対辺4.30、深さ2.50 mmの六角穴を設けた。ナット座の樹脂厚は1.0 mm。公称ねじ先端は底面より0.60 mm内側。ねじ頭の沈みはSMAで1.05、LEMOで1.40 mm。
 
