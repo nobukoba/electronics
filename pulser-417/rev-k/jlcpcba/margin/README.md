@@ -1,5 +1,13 @@
 # Rev K　波形の比較試作用部品表
 
+**試作見積用。JLCの実装審査とU3の短パルス許容確認は未完了。** はんだ付けを全て依頼する場合の第一候補はSMA専用。LEMOへ変更不可。
+
+- [SMA専用Gerber](../SMA-only/SMA-only-Gerber.zip)・[変更BOM](SMA-only-margin-BOM.csv)・[CPL](../SMA-only/SMA-only-CPL.csv)・[見積時の依頼文](review-SMA.txt)
+- [変更後のSMA専用KiCad](SMA-only-margin-KiCad.zip)・[共通KiCad](shared-margin-KiCad.zip)・[共通回路図](shared-margin.pdf)
+- [検査コード](../../design/check_margin.py) をKiCad 10.0.9で実行。両基板ともERC、DRC、未配線、回路図不一致0件。3構成とも変更BOM・CPL一致（表2点、裏24点、計19品種）。再生成した各11ファイルを照合。Gerberは属性・描画順・開口番号の差を除いた図形比較。JLCライブラリの角度と実部品の適合は別途確認。
+- [Standard PCBA](https://jlcpcb.com/capabilities/pcb-assembly-capabilities)の最小70 × 70 mmに対して単板31 × 25.8 mm。[捨て板追加](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq)と端子の後付け工程、個片納品を要確認。共通SMAは穴へのはんだ流れ、LEMOは調達・穴径に未解決点あり。
+- [U3の電流解析](../../spice/check_current.py) は同じTIモデル・公称寄生・5 ps刻み・強制駆動。2.7 / 3 / 3.2 Vで吸い込みピーク86 / 116 / 130 mA、50 mA超の累計約0.48 / 0.55 / 0.59 ns。[TI仕様書](https://www.ti.com/lit/ds/symlink/sn74lvc1g38.pdf)の±50 mAは連続出力電流の絶対最大定格。モデルの瞬時値で適否は確定できない。TIに反復パルス許容を確認するか、電流制限を再設計して波形を再検証する。実機の起動と繰り返し波形も未確認。
+
 基板・M2ケース・実装位置は共通。回路図と元のBOMに対する変更は次の2点。標準の設計生成スクリプトは元の値を出力する。比較試作ではこのフォルダのBOMを優先する。
 
 |部品|現行|変更案（0603）|JLCPCB|照会時のcanPresaleNumber|

@@ -1,0 +1,10 @@
+RFQ only. PP417 Rev K SMA-only margin. Please confirm full soldering of all 26 parts including J1, SW1 and BT1. R5 C22828 180 ohm and C12 C37117 1 pF per margin BOM.
+Please propose process rails/panelization for Standard PCBA. Confirm access to both faces of the left edge for J1 after SMT, board thickness tolerance, post-SMT soldering method and any extra fees. Please quote depanelized units without rails, ready to fit the enclosure. No battery or enclosure installation.
+PP417 Rev K / Standard double-sided assembly / 31.0 x 25.8 mm
+Fit exactly the J1 part in the BOM. Please flag any part shortage or incompatibility before production. Do not omit J1 or substitute a different connector.
+Top view, lower left datum, mm. Check orientation against copper before release.
+J1 points LEFT (-X), axis Y=13.400. No stencil at J1. Allow for connector overhang and assembly after SMT. Keep tabs clear of J1 and SW1.
+C496550 only: edge launch, slide fully against left edge X=0, signal finger on TOP. Solder both pairs of shield fingers. Confirm finished board fits nominal 1.7 mm gap.
+BT1 top: contact tabs X=18.500, Y=2.415 and 24.385. No solder on bare central cell contact. Do not install battery.
+SW1 bottom: actuator toward -Y. Locators (9.9,1.8) and (12.9,1.8). Pin 1 (13.65,3.75).
+Bottom IC pin 1 pad centers viewed through top: U1 (25.30,16.25), U2 (19.70,20.25), U3 (15.2875,15.00).
