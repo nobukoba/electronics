@@ -1,6 +1,10 @@
 # 携帯型パルサー 417
 
-CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。[Rev V](rev-v/) でコイル2個の案を追加。比較試作では1個のRLC版と同じ条件で測る。
+CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。**[Rev W](rev-w/) を標準とする。** コイル1個、共通基板＋SMA。2コイルへの組み替えにも対応。
+
+[標準製造セット](rev-w/packages/PP417-W-shared-SMA-Standard-DRAFT.zip) ｜ [公差と長時間波形](rev-w/spice/) ｜ [実装選択](rev-w/packages/)
+
+## 以前の設計
 
 [Rev Vの解析](rev-v/spice/) ｜ [Rev V試作9構成](rev-v/packages/)
 

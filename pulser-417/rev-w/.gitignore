@@ -1,0 +1,4 @@
+*.kicad_prl
+spice/status.log
+spice/long.csv
+spice/long2.csv
