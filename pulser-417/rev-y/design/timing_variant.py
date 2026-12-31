@@ -1,0 +1,78 @@
+"""Build a shared SMA timing option on the existing Rev Y copper, without touching Rev Y."""
+from pathlib import Path
+import re,os,sys,csv,tempfile,shutil,subprocess,zipfile,hashlib
+root=Path(__file__).resolve().parents[1]
+keep='--keep-r7' in sys.argv
+version='Y1K' if keep else 'Y1'
+dest=root/'timing'
+if keep:dest=dest/'keep-r7'
+dest.mkdir(exist_ok=True)
+original=root/'jlcpcba/shared-SMA'
+opt={'R2':'560','C2':'10p','R7':'47k'}
+codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
+if keep:
+    del opt['R7'],codes['R7']
+    (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
+def readbom(p):
+    with p.open(encoding='utf-8-sig') as f:
+        return {r:code for mpn,refs,pkg,code in list(csv.reader(f))[1:] for r in refs.split(',')}
+def layers(p):
+    with zipfile.ZipFile(p) as z:
+        return {k:[s for s in z.read(k).splitlines() if not s.startswith((b'%TF.CreationDate',b'G04 Created by KiCad',b'G04 CreationDate',b'; DRILL file',b'; #@! TF.CreationDate',b'G04 #@! TF.CreationDate'))] for k in z.namelist() if not k.endswith('.gbrjob')}
+with tempfile.TemporaryDirectory() as tmp:
+    work=Path(tmp)
+    for path in ['pcb/PP417.pretty','schematics','docs','gerber','assembly','jlcpcba']:
+        (work/path).mkdir(parents=True,exist_ok=True)
+    shutil.copytree(root/'design',work/'design')
+    for path in ['pcb/J1.step','schematics/pulser-417.kicad_pro']:
+        shutil.copy(root/path,work/path)
+    extra=('0603WAF4702T5E','C25819','UNI-ROYAL','R0603')
+    with (work/'design/parts.py').open('a') as f:
+        f.write(f"\ncatalog['47k']={extra!r}\n")
+        f.write(f'\nfor ref,k in {opt!r}.items():parts[ref]=(k,*parts[ref][1:])\n')
+    sch=work/'design/schematic.py'
+    sch.write_text(sch.read_text().replace('REV Y     |',f'REV {version}    |').replace('(rev "Y")',f'(rev "{version}")'))
+    def run(*cmd):subprocess.run(cmd,cwd=work,check=True)
+    run(sys.executable,'design/schematic.py')
+    # Use the released board as is. Only assembly fields change.
+    for filename in ('fp-lib-table','pulser-417.kicad_pro'):
+        shutil.copy(root/'pcb'/filename,work/'pcb'/filename)
+    shutil.copytree(root/'pcb/PP417.pretty',work/'pcb/PP417.pretty',dirs_exist_ok=True)
+    from parts import catalog,value
+    catalog["47k"]=extra
+    board=(root/'pcb/pulser-417.kicad_pcb').read_text(encoding='utf8')
+    for ref,key in opt.items():
+        mpn,code,maker,_=catalog[key]
+        i=board.index(f'(property "Reference" "{ref}"')
+        j=board.index('(pad "',i)
+        block=board[i:j]
+        for k,v in [('Value',value(key)),('Datasheet','https://jlcpcb.com/partdetail/'+code),('MPN',mpn),('LCSC',code),('Manufacturer',maker)]:
+            block,n=re.subn(r'(property "'+k+r'" ")[^"]*"',lambda m:m[1]+v+'"',block)
+            assert n==1
+        board=board[:i]+block+board[j:]
+    (work/'pcb/pulser-417.kicad_pcb').write_text(board,encoding='utf8')
+    run(os.getenv('KICAD_CLI','kicad-cli'),'pcb','drc','-o','drc.rpt','pcb/pulser-417.kicad_pcb')
+    run(sys.executable,'design/verify.py')
+    run(sys.executable,'-c','import sys;sys.path.insert(0,"design");from orders import *;export(ROOT,"shared-SMA","sma")')
+    folder=work/'jlcpcba/shared-SMA'
+    def target(ext):return 'shared-SMA-'+ext
+    old=readbom(original/target('BOM.csv'))
+    bom=folder/target('BOM.csv')
+    new=readbom(bom)
+    assert new=={**old,**codes} and len(new)==32
+    assert (folder/target('CPL.csv')).read_bytes()==(original/target('CPL.csv')).read_bytes()
+    a,b=[layers(q/target('Gerber.zip')) for q in (original,folder)]
+    for k in a:
+        if a[k]!=b[k]:
+            print(k,list(set(a[k])-set(b[k]))[:3],list(set(b[k])-set(a[k]))[:3])
+    assert a==b
+    shutil.copy(work/'docs/circuit.pdf',dest/f'circuit-{version}.pdf')
+    shutil.copy(work/'docs/PP417-Y-KiCad.zip',dest/f'PP417-{version}-KiCad.zip')
+    shutil.copy(bom,dest/f'{version}-BOM.csv')
+    package=dest/f'PP417-{version}-shared-SMA-Standard-DRAFT.zip'
+    with zipfile.ZipFile(package,'w',zipfile.ZIP_DEFLATED) as z:
+        for ext in ('Gerber.zip','BOM.csv','CPL.csv'):
+            z.write((folder if ext=='BOM.csv' else original)/target(ext),version+'-'+ext)
+    with zipfile.ZipFile(package) as z:assert z.testzip() is None
+    (dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in sorted(dest.glob('*.zip'))))
+    print('PASS: 32 placements. Unchanged Gerber layers, drill and CPL')
