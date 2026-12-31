@@ -1,0 +1,2 @@
+case,length_m,input_pF,term_ohm,line_ohm,step_ps,hysteresis_mV,threshold_abs_mV,crossing_from_peak_ns,delay_from_trigger_ns,below_ns,minimum_mV
+mc31,0.5,2,49.434926,50,10,0,10,12.6465797,14.8875923,0.0059686,-10.0061535
