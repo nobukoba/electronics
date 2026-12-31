@@ -1,0 +1,24 @@
+(22.0, 43.0, 4.1, 32.0, 56.0, 16.1) (7.03, 47.6, 6.1, 15.97, 54.5, 10.36)
+shell False (-5.04, -5.5, 2.0, 48.79, 57.0, 12.2) 1 True
+shell True (-5.04, -5.5, 7.1, 48.79, 57.0, 19.5) 1 True
+lemo 8
+DC-lid 0.0 0.25
+DC-base 0.0 0.25
+USB-lid 0.0 2.98
+USB-base 0.0 2.1751
+PCB-lid 0.0 0.0
+PCB-base 0.0 0.0
+LEMO-lid 0.0 0.1
+LEMO-base 0.0 0.12
+bolts-lid 0.0 0.0
+bolts-base 0.0 0.0
+USBboot-lid 0.0 0.85
+USBboot-base 0.0 0.465
+DCboot-lid 0.0 0.3
+DCboot-base 0.0 0.3
+boots 0.0 1.5
+DC-LEMO 0.0 4.0
+USB-LEMO 0.0 8.6
+DC-screws 0.0 8.0406
+USB-screws 0.0 3.5961
+halves 0.0 0.0

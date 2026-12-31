@@ -1,5 +1,7 @@
 # MGR-LN ｜ USB-C給電と低ノイズ化
 
+[USB-C＋DC 5.5 × 2.1 mmの機構案 M58](../case/M58/) ｜ 電源側延長と端子配置の検討用。以下はUSB-C単独版。
+
 **試作候補**　[MGR-TP](../MGR/)から電源系のコンデンサを変更。基板外形、配線、4層構成、入力・出力信号経路、[9測定点](../MGR/bench/)、MG57ケースを維持した。USB-Cは5 V専用。DC入力と高速トリガーを兼用する。
 
 [回路図PDF](schematics/circuit.pdf) ・ [KiCad回路図一式](schematics/MGR-LN-schematic.zip) ・ [基板](pcb/ttl2nim-mgr.kicad_pcb) ・ [部品表](assembly/parts.csv) ・ [BOM](assembly/BOM-MGR-LN-DRAFT.csv) ・ [CPL](assembly/CPL-MGR-LN-DRAFT.csv) ・ [手付け](assembly/manual.csv)
