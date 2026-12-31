@@ -1,0 +1,33 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+J9,1,USB4125-GF-A,GCT,USB4125-GF-A,C3151650,https://jlcpcb.com/partdetail/C3151650
+R2,1,5.1k,UNI-ROYAL,0603WAF5101T5E,C23186,https://jlcpcb.com/partdetail/C23186
+U1,1,LM2776DBVR,Texas Instruments,LM2776DBVR,C69527,https://jlcpcb.com/partdetail/C69527
+"C2,C9,C73",3,1u,Samsung,CL10A105KB8NNNC,C15849,https://jlcpcb.com/partdetail/C15849
+R3,1,20k,UNI-ROYAL,0603WAF2002T5E,C4184,https://jlcpcb.com/partdetail/C4184
+"R4,R11,R21,R31,R41",5,10k,UNI-ROYAL,0603WAF1002T5E,C25804,https://jlcpcb.com/partdetail/C25804
+"C11,C13,C14,C21,C23,C24,C31,C33,C34,C41,C43,C44",12,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+"J1,J5,J2,J6,J3,J7,J4,J8",8,EPL.00.250.NTN,LEMO,EPL.00.250.NTN,,
+"U11,U21,U31,U41",4,TLV3601DBVR,Texas Instruments,TLV3601DBVR,C5213958,https://jlcpcb.com/partdetail/C5213958
+"U12,U22,U32,U42",4,OPA695IDBVR,Texas Instruments,OPA695IDBVR,C138301,https://jlcpcb.com/partdetail/C138301
+"R12,R22,R32,R42",4,1.5k,UNI-ROYAL,0603WAF1501T5E,C22843,https://jlcpcb.com/partdetail/C22843
+"R14,R24,R34,R44",4,47R,UNI-ROYAL,0603WAF470JT5E,C23182,https://jlcpcb.com/partdetail/C23182
+"R6,R7,R8",3,1R,UNI-ROYAL,0603WAF100KT5E,C22936,https://jlcpcb.com/partdetail/C22936
+"C12,C22,C32,C42",4,1n,Samsung,CL10B102KB8NNNC,C1588,https://jlcpcb.com/partdetail/C1588
+"R51,R75",2,15R,Vishay,CRCW060315R0FKEAHP,C313670,https://jlcpcb.com/partdetail/C313670
+"R5,R9,R10,R50",4,2.4R,UNI-ROYAL,0603WAF240KT5E,C22941,https://www.lcsc.com/product-detail/C22941.html
+"R15,R25,R35,R45",4,430R,UNI-ROYAL,0603WAF4300T5E,C23170,https://jlcpcb.com/partdetail/C23170
+"R13,R23,R33,R43",4,560R,UNI-ROYAL,0603WAF5600T5E,C23204,https://jlcpcb.com/partdetail/C23204
+"D2,D3,D4,D5,D11,D12",6,TPD1E05U06DPYR,Texas Instruments,TPD1E05U06DPYR,C436349,https://jlcpcb.com/partdetail/C436349
+"D6,D7,D8,D9",4,TPD1E01B04DPYR,Texas Instruments,TPD1E01B04DPYR,C779389,https://jlcpcb.com/partdetail/C779389
+"D10,D13",2,TPD1E10B06DPYR,Texas Instruments,TPD1E10B06DPYR,C48260,https://jlcpcb.com/partdetail/C48260
+"C1,C3,C5,C6,C7,C8,C80,C81",8,10u,Samsung,CL10A106MA8NRNC,C96446,https://jlcpcb.com/partdetail/C96446
+C4,1,10n,Fenghua,0603B103K500NT,C57112,https://jlcpcb.com/partdetail/C57112
+R1,1,5.1k,UNI-ROYAL,0402WGF5101TCE,C25905,https://jlcpcb.com/partdetail/C25905
+"U2,U3",2,TPS259470ARPWR,TI,TPS259470ARPWR,C3662799,https://jlcpcb.com/partdetail/C3662799
+J10,1,DC-044A-20A,KRHRO,DC-044A-20A,C129006,https://atta.szlcsc.com/upload/public/pdf/source/20250310/3CD2A24AD9479A03C7AAD67434A55C73.pdf
+"C61,C71",2,3.3n,YAGEO,CC0402KRX7R9BB332,C107028,https://jlcpcb.com/partdetail/C107028
+"C62,C72",2,100n,Samsung,CL05B104KO5NNNC,C1525,https://jlcpcb.com/partdetail/C1525
+"R61,R71",2,24.9k,YAGEO,RC0402FR-0724K9L,C138027,https://jlcpcb.com/partdetail/C138027
+"R62,R72",2,2.49k,YAGEO,RC0402FR-072K49L,C145071,https://jlcpcb.com/partdetail/C145071
+"R63,R73",2,7.68k,YAGEO,RC0402FR-077K68L,C155695,https://jlcpcb.com/partdetail/C155695
+"R64,R74",2,6.65k,YAGEO,RC0402FR-076K65L,C185400,https://jlcpcb.com/partdetail/C185400
