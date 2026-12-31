@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGR + MG57 ｜ 3D電磁界の断面</title>
+<style>
+body{margin:auto;max-width:960px;background:#f0f4f6;font:16px/1.7 system-ui,sans-serif;color:#17304a;padding:20px}h1{font-size:clamp(20px,4vw,34px);margin:0}small,p{color:#415770}main{display:grid;grid-template-columns:3fr 2fr;gap:22px;margin:20px 0}section{padding:18px;background:white;border-radius:12px}canvas{width:100%;display:block;aspect-ratio:1;background:#0b1631}select{padding:9px;font:inherit;width:100%;border:1px solid #abc;border-radius:5px;margin-bottom:13px}input{width:98%;accent-color:#007872}strong{color:#006c70}.key{height:12px;background:linear-gradient(90deg,#08132c,#274070,#008b98,#70cb93,#f4d055,#fff4dc)}.labels{display:flex;justify-content:space-between;font-size:13px}output{font-variant-numeric:tabular-nums}@media(max-width:680px){main{grid-template-columns:1fr}section{padding:12px}}</style>
+<strong>TTL2NIM　/　Rev MGR　+　MG57</strong>
+<h1>IN3からの電磁界分布</h1>
+<p>外側ポート5を励振し、ほかの15ポートを50 Ωで終端。上がUSB側、左が入力、右がNIM出力。基板表面が z = 0 mm。</p>
+<main><section><canvas id="map" width="640" height="640"></canvas><div class="key"></div><div class="labels"><span>−100 dB</span><span>−50 dB</span><span>0 dB</span></div><output id="reading">図上の位置を選ぶと座標と相対値が表示されます。</output></section>
+<section><label>電磁界<select id="kind"><option value="H">磁界 |H|</option><option value="E">電界 |E|</option></select></label>
+<label>周波数<select id="band"><option value="0">1.00 GHz</option><option value="1" selected>3.44 GHz</option></select></label>
+<label>断面の高さ　<strong id="heightLabel"></strong><input type="range" id="z" min="0" max="25" value="16"></label>
+<p>各周波数・各成分の全空間最大値を0 dBとした相対振幅です。同じ色でも周波数間で絶対値は異なります。</p>
+<small>表示専用の短時間計算。格子点間は最近傍表示。電磁界の強さからポート間の伝送量や放電耐性は決められません。</small></section></main>
+<script>
+const data=NUMERIC_DATA, $=s=>document.getElementById(s), c=$('map'), ctx=c.getContext('2d'), z=$('z'), palette=['08132c','274070','008b98','70cb93','f4d055','fff4dc'].map(v=>v.match(/../g).map(h=>parseInt(h,16)))
+let axes,raw,X,Y
+const near=(a,v)=>a.reduce((p,x,i)=>Math.abs(x-v)<Math.abs(a[p]-v)?i:p,0)
+function sample(x,y){return raw[(X[x]*axes[1].length+Y[y])*axes[2].length+Number(z.value)]}
+function render(){
+ const im=ctx.createImageData(640,640)
+ for(let y=0;y<640;y++)for(let x=0;x<640;x++){
+ let n=sample(x,y)*5/255,k=Math.min(4,Math.floor(n)),s=n-k,p=4*(640*y+x)
+ for(let j=0;j<3;j++)im.data[p+j]=(1-s)*palette[k][j]+s*palette[k+1][j]
+ im.data[p+3]=255}
+ ctx.putImageData(im,0,0);$('heightLabel').textContent=axes[2][z.value].toFixed(2)+' mm';$('reading').textContent='図上で座標と相対値を確認できます。'}
+function load(){
+ const h=axes?axes[2][z.value]:3.5
+ let rec=data[$('kind').value+$('band').value];axes=rec[0];raw=Uint8Array.from(atob(rec[1]),s=>s.charCodeAt(0))
+ X=Array.from({length:640},(_,i)=>near(axes[0],-7+58*i/639));Y=Array.from({length:640},(_,i)=>near(axes[1],-4+58*i/639))
+ z.max=axes[2].length-1;z.value=near(axes[2],h);render()}
+c.onpointermove=e=>{let r=c.getBoundingClientRect(),x=Math.max(0,Math.min(639,Math.floor((e.clientX-r.left)*640/r.width))),y=Math.max(0,Math.min(639,Math.floor((e.clientY-r.top)*640/r.height)));$('reading').textContent='x '+axes[0][X[x]].toFixed(2)+'　y '+axes[1][Y[y]].toFixed(2)+' mm　'+(sample(x,y)*100/255-100).toFixed(1)+' dB'}
+z.oninput=render;$('kind').onchange=load;$('band').onchange=load;load()
+</script></html>

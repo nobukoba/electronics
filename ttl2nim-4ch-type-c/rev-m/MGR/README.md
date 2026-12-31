@@ -1,5 +1,7 @@
 # Rev MGR ｜ 端子の静電気対策と速度の比較
 
+**[MGR＋MG57の3次元電磁界と受信波形](em3d/)** ｜ 先頭は最長0.952 ns。3.439 GHzで隣接結合が目標を4.04 dB超過し、設計確定は保留。
+
 **試作候補。** 3.3 V LVCMOSの直流入力・高速トリガー用。旧[MGQ](../MGQ/)から外形、LEMOとUSB-Cの位置、電源分離・逆流対策を維持した。信号の立ち上がりを比較した。基板のIEC 61000-4-2実放電試験は未実施。
 
 [KiCad 10基板](pcb/ttl2nim-mgr.kicad_pcb) ・ [DRC](pcb/drc.rpt) ・ [接続表](schematics/connections.csv) ・ [全部品](assembly/parts.csv) ・ [BOM](assembly/BOM-MGR-DRAFT.csv) ・ [CPL](assembly/CPL-MGR-DRAFT.csv) ・ [手付け](assembly/manual.csv)
