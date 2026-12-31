@@ -1,0 +1,14 @@
+NIM 1W R1-B | feasibility and quotation ONLY | mm
+Quote 1 and 10 sets separately. Use 01-04 once each. R1.step is reference only.
+Only section B applies. No manufacturing release. Confirm alloy, temper, grain,
+flat pattern, bend allowance, inside radius 1.5, reliefs, tooling and sequence
+for both inward returns and end tabs. Flag any tool collision or inaccessible
+nut before quoting. Check flange coplanarity, long bow and cover edge clearance
+after finish. Report tolerances and achievable body width including fasteners.
+Deburr all edges. Quote conductive conversion coating separately.
+Check 90 deg nominal countersinks OD 5.8 through 3.3, residual 0.25 in thin
+sheet, actual screw fit and flush seating. Propose matched hardware and pilot
+diameters, verify nut installation direction, end distances and thread length.
+Itemize installation, hardware, setup, finish, shipping and tax separately.
+PCB hardware and connector system excluded. Rear cutout and bin mounts pending.
+Do not change features without review.

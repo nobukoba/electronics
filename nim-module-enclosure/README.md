@@ -1,3 +1,10 @@
+# NIM 1幅モジュールケース
+
+- [R1-B 側面着脱案・方式比較・検証](rev-r1/README.md) ｜ [組立STEP](rev-r1/R1.step) ｜ [断面](rev-r1/sections.svg) ｜ [見積資料](rev-r1/R1_RFQ.zip)
+- [R0 保存版の組立STEP](NIM_1W_R0_assembly.step) ｜ [R0 見積資料](NIM_1W_JLCCNC_RFQ_R0.zip) ｜ 詳細は以下
+
+いずれも実機未検証。R0の背面タブはコネクタ窓に一部重なるため製作前に要修正。
+
 # NIM 1幅 汎用モジュールケース R0 — JLCCNC見積・試作用
 作成日: 2026-12-31 / 単位 mm / この版は量産承認図ではありません。
 
@@ -5,11 +12,11 @@
 
 [DESIGN_POLICY.md — 低コスト化、組立性、剛性、NIM互換性、電源ケーブル、試作評価・量産判定](DESIGN_POLICY.md)
 
-## 次の設計（R1）・Codex引き継ぎ
+## R1の検討経緯
 
 [CODEX_HANDOFF.md — 上下スライドレール、内側への落ち込み防止、側面ネジ止め代替案、見積・検証手順](CODEX_HANDOFF.md)
 
-R1は未設計。以下のCAD・BOM・見積データは既存R0です。
+以下のCAD・BOM・見積データは既存R0です。
 
 ## 3D CADプレビュー
 

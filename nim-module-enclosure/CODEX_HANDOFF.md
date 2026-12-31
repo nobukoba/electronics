@@ -2,7 +2,9 @@
 
 更新: 2026-12-31 JST  
 対象: https://github.com/nobukoba/electronics/tree/main/nim-module-enclosure  
-現状: R0は保存済み、R1は未設計。GitHubリポジトリはPublic。実機適合・剛性・電気安全・加工性は未検証。
+着手時点: R0は保存済み、R1は未設計。GitHubリポジトリはPublic。実機適合・剛性・電気安全・加工性は未検証。
+
+現在の開発指示は [AGENTS.md](AGENTS.md)、R1の進捗は [R1-B設計資料](rev-r1/README.md) を参照。以下は着手時の記録。
 
 ## 目的
 

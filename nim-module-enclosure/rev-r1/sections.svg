@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="490" viewBox="0 0 1040 490">
+<rect width="1040" height="490" fill="#f5f8fa"/>
+<g font-family="sans-serif" fill="#183047" font-size="17">
+<text x="32" y="36" font-size="21">R1   /   X–Z section     •     mm     •     +X → outside     •     lower edge mirrored at Z = 0</text>
+<text x="32" y="84">A    Slide concept   /   HOLD</text>
+<text x="546" y="84">B    Side fastening   /   DFM candidate</text>
+<!-- 14 px/mm, z99.8 at y120 -->
+<g fill="#245679">
+<path d="M32 120 H258 A42 42 0 0 1 300 162 V355 H279 V162 A21 21 0 0 0 258 141 H32Z"/>
+<path d="M546 120 H772 A42 42 0 0 1 814 162 V355 H793 V162 A21 21 0 0 0 772 141 H546Z"/>
+</g>
+<path fill="#b34b35" d="M335 141 H356 V355 H335Z"/>
+<path fill="#139586" d="M307 166.2 H328 V398 H307Z M814 166.2 H835 V398 H814Z"/>
+<g fill="#eab14e"><path d="M755 248 H817 L835 231 V311 L817 294 H755Z"/><path d="M761 225 H793 V317 H761Z"/></g>
+<g stroke="#52687b" fill="none"><path d="M175 202 H290 M210 245 H317 M200 327 H345 M760 271 H670 M825 166 H855 M814 355 H855 M835 271 H855"/></g>
+<text x="42" y="195">Seat X 11.7</text><text x="42" y="238">Cover 12.2–13.7</text><text x="42" y="320">Keeper 14.2–15.7</text>
+<text x="365" y="170">Z 96.5</text><text x="365" y="358">Z 83</text>
+<text x="550" y="114">Z 99.8</text><text x="550" y="195">Ri 1.5 / Ro 3</text><text x="550" y="264">M3 × 6</text><text x="550" y="350">Seat X 14.2</text>
+<text x="863" y="171">Z 96.5</text><text x="863" y="276">Z 89</text><text x="863" y="360">Z 83</text>
+<text x="32" y="436">Gap 2.5  /  play 1.0  /  overlap 13.5</text><text x="32" y="466">2 end locks proposed at Y 221, Z ±89</text>
+<text x="546" y="436">Cover X 14.2–15.7  /  contact 13.5</text><text x="546" y="466">6 flush screws at Y 26, 123, 221 and Z ±89</text>
+</g></svg>
