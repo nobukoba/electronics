@@ -1,6 +1,10 @@
 # NIM 1幅モジュールケース
 
-**[最新 R1-G｜曲げ逃げ拡大とJLCCNC加工条件の照合](rev-r1g/README.md)** ｜ [前後断面・逃げ](rev-r1g/drawings/05_end_joints.svg) ｜ [A3全6枚](rev-r1g/drawings/NIM_R1G_A3.pdf) ｜ [見積ZIP](rev-r1g/R1G_RFQ.zip)
+**[最新 R1-H｜前後六角ナット・側面直接タップ](rev-r1h/README.md)** ｜ [本体図](rev-r1h/drawings/01_frame.svg) ｜ [A3全6枚](rev-r1h/drawings/NIM_R1H_A3.pdf) ｜ [見積ZIP](rev-r1h/R1H_RFQ.zip)
+
+A5052-H32板厚1.5の本体に前後各4点の通し穴と側面6点のM3×0.5直接タップ。圧入ナットなし。薄板の締付強度と加工性は未確認。
+
+**[旧版 R1-G｜曲げ逃げ拡大とJLCCNC加工条件の照合](rev-r1g/README.md)** ｜ [前後断面・逃げ](rev-r1g/drawings/05_end_joints.svg) ｜ [A3全6枚](rev-r1g/drawings/NIM_R1G_A3.pdf) ｜ [見積ZIP](rev-r1g/R1G_RFQ.zip)
 
 一体タブの逃げ8か所を幅3、深さ6.5、先端R1.5に変更。板厚1.5の外Rは2.75。金型干渉、長穴・圧入穴と曲げの距離、実物の着脱は業者確認前。
 
@@ -24,7 +28,7 @@
 
 [AI開発者向け再現手順](REPRODUCE.md) ｜ [開発指示](AGENTS.md) ｜ [依存バージョン一覧](requirements-cad.txt)
 
-Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-G、R1-F、R1-E、R1-D、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
+Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-H、R1-G、R1-F、R1-E、R1-D、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
 
 - [R1-B 側面着脱案・方式比較・検証](rev-r1/README.md) ｜ [組立STEP](rev-r1/R1.step) ｜ [断面](rev-r1/sections.svg) ｜ [見積資料](rev-r1/R1_RFQ.zip)
 - [R0 保存版の組立STEP](NIM_1W_R0_assembly.step) ｜ [R0 見積資料](NIM_1W_JLCCNC_RFQ_R0.zip) ｜ 詳細は以下
@@ -33,10 +37,11 @@ Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 boots
 
 ## CAD作成ソフトとバージョン
 
-R1-Gの図面は [draw.py](rev-r1g/draw.py)、R1-Fの図面は [draw.py](rev-r1f/draw.py)、R1-Eの図面は [draw.py](rev-r1e/draw.py)、R1-Dの図面は [draw.py](rev-r1d/draw.py)、R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
+R1-Hの図面は [draw.py](rev-r1h/draw.py)、R1-Gの図面は [draw.py](rev-r1g/draw.py)、R1-Fの図面は [draw.py](rev-r1f/draw.py)、R1-Eの図面は [draw.py](rev-r1e/draw.py)、R1-Dの図面は [draw.py](rev-r1d/draw.py)、R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
 
 | 設計版 | Python | CadQuery | STEP出力 | 生成スクリプトの版（Git） |
 |---|---|---|---|---|
+| R1-H | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1h/build.py) ファイルID 46a6a04 |
 | R1-G | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1g/build.py) ファイルID f5e320e |
 | R1-F | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1f/build.py) ファイルID d43c4e8 |
 | R1-E | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1e/build.py) ファイルID 11b135e |
