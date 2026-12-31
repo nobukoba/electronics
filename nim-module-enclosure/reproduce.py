@@ -108,3 +108,16 @@ if __name__ == "__main__":
             ["01_main_frame.step", "02_side_cover.step", "03_front_panel.step",
              "04_rear_panel.step", "NIM_1W_R0_assembly.step"],
             ["NIM_1W_R0_assembled.stl", "NIM_1W_R0_exploded.stl"])
+
+    # Check the released CAD inputs before comparing the separate drawing set.
+    import subprocess
+    drawings = work / 'drawings'
+    subprocess.run([sys.executable, ROOT/'rev-r1/draw.py', '--out', drawings], check=True)
+    for generated in drawings.iterdir():
+        saved = ROOT/'rev-r1/drawings'/generated.name
+        if generated.suffix == '.svg':
+            require(saved.read_text(encoding='utf8') == generated.read_text(encoding='utf8'),
+                    f'SVG differs: {saved}')
+        else:
+            require(saved.read_bytes() == generated.read_bytes(), f'PDF differs: {saved}')
+    print('PASS drawing comparison: 5 SVG and A3 PDF')

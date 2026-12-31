@@ -1,5 +1,7 @@
 # NIM 1幅モジュールケース
 
+**[R1-B 寸法図 A3・5枚 PDF](rev-r1/drawings/NIM_R1B_A3.pdf)** ｜ [個別図と加工前の確認事項](rev-r1/README.md#寸法図) ｜ 加工相談用
+
 [AI開発者向け再現手順](REPRODUCE.md) ｜ [開発指示](AGENTS.md) ｜ [依存バージョン一覧](requirements-cad.txt)
 
 Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-BとR0のCADを一時フォルダーに再生成して保存版と照合します。
@@ -10,6 +12,8 @@ Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 boots
 いずれも実機未検証。R0の背面タブはコネクタ窓に一部重なるため製作前に要修正。
 
 ## CAD作成ソフトとバージョン
+
+R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
 
 | 設計版 | Python | CadQuery | STEP出力 | 生成スクリプトの版（Gitコミット） |
 |---|---|---|---|---|

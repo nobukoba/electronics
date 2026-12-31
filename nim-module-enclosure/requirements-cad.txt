@@ -31,3 +31,7 @@ trame-vuetify==3.3.0
 typing_extensions==4.16.0
 wslink==2.7.0
 yarl==1.25.1
+charset-normalizer==3.5.3
+pillow==13.0.0
+pypdf==7.4.2
+reportlab==5.2.0
