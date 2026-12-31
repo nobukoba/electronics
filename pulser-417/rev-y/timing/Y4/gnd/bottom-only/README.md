@@ -4,7 +4,7 @@
 
 ![スリットなしの標準仕様](case/closed.png)
 
-[造形用STL](case/Y4G-SMA-STL.zip) ・ [組立STEPと上下ケース](case/Y4G-SMA-CAD.zip) ・ [標準ケースの解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
+[造形用STL](case/Y4G-SMA-STL.zip) ・ [組立STEPと上下ケース](case/Y4G-SMA-CAD.zip) ・ [新しいねじ座・開口寸法と強度検証](case/) ・ [旧ケースの電磁界解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
 
 JLC3DPにはZIPを展開して lid-sma.stl と base-sma.stl を各5個、原寸mmで指定する。組立STEPは確認用。再生成はY4Gの作業用エクスポートを指定し、rev-y から python design/y4g_vent.py を実行する。標準の出力は Y3_WORK 配下の plain/compact/fit。
 
