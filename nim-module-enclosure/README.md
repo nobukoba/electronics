@@ -5,6 +5,12 @@
 
 [DESIGN_POLICY.md — 低コスト化、組立性、剛性、NIM互換性、電源ケーブル、試作評価・量産判定](DESIGN_POLICY.md)
 
+## 次の設計（R1）・Codex引き継ぎ
+
+[CODEX_HANDOFF.md — 上下スライドレール、内側への落ち込み防止、側面ネジ止め代替案、見積・検証手順](CODEX_HANDOFF.md)
+
+R1は未設計。以下のCAD・BOM・見積データは既存R0です。
+
 ## 3D CADプレビュー
 
 **GitHub上で直接回転・拡大できる3Dモデル（STL）:**
