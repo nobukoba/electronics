@@ -1,6 +1,13 @@
 NIM 1W R1-H | JLCCNC manufacturability review and quotation ONLY | mm
 Please quote 1 and 10 sets separately: 01-04 once each. R1H.step is the assembly
 reference, not an additional set. A3 drawings provided separately. No release to cut.
+Please complete both schedules in business days (destination assumed Japan).
+Qty | DFM review | production after approval & payment incl. finish/QC | ship date | carrier & transit | estimated arrival
+1 set   | ___ | ___ | ___ | ___ | ___
+10 sets | ___ | ___ | ___ | ___ | ___
+State assumed order date, holiday impacts, destination assumptions and any
+postal code needed. Include all four parts per set and flag split shipments.
+
 Confirm 5052-H32 stock, 1.5 except front 3.0. 03 and 04 must stay FLAT.
 01: 4 long bends plus 4 integral tabs; Ri1.25 / Ro2.75, all 90 degrees.
 8 open round-ended reliefs, width 3, depth 6.5 from finished seating planes,
