@@ -21,3 +21,7 @@ spice/cable-traces.npz
 /em/partial*.tmp
 /scatter.dll
 /scatter.so
+
+/seven.dll
+coil68.inc
+LQW18AN*.s2p

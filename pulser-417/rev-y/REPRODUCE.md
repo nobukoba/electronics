@@ -1,0 +1,60 @@
+# PP417 Y1G を再現する
+
+次のAIは [作業ルール](../AGENTS.md) と [設計判断・試験結果](timing/short5/stability/) を読み、まず以下を実行する。対象は共通基板に横付けSMAを1個実装する版。比較元はY1S。解析結果と製造候補の基準は [81c2055](https://github.com/nobukoba/electronics/commit/81c2055c08ff50fb772a80a547a521a0586a66f4)。再現用スクリプトを含む現在のコミットを使い、実行したSHAを残す。
+
+```powershell
+# electronics のルートから
+git rev-parse HEAD
+git status --short
+Set-Location pulser-417/rev-y
+python reproduce_y1g.py check
+```
+
+[再現スクリプト](reproduce_y1g.py) は最初に保存値を検査する。失敗時は終了コードが非ゼロになる。check 以外は Git 管理対象の作業ツリーを一時フォルダにコピーして実行する。未コミットの編集も反映されるため、基準の再現にはクリーンなコピーを使う。出力は表示された Work directory 内の `timing/short5/stability/` に残る。元の成果物は上書きしない。
+
+|モード|対象と合格条件|
+|---|---|
+|check|Python標準ライブラリのみ。ZIPのSHA-256とCRC、32点のBOMとCPL、Y1Sとの差分、保存済みCSVの公称値・再通過・雑音件数を検査|
+|cad|KiCadで回路図・基板・製造候補を再生成。ERC、DRC、配線、Gerber各層と穴、CPLを確認し、BOM・CPL・回路データを保存版と比較。日時を含むZIPは各生成時のハッシュで確認|
+|smoke|8単体試験、保存CSVからの再集計、保存済み7ポートの時間応答から2格子×3窓でSパラメータと受動近似を再計算。ngspiceで公称波形と両格子の不整合例mc03を再計算し比較図を生成|
+|full|cadの後に公差、負荷、候補探索、雑音、格子・時間窓の試験と集計を再実行。長時間を要する。FDTDの入力波形は保存したNPZを利用|
+
+## Windows での準備
+
+検証環境は Python 3.12.14、KiCad CLI 10.0.9、ngspice 41。下のパスは実際の場所に合わせる。描画には Windows の Arial と Arial Bold を使う。cad にはメーカーのモデルは不要。
+
+```powershell
+python -m venv "$env:TEMP/pp417-venv"
+$py = "$env:TEMP/pp417-venv/Scripts/python.exe"
+& $py -m pip install numpy==2.3.5 Pillow==13.0.0
+$env:KICAD_CLI = 'C:\Program Files\KiCad\10.0\bin\kicad-cli.exe'
+$env:NGSPICE = 'C:\Program Files\ngspice-41\bin\ngspice_con.exe'
+$env:X_MODELS = "$HOME/PP417-models"
+New-Item -ItemType Directory -Force $env:X_MODELS | Out-Null
+& $py reproduce_y1g.py cad
+```
+
+[村田の公式データ](https://www.murata.com/en-us/tool/data/sparameterdata/sparameter-inductor) の利用条件に従い、LQW18AN_00（使用版 V45）から `LQW18AN68NG00.s2p` と `LQW18AN82NG00.s2p` を X_MODELS 直下に置く。82 nH は比較モデルの初期化用。TI の SN74LVC1G08.cir と SN74LVC1G132.cir も同じ場所に置く。初回だけ下記の --fetch-ti で [公式ZIPと照合値](spice/run_models.py) を使って不足したTIモデルを取得できる。全4ファイルをSHA-256で照合する。変更を検出したら取得元と版を確認し、照合を無効にしない。モデル、コイルの近似係数、一時フォルダは公開しない。
+
+```powershell
+& $py reproduce_y1g.py smoke --fetch-ti
+# キャッシュ準備後はオフラインで実行できる
+& $py reproduce_y1g.py smoke
+# 全条件を再評価するときだけ実行
+& $py reproduce_y1g.py full
+```
+
+## 何を変え、何を確認するか
+
+1. 31.15 × 25.5 mm、CR2032、2.5 V LDO、手動スイッチ、SLAケース、M2皿ねじとナット4組を維持。L1は68 nHの1コイル、L2位置は22 Ω抵抗。Y1SからC9を3.9 pFから2.2 pF（C1651）に変更した。銅箔とケースは共通。LEMOは別実装で、ここでの合格判定はSMA用。
+2. [製造版生成](design/timing_variant.py) の --guard5 がRev Y基板、Y1K回路、timing/multi/seven.cirを利用する。[Y1S条件](spice/short_final.py) と [候補探索](spice/stable_alt.py) が解析側の入力。変更時は両方に反映し、別の版名と出力先を使う。Y1G.cir の coil68.inc は [実行時](spice/stable_verify.py) にメモリ上で差し込む。grid*.cir は途中の回路で部品値の上書きが必要。
+3. 3 V、25 ℃、1 mの無損失線路、受信端50 Ω並列5 pF、−10 mV、ヒステリシスなし。0.20 mm・1020 psの基準は−799.224 mV、半値幅3.463 ns、正側+13.827 mV。再現判定幅はそれぞれ0.05 mV、0.001 ns、0.05 mVで、製品の許容差とは別に扱う。
+4. 同じ公差36例を使い、線路と終端が52/48 Ω、48/52 Ωの追加72例を比較。1020 ps窓で格子を0.20から0.16 mmにするとY1Sの再通過は2件から4件。Y1Gは760、890、1020 psの全窓・両格子で基本と追加とも0件。復帰後最悪−8.446 mVで余裕は約1.55 mV。格子間の初回通過時刻差は最大34.53 ps。同じ試料を繰り返しているので独立した648台と数えない。
+5. [比較図](timing/short5/stability/comparison.png) のmc03は両格子で再通過回数がY1Sで1回、Y1Gで0回。smokeはピーク基準の保存波形と各点0.05 mV以内で比較する。通過判定には元の時間軸を使う。500 MHz帯域、2 mV RMSの雑音を加えるとY1Gでも2/4608件で複数回検出した。実機では−12 mVでも比較する。
+6. 形状や材料を変えた場合は下のFDTDから更新する。有限窓の生Sには最大特異値が1を超える点があり、3 GHzまでの近似誤差も残る。2格子で判定が一致しても収束や実機性能は保証できない。実測時はSHIELDを基準にし、[試験手順](timing/tests/) に従う。
+
+## FDTD からやり直す場合
+
+別の作業コピーで [詳細手順](timing/short5/stability/#電磁界解析と再現) を使う。Zig 0.13.0 で em/seven.c をビルドし、ケースSTLとGerberから両格子を解き直す。各NPZは7励振の完了を確認する。途中ファイルは使わない。multi_fit.py で基準の回路も更新する。lemo は保存済みの em/lemoports0.2.csv を使う2ポート比較。形状変更時は旧ケースや旧Gerberの流用を避け、基準版との比較は別フォルダで行う。
+
+引き継ぎ時にはコミット、変更点、実行コマンド、再利用したデータ、失敗した条件、波形とCSVの場所、未確認事項を記録する。製造候補はDRAFT。JLCの在庫、実装審査と実測は別途確認する。

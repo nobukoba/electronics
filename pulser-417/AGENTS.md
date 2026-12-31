@@ -1,5 +1,7 @@
 # pulser-417 の開発を引き継ぐAIへ
 
+最初に[再現手順](rev-y/REPRODUCE.md)を読み、rev-y で `python reproduce_y1g.py check` を実行する。基準の再現と設計変更は別の作業コピーで行い、保存波形と比較する。
+
 1 m同軸・5 pFの最新試作候補は[Y1G](rev-y/timing/short5/stability/)。Y1SからC9だけ2.2 pFへ変更。design/timing_variant.py --guard5で生成する。しきい値−10 mVの再通過を公差と線路不整合の組合せで評価し、電磁界格子・時間窓による判定変化も明記する。
 
 [Rev Y1S](rev-y/timing/short5/)がY1Gの比較元。design/timing_variant.py --short5、spice/short_final.pyを参照。Y1SとY1GのL2位置は22 Ω、L1は68 nH。Y1M・Y1HのBOMと混ぜない。
@@ -11,11 +13,11 @@
 - プラスチックシンチレータ＋PMTの参考波形に合わせた負パルス。受信端50 Ω、1 m同軸で−800 mV、半値幅3.4 nsが目標。負のピークと半値幅のほか、主ピーク前の逆振れ、後続の正負の極値と時刻を別々に比較する。
 - Rev Yの比較基準は[負の二次パルス](rev-y/spice/delay_test.csv)を追う。整合時にも約26 ns後に標準−8.19 mV、Dual−8.62 mVが現れる。R2の変更で時刻は動くが振幅はほぼ一定。結合経路は未確定。低しきい値での二重計数を実測してから判断する。1 MΩ試験の未収束データを結果に含めない。
 - SHIELDは安定化電源の正側。オシロ接地はTP3/TP10。接地同軸とTP2（VEE）への接地クリップを併用しない。TP1～TP10の露出と無ペーストを維持する。実測と計算を明記して区別する。
-- CR2032、2.5 V LDO、手動スイッチ、31.15 × 25.5 mm、M2皿ねじとナット4組、SLAケース。J1は共通版で横付けSMAとLEMO 00のどちらか1個。SMA-only版にはLEMO用の穴がない。標準1コイルのL2は10 Ω抵抗。DualはL2が27 nHで、ほかの定数とペーストも異なる。
+- CR2032、2.5 V LDO、手動スイッチ、31.15 × 25.5 mm、M2皿ねじとナット4組、SLAケース。J1は共通版で横付けSMAとLEMO 00のどちらか1個。SMA-only版にはLEMO用の穴がない。旧Rev Y標準のL2は10 Ω抵抗。Y1SとY1Gでは22 Ω。DualはL2が27 nHで、ほかの定数とペーストも異なる。
 
 ## Rev Y1の定数変更
 
-低しきい値向け推奨はY1K（R2＝560 Ω、C2＝10 pF、R7＝22 kΩ、timing/keep-r7の製造ZIP）。Y1.cir生成後にdesign/timing_variant.py --keep-r7で再生成。比較用の共通SMA標準のY1はR2=560 Ω、C2=10 pF、R7=47 kΩ。Rev Yの基板、機構とSパラメータを共用し、製造データはrev-y/timingだけを使う。下の既存解析とpackagesは比較元のRev Y用。Y1の製造候補はdesign/timing_variant.py、波形はspice/timing_y1.pyとspice/refine.pyで再生成する。主ピークからの時刻を揃え、負の再通過、復帰途中の揺れ、正側の裾、負荷不整合と入力容量依存を確認する。
+旧比較版はY1K（R2＝560 Ω、C2＝10 pF、R7＝22 kΩ、timing/keep-r7の製造ZIP）。Y1.cir生成後にdesign/timing_variant.py --keep-r7で再生成。比較用の共通SMA標準のY1はR2=560 Ω、C2=10 pF、R7=47 kΩ。Rev Yの基板、機構とSパラメータを共用し、製造データはrev-y/timingだけを使う。下の既存解析とpackagesは比較元のRev Y用。Y1の製造候補はdesign/timing_variant.py、波形はspice/timing_y1.pyとspice/refine.pyで再生成する。主ピークからの時刻を揃え、負の再通過、復帰途中の揺れ、正側の裾、負荷不整合と入力容量依存を確認する。
 
 ## SMAの2ポート連成解析
 

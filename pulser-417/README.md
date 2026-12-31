@@ -2,6 +2,10 @@
 
 [Rev Y1Gの回路図・試験結果](rev-y/timing/short5/stability/)は、1 m・5 pFで部品差と線路不整合を含めて評価した第一試作候補。Y1SからC9だけを変更。実測前。
 
+[AI向けの開発再現手順](rev-y/REPRODUCE.md) ・ [比較波形](rev-y/timing/short5/stability/comparison.png)
+
+C9を3.9 pFから2.2 pFに変更すると、格子を細かくしても−10 mVの再通過は不整合72例で0件だった。公称−799.2 mV、半値幅3.463 ns。復帰後の最小余裕は約1.55 mVで、2 mV RMSの雑音を加えた試験では4608回中2回の複数検出が残る。
+
 [Rev Y1Sの試験結果と図面](rev-y/timing/short5/)は5 pF・50 Ωで−800.3 mV、半値幅3.44 nsの試作候補。実測前。
 
 CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。**比較元は[Rev Y1M](rev-y/timing/match/)。** [Rev Y](rev-y/)と同じ基板でY1Kから定数4点を変更。 [3D組立図](rev-y/compact/assembly.jpg)と[計算波形](rev-y/timing/match/Y1M/comparison.png)を参照。

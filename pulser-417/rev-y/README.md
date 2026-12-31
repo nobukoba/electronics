@@ -1,6 +1,6 @@
 # PP417 Rev Y | プラスチックシンチレータ＋PMT用の試験パルサー
 
-**最新版は[Rev Y1K・Y1の実装・波形比較](timing/README.md)。** 共通基板＋横付けSMA＋1コイルではY1Kの製造候補を使う。以下は比較元のRev Y。 目標は1 m同軸の先で50 Ω終端、−800 mV、半値幅3.4 ns。以下は計算値で、実測と実装審査は未完了。Phillips純正回路の復元ではない。
+**1 m・5 pFの第一試作候補は[Y1G](timing/short5/stability/)。** [AI向け再現手順](REPRODUCE.md)と[旧版Y1K・Y1の比較](timing/README.md)を参照。以下は比較元のRev Y。 目標は1 m同軸の先で50 Ω終端、−800 mV、半値幅3.4 ns。以下は計算値で、実測と実装審査は未完了。Phillips純正回路の復元ではない。
 
 ![SMA組立と分解図](compact/assembly.jpg)
 
