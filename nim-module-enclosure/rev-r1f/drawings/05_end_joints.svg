@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Arial,Helvetica,sans-serif"><rect width="420" height="297" fill="white"/>
+<polyline points="8.000,8.000 412.000,8.000 412.000,289.000 8.000,289.000 8.000,8.000" stroke="#152c3d" stroke-width="0.35" fill="none"/>
+<polyline points="8.000,263.000 412.000,263.000" stroke="#152c3d" stroke-width="0.3" fill="none"/>
+<polyline points="8.000,274.000 412.000,274.000" stroke="#8aa2ad" stroke-width="0.3" fill="none"/>
+<text transform="translate(13 270.5) rotate(0)" font-size="5.1" font-weight="700" text-anchor="start" fill="#152c3d">NIM  1W     /     INTEGRAL END TABS</text>
+<text transform="translate(187 270.5) rotate(0)" font-size="3.8" font-weight="700" text-anchor="start" fill="#152c3d">01    /    4 TABS    /    t 1.5</text>
+<text transform="translate(311 270.5) rotate(0)" font-size="4" font-weight="700" text-anchor="start" fill="#006d80">R1-F    /    NIM-05    /    6 OF 6</text>
+<text transform="translate(13 281) rotate(0)" font-size="3.55" font-weight="700" text-anchor="start" fill="#aa3b20">DFM REVIEW ONLY    /    NOT RELEASED FOR PRODUCTION</text>
+<text transform="translate(13 286) rotate(0)" font-size="3" font-weight="400" text-anchor="start" fill="#152c3d">Nominal geometry. Tolerances subject to supplier and fit review. Do not scale.</text>
+<text transform="translate(187 281) rotate(0)" font-size="3.5" font-weight="700" text-anchor="start" fill="#152c3d">A3   /   mm   /   AS SHOWN   /   THIRD ANGLE</text>
+<text transform="translate(187 286) rotate(0)" font-size="3" font-weight="400" text-anchor="start" fill="#152c3d">Y = 0 front face    /    +Y rear    /    +Z up    /    +X cover</text>
+<text transform="translate(311 281) rotate(0)" font-size="3.35" font-weight="700" text-anchor="start" fill="#152c3d">R1-F    /    2026-12-31    /    CAD d43c4e8</text>
+<text transform="translate(311 286) rotate(0)" font-size="3" font-weight="400" text-anchor="start" fill="#152c3d">A5052-H32    /    Formed dimensions</text>
+<polyline points="23.000,38.500 38.000,38.500 38.000,209.500 23.000,209.500 23.000,38.500" stroke="#152c3d" stroke-width="0.32" fill="#eaf3f5"/>
+<polyline points="123.000,45.500 53.000,45.500 52.509,45.508 52.019,45.532 51.530,45.572 51.042,45.628 50.557,45.700 50.074,45.788 49.594,45.892 49.118,46.011 48.646,46.146 48.178,46.296 47.716,46.461 47.260,46.642 46.809,46.837 46.366,47.047 45.929,47.271 45.500,47.510 45.079,47.762 44.666,48.028 44.263,48.307 43.869,48.600 43.484,48.905 43.110,49.222 42.746,49.552 42.393,49.893 42.052,50.246 41.722,50.610 41.405,50.984 41.100,51.369 40.807,51.763 40.528,52.166 40.262,52.579 40.010,53.000 39.771,53.429 39.547,53.866 39.337,54.309 39.142,54.760 38.961,55.216 38.796,55.678 38.646,56.146 38.511,56.618 38.392,57.094 38.288,57.574 38.200,58.057 38.128,58.542 38.072,59.030 38.032,59.519 38.008,60.009 38.000,60.500 38.000,184.000 45.500,184.000 45.500,60.500 45.504,60.255 45.516,60.009 45.536,59.765 45.564,59.521 45.600,59.278 45.644,59.037 45.696,58.797 45.756,58.559 45.823,58.323 45.898,58.089 45.981,57.858 46.071,57.630 46.169,57.405 46.273,57.183 46.386,56.965 46.505,56.750 46.631,56.539 46.764,56.333 46.904,56.131 47.050,55.934 47.202,55.742 47.361,55.555 47.526,55.373 47.697,55.197 47.873,55.026 48.055,54.861 48.242,54.702 48.434,54.550 48.631,54.404 48.833,54.264 49.039,54.131 49.250,54.005 49.465,53.886 49.683,53.773 49.905,53.669 50.130,53.571 50.358,53.481 50.589,53.398 50.823,53.323 51.059,53.256 51.297,53.196 51.537,53.144 51.778,53.100 52.021,53.064 52.265,53.036 52.509,53.016 52.755,53.004 53.000,53.000 123.000,53.000 123.000,45.500" stroke="#152c3d" stroke-width="0.32" fill="#f4ce8b"/>
+<polyline points="38.000,195.000 123.000,195.000 123.000,202.500 38.000,202.500 38.000,195.000" stroke="#152c3d" stroke-width="0.32" fill="#accfd8"/>
+<polyline points="45.500,73.000 60.500,73.000 60.500,105.000 45.500,105.000 45.500,73.000" stroke="#152c3d" stroke-width="0.32" fill="#d5e4df"/>
+<polyline points="23.000,74.500 30.000,81.500 63.000,81.500 63.000,96.500 30.000,96.500 23.000,103.500 23.000,74.500" stroke="#152c3d" stroke-width="0.32" fill="#bbcbd3"/>
+<polyline points="45.500,143.000 60.500,143.000 60.500,175.000 45.500,175.000 45.500,143.000" stroke="#152c3d" stroke-width="0.32" fill="#d5e4df"/>
+<polyline points="23.000,144.500 30.000,151.500 63.000,151.500 63.000,166.500 30.000,166.500 23.000,173.500 23.000,144.500" stroke="#152c3d" stroke-width="0.32" fill="#bbcbd3"/>
+<text transform="translate(89 19) rotate(0)" font-size="4" font-weight="700" text-anchor="middle" fill="#006d80">F   /   FRONT    5:1</text>
+<polyline points="40.000,48.000 58.000,32.000 88.000,32.000" stroke="#aa3b20" stroke-width="0.38" fill="none"/>
+<text transform="translate(103 33) rotate(0)" font-size="3.5" font-weight="700" text-anchor="middle" fill="#aa3b20">R3</text>
+<text transform="translate(89 91) rotate(0)" font-size="3.3" font-weight="700" text-anchor="middle" fill="#152c3d">M3 x 8</text>
+<text transform="translate(89 125) rotate(0)" font-size="3.4" font-weight="700" text-anchor="middle" fill="#152c3d">01   /   TAB</text>
+<text transform="translate(89 212) rotate(0)" font-size="3.2" font-weight="700" text-anchor="middle" fill="#006d80">02   /   COVER</text>
+<polyline points="38.000,195.000 53.000,179.000 103.000,179.000" stroke="#006d80" stroke-width="0.3" fill="none"/>
+<text transform="translate(89 176) rotate(0)" font-size="3.2" font-weight="700" text-anchor="middle" fill="#006d80">0 NOM.</text>
+<polyline points="260.500,46.500 253.000,46.500 253.000,201.500 260.500,201.500 260.500,46.500" stroke="#152c3d" stroke-width="0.32" fill="#eaf3f5"/>
+<polyline points="168.000,45.500 238.000,45.500 238.491,45.508 238.981,45.532 239.470,45.572 239.958,45.628 240.443,45.700 240.926,45.788 241.406,45.892 241.882,46.011 242.354,46.146 242.822,46.296 243.284,46.461 243.740,46.642 244.191,46.837 244.634,47.047 245.071,47.271 245.500,47.510 245.921,47.762 246.334,48.028 246.737,48.307 247.131,48.600 247.516,48.905 247.890,49.222 248.254,49.552 248.607,49.893 248.948,50.246 249.278,50.610 249.595,50.984 249.900,51.369 250.193,51.763 250.472,52.166 250.738,52.579 250.990,53.000 251.229,53.429 251.453,53.866 251.663,54.309 251.858,54.760 252.039,55.216 252.204,55.678 252.354,56.146 252.489,56.618 252.608,57.094 252.712,57.574 252.800,58.057 252.872,58.542 252.928,59.030 252.968,59.519 252.992,60.009 253.000,60.500 253.000,184.000 245.500,184.000 245.500,60.500 245.496,60.255 245.484,60.009 245.464,59.765 245.436,59.521 245.400,59.278 245.356,59.037 245.304,58.797 245.244,58.559 245.177,58.323 245.102,58.089 245.019,57.858 244.929,57.630 244.831,57.405 244.727,57.183 244.614,56.965 244.495,56.750 244.369,56.539 244.236,56.333 244.096,56.131 243.950,55.934 243.798,55.742 243.639,55.555 243.474,55.373 243.303,55.197 243.127,55.026 242.945,54.861 242.758,54.702 242.566,54.550 242.369,54.404 242.167,54.264 241.961,54.131 241.750,54.005 241.535,53.886 241.317,53.773 241.095,53.669 240.870,53.571 240.642,53.481 240.411,53.398 240.177,53.323 239.941,53.256 239.703,53.196 239.463,53.144 239.222,53.100 238.979,53.064 238.735,53.036 238.491,53.016 238.245,53.004 238.000,53.000 168.000,53.000 168.000,45.500" stroke="#152c3d" stroke-width="0.32" fill="#f4ce8b"/>
+<polyline points="253.000,195.000 168.000,195.000 168.000,202.500 253.000,202.500 253.000,195.000" stroke="#152c3d" stroke-width="0.32" fill="#accfd8"/>
+<polyline points="245.500,73.000 230.500,73.000 230.500,105.000 245.500,105.000 245.500,73.000" stroke="#152c3d" stroke-width="0.32" fill="#d5e4df"/>
+<polyline points="260.500,74.500 253.500,81.500 230.500,81.500 230.500,96.500 253.500,96.500 260.500,103.500 260.500,74.500" stroke="#152c3d" stroke-width="0.32" fill="#bbcbd3"/>
+<polyline points="245.500,143.000 230.500,143.000 230.500,175.000 245.500,175.000 245.500,143.000" stroke="#152c3d" stroke-width="0.32" fill="#d5e4df"/>
+<polyline points="260.500,144.500 253.500,151.500 230.500,151.500 230.500,166.500 253.500,166.500 260.500,173.500 260.500,144.500" stroke="#152c3d" stroke-width="0.32" fill="#bbcbd3"/>
+<text transform="translate(202 19) rotate(0)" font-size="4" font-weight="700" text-anchor="middle" fill="#006d80">R   /   REAR    5:1</text>
+<polyline points="251.000,48.000 233.000,32.000 203.000,32.000" stroke="#aa3b20" stroke-width="0.38" fill="none"/>
+<text transform="translate(188 33) rotate(0)" font-size="3.5" font-weight="700" text-anchor="middle" fill="#aa3b20">R3</text>
+<text transform="translate(202 91) rotate(0)" font-size="3.3" font-weight="700" text-anchor="middle" fill="#152c3d">M3 x 6</text>
+<text transform="translate(202 125) rotate(0)" font-size="3.4" font-weight="700" text-anchor="middle" fill="#152c3d">01   /   TAB</text>
+<text transform="translate(202 212) rotate(0)" font-size="3.2" font-weight="700" text-anchor="middle" fill="#006d80">02   /   COVER</text>
+<polyline points="253.000,195.000 238.000,179.000 188.000,179.000" stroke="#006d80" stroke-width="0.3" fill="none"/>
+<text transform="translate(202 176) rotate(0)" font-size="3.2" font-weight="700" text-anchor="middle" fill="#006d80">0 NOM.</text>
+<polyline points="16.000,221.000 266.000,221.000 266.000,229.000 16.000,229.000 16.000,221.000" stroke="#eaf3f5" stroke-width="0.35" fill="#eaf3f5"/>
+<text transform="translate(18 226.6) rotate(0)" font-size="3.25" font-weight="700" text-anchor="start" fill="#006d80">TOP SECTIONS AT Z +72    /    BOTH PANELS FLAT</text>
+<text transform="translate(18 235) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">03 front inside Y 3. 04 rear inside Y 244.2. End-to-end opening 241.2.</text>
+<text transform="translate(18 241) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Panel and cover edges meet on straight runs. Local left-wall recess at each bend.</text>
+<text transform="translate(18 247) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Nominal fit only. Match cover to finished opening. No preload. Hardware simplified.</text>
+<text transform="translate(278 19) rotate(0)" font-size="3.8" font-weight="700" text-anchor="start" fill="#006d80">01   /   LEFT WALL RELIEF    5:1</text>
+<polyline points="297.000,36.000 380.000,36.000 380.000,166.000 297.000,166.000 297.000,36.000" stroke="#152c3d" stroke-width="0.35" fill="#eaf3f5"/>
+<polyline points="380.000,53.000 361.500,53.000 361.238,53.009 360.978,53.034 360.720,53.077 360.465,53.136 360.214,53.212 359.969,53.304 359.731,53.413 359.500,53.536 359.278,53.674 359.065,53.827 358.863,53.993 358.672,54.172 358.493,54.363 358.327,54.565 358.174,54.778 358.036,55.000 357.913,55.231 357.804,55.469 357.712,55.714 357.636,55.965 357.577,56.220 357.534,56.478 357.509,56.738 357.500,57.000 357.509,57.262 357.534,57.522 357.577,57.780 357.636,58.035 357.712,58.286 357.804,58.531 357.913,58.769 358.036,59.000 358.174,59.222 358.327,59.435 358.493,59.637 358.672,59.828 358.863,60.007 359.065,60.173 359.278,60.326 359.500,60.464 359.731,60.587 359.969,60.696 360.214,60.788 360.465,60.864 360.720,60.923 360.978,60.966 361.238,60.991 361.500,61.000 380.000,61.000" stroke="#152c3d" stroke-width="0.3" fill="#ffffff"/>
+<polyline points="380.000,141.000 361.500,141.000 361.238,141.009 360.978,141.034 360.720,141.077 360.465,141.136 360.214,141.212 359.969,141.304 359.731,141.413 359.500,141.536 359.278,141.674 359.065,141.827 358.863,141.993 358.672,142.172 358.493,142.363 358.327,142.565 358.174,142.778 358.036,143.000 357.913,143.231 357.804,143.469 357.712,143.714 357.636,143.965 357.577,144.220 357.534,144.478 357.509,144.738 357.500,145.000 357.509,145.262 357.534,145.522 357.577,145.780 357.636,146.035 357.712,146.286 357.804,146.531 357.913,146.769 358.036,147.000 358.174,147.222 358.327,147.435 358.493,147.637 358.672,147.828 358.863,148.007 359.065,148.173 359.278,148.326 359.500,148.464 359.731,148.587 359.969,148.696 360.214,148.788 360.465,148.864 360.720,148.923 360.978,148.966 361.238,148.991 361.500,149.000 380.000,149.000" stroke="#152c3d" stroke-width="0.3" fill="#ffffff"/>
+<polyline points="365.000,61.000 380.000,61.000 380.000,141.000 365.000,141.000 365.000,61.000" stroke="#152c3d" stroke-width="0.35" fill="#f4ce8b"/>
+<polyline points="365.000,61.000 365.000,141.000" stroke="#152c3d" stroke-width="0.4" fill="none"/>
+<polyline points="381.000,61.000 396.600,61.000" stroke="#006d80" stroke-width="0.18" fill="none"/>
+<polyline points="395.000,61.000 394.540,63.200 395.460,63.200" stroke="#006d80" stroke-width="0.12" fill="#006d80"/>
+<polyline points="381.000,141.000 396.600,141.000" stroke="#006d80" stroke-width="0.18" fill="none"/>
+<polyline points="395.000,141.000 394.540,138.800 395.460,138.800" stroke="#006d80" stroke-width="0.12" fill="#006d80"/>
+<polyline points="395.000,61.000 395.000,141.000" stroke="#006d80" stroke-width="0.21" fill="none"/>
+<text transform="translate(393.8 101.0) rotate(-90)" font-size="3.5" font-weight="700" text-anchor="middle" fill="#006d80">16</text>
+<polyline points="357.500,52.000 357.500,27.400" stroke="#006d80" stroke-width="0.18" fill="none"/>
+<polyline points="357.500,29.000 359.700,28.540 359.700,29.460" stroke="#006d80" stroke-width="0.12" fill="#006d80"/>
+<polyline points="380.000,52.000 380.000,27.400" stroke="#006d80" stroke-width="0.18" fill="none"/>
+<polyline points="380.000,29.000 377.800,28.540 377.800,29.460" stroke="#006d80" stroke-width="0.12" fill="#006d80"/>
+<polyline points="357.500,29.000 380.000,29.000" stroke="#006d80" stroke-width="0.21" fill="none"/>
+<text transform="translate(368.75 27.8) rotate(0)" font-size="3.5" font-weight="700" text-anchor="middle" fill="#006d80">4.5</text>
+<text transform="translate(327 96) rotate(0)" font-size="3.6" font-weight="700" text-anchor="middle" fill="#152c3d">WEB</text>
+<text transform="translate(327 104) rotate(0)" font-size="3" font-weight="700" text-anchor="middle" fill="#006d80">-Y RIGHT</text>
+<text transform="translate(373 101) rotate(-90)" font-size="3.1" font-weight="700" text-anchor="middle" fill="#152c3d">R3 BEND</text>
+<text transform="translate(300 48) rotate(0)" font-size="3.1" font-weight="700" text-anchor="start" fill="#006d80">1.6 WIDE   /   R0.8 TIP</text>
+<polyline points="278.000,176.000 404.000,176.000 404.000,184.000 278.000,184.000 278.000,176.000" stroke="#eaf3f5" stroke-width="0.35" fill="#eaf3f5"/>
+<text transform="translate(280 181.6) rotate(0)" font-size="3.25" font-weight="700" text-anchor="start" fill="#006d80">8 RELIEFS   /   2 PER TAB</text>
+<text transform="translate(280 190) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Front shown. Mirror in Y for rear.</text>
+<text transform="translate(280 196) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Tab centres at Z ±72 front, 0 and +72 rear.</text>
+<text transform="translate(280 202) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Depth 4.5 from the panel seating plane.</text>
+<text transform="translate(280 208) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">End radius centre 3.7 from that plane.</text>
+<text transform="translate(280 214) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Keep straight web ends at the seating plane.</text>
+<text transform="translate(280 220) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Inside R1.5, outside R3. Bend toward +X.</text>
+<text transform="translate(280 226) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">Verify tooling, bend ends and reliefs.</text>
+<text transform="translate(280 232) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">No separate brackets or side fixing screws</text>
+<text transform="translate(280 238) rotate(0)" font-size="3.15" font-weight="400" text-anchor="start" fill="#152c3d">for the end tabs. Do not bend either panel.</text>
+</svg>

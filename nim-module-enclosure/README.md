@@ -1,6 +1,10 @@
 # NIM 1幅モジュールケース
 
-**[最新 R1-E｜フロントパネルは平板、取付金具のみ別体曲げ](rev-r1e/README.md)** ｜ [断面](rev-r1e/drawings/05_front_joint.svg) ｜ [A3図面](rev-r1e/drawings/NIM_R1E_A3.pdf) ｜ [完成形](rev-r1e/assembled.stl)
+**[最新 R1-F｜前後一体曲げタブと平板パネル](rev-r1f/README.md)** ｜ [前後の断面](rev-r1f/drawings/05_end_joints.svg) ｜ [A3全6枚](rev-r1f/drawings/NIM_R1F_A3.pdf) ｜ [完成形](rev-r1f/assembled.stl) ｜ [板金見積ZIP](rev-r1f/R1F_RFQ.zip)
+
+前後の平板はそのまま。左壁に前後各2個のタブを一体成形し、別体金具を廃止。直線部の前後隙間は公称0 mm。曲げ部と逃げには局所的な空きが残る。加工相談用。
+
+**[旧版 R1-E｜フロントパネルは平板、取付金具のみ別体曲げ](rev-r1e/README.md)** ｜ [断面](rev-r1e/drawings/05_front_joint.svg) ｜ [A3図面](rev-r1e/drawings/NIM_R1E_A3.pdf) ｜ [完成形](rev-r1e/assembled.stl)
 
 前面パネルの曲げ加工は禁止。R1-Dの前面平板を維持し、切削ブロックを別体のL字金具2個に変更。公称隙間0 mm。加工相談用。
 
@@ -16,7 +20,7 @@
 
 [AI開発者向け再現手順](REPRODUCE.md) ｜ [開発指示](AGENTS.md) ｜ [依存バージョン一覧](requirements-cad.txt)
 
-Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-E、R1-D、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
+Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-F、R1-E、R1-D、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
 
 - [R1-B 側面着脱案・方式比較・検証](rev-r1/README.md) ｜ [組立STEP](rev-r1/R1.step) ｜ [断面](rev-r1/sections.svg) ｜ [見積資料](rev-r1/R1_RFQ.zip)
 - [R0 保存版の組立STEP](NIM_1W_R0_assembly.step) ｜ [R0 見積資料](NIM_1W_JLCCNC_RFQ_R0.zip) ｜ 詳細は以下
@@ -25,10 +29,11 @@ Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 boots
 
 ## CAD作成ソフトとバージョン
 
-R1-Eの図面は [draw.py](rev-r1e/draw.py)、R1-Dの図面は [draw.py](rev-r1d/draw.py)、R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
+R1-Fの図面は [draw.py](rev-r1f/draw.py)、R1-Eの図面は [draw.py](rev-r1e/draw.py)、R1-Dの図面は [draw.py](rev-r1d/draw.py)、R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
 
 | 設計版 | Python | CadQuery | STEP出力 | 生成スクリプトの版（Git） |
 |---|---|---|---|---|
+| R1-F | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1f/build.py) ファイルID d43c4e8 |
 | R1-E | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1e/build.py) ファイルID 11b135e |
 | R1-D | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1d/build.py) ファイルID 771fd5a |
 | R1-C | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1c/build.py) ファイルID 1f2320d |

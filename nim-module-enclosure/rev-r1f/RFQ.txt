@@ -1,0 +1,16 @@
+NIM 1W R1-F | DFM and quotation only | mm
+Quote one and ten sets of 01-04, one each. Assembly R1F.step is reference only.
+03 and 04 MUST STAY FLAT. Form all tabs in 01, no brackets or separate blocks.
+Check 4 long bends plus 4 integral tabs bent 90 deg toward +X. Confirm punch
+clearance, sequence, springback, deburring and relief geometry at both ends.
+Proposed Ri 1.5 / Ro 3.0. Eight obround-ended reliefs 1.6 wide and 4.5 deep
+from finished panel planes. Develop flat blanks to your tooling. Report any changes.
+Seat straight edges and tab faces against end panels at Y 3 and 244.2.
+Match 02 to actual finished opening, target zero nominal axial gap without preload.
+Do NOT force or bow panels. Report achievable gap, required allowance and matched
+trimming cost. Check cover removal both before and after conductive finish.
+Retain 0.2 perimeter inset at rear. Verify 14 inward M3 nut installations,
+4.25 pilots, edge clearance, tooling, 90 deg 5.8/3.3 sinks and 0.25 residual.
+Check 27 vents per horizontal face, 2.5 minimum web and 3.45 to tangent.
+Itemize setup, hardware, insertion, finish, tax and shipping. No production release.
+Fit model excluded. Confirm real connector, bin and fasteners before cutting.
