@@ -1,6 +1,14 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
-**Rev D2　二次側回路・SPICE解析・製造保留**　USB Type-C給電、正極性固定、可変抵抗による調整。HV出力と1/1000読出しの両方にLEMOパネルマウントを使う。発注・通電用データは未作成。
+**Rev E2　USB-C PD・一次側・トランス・独立過電圧保護を追加。製造・通電保留。**
+
+[Rev E2 回路と再解析](rev-e/README.md) ・ [部品選定と巻線仕様](rev-e/hardware.md) ・ [回路図](rev-e/front-end.svg) ・ [30条件の集計](rev-e/results.csv) ・ [給電試験](rev-e/pd.csv)
+
+USB Type-C給電、正極性固定、10回転可変抵抗、HVと1/1000モニタはLEMOパネル型。ゼロ起動から230 msで定格負荷1,499.996 V。負荷切離しは独立停止でも約1,519 Vに達し、寄生結合100 fFでは変動が目標を超えた。実機未検証。
+
+![Rev E2の起動と保護](rev-e/results.svg)
+
+## 旧Rev D2　二次側モデル
 
 [Rev D2 回路図と解析結果](rev-d/README.md) ・ [ngspice回路](rev-d/hv.cir) ・ [負荷別CSV](rev-d/summary.csv) ・ [パネル構想](rev-c/front.svg)
 

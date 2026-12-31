@@ -1,0 +1,2 @@
+case,ms,hv,maxhv,minhv,raw,mon,pp100us_mV,pp2ms_mV,trip_ms,pkA,endpkA,rmsA,sec_Vpk,BTL_out_W,abs_Iavg,cmdpk,int_end,points
+coldopen,100,1447.48933888,1515.90625406,-0.0,1447.9887609,1.44760569,130.86090277,2621.05746029,48.56290712,1.11519639,1.6e-07,1e-07,0.07054105,-0.0,9e-08,10.99996855,3.22670191,2288836

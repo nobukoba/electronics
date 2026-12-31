@@ -1,0 +1,67 @@
+HV01 Rev E - differential sine power stage / precharged local transient
+.param rail=15 gain=9.82 ramp=0 dial=1 ratio=30 km=0.998 lp=288.12u rs=70 cpar=20p cx=0.001p
+.param ilim=1.2 step=80n tr=1e-4 load=1.5meg init=1500
+.param release=10 fault=10 protect=1 dump=1t vtrip=1.50
+.options reltol={tr} abstol=1e-10 vntol=1e-7 method=gear maxord=2
+* Contract and rail valid before t=0, BTL swing clipping + differential current limiter
+Vrail bus 0 {rail}
+Bset set 0 V=1.5*dial*(0.5-0.5*cos(3.141592654*min(time/max(1n,ramp),1)))
+Bcmd cmd 0 V=min(max(gain*v(set)/1.5+3.5*(v(set)-v(fb))+v(integ),0),max(0,v(bus)-4))*sin(628318.530718*time)
+Bint 0 integ I=0.0024*(time>ramp)*(v(set)-v(fb))
+Cint integ 0 1u ic=0
+Rint integ 0 1g
+* Equivalent differential output Norton pair. 1 ohm aggregate series impedance
+Bbridge 0 drv I=(v(kill)<0.5)*max(-ilim,min(ilim,(v(cmd)-v(drv))/1))
+Cdriver drv 0 150p
+Roff drv 0 1meg
+* differential clamp path when bridge becomes high Z
+Dpa drv bus Dcl
+Bneg neg 0 V=-v(bus)
+Dna neg drv Dcl
+.model Dcl D(Is=1n Rs=0.2)
+Cblock drv pri 10u
+Rp pri dot 0.08
+Lp dot 0 {lp}
+Ls sd 0 {lp*ratio*ratio}
+K1 Lp Ls {km}
+Rsec sd acin {rs}
+Csec acin 0 {cpar}
+C1 acin a 47n
+D1 0 a DH
+D2 a b DH
+C2 b 0 47n
+C3 a c 47n
+D3 b c DH
+D4 c d DH
+C4 d b 47n
+C5 c e 47n
+D5 d e DH
+D6 e raw DH
+C6 raw d 47n
+.model DH D(Is=5n N=1.8 Rs=3 Cjo=4p Vj=0.7 M=0.35 Tt=25n BV=1000 IBV=10u)
+R7 raw mid 10k
+C7 mid 0 6.8n
+R8 mid hv 10k
+C8 hv 0 6.8n
+Cx acin hv {cx}
+Rbleed hv 0 150meg
+Bload hv 0 I=v(hv)/load*min(1,max(0,(release+10u-time)/10u))
+Ccable hv 0 100p
+Bhi hv fb I=(v(hv)-v(fb))/99.9meg*(time<fault)
+Rlo fb 0 100k
+Cfb fb 0 1n
+Ebuf buf 0 fb 0 1
+Rmon buf mon 100
+Rmeter mon 0 10meg
+* Separate OVP chain and set-dominant trip, latched for entire transient
+Roh hv ov 100.9meg
+Rol ov 0 100k
+Cov ov 0 22p
+Bdet 0 kill I=protect*(v(ov)>vtrip)*(v(kill)<1)*1m
+Ckill kill 0 1n ic=0
+Rkill kill 0 1g
+Bdump hv 0 I=(v(kill)>0.5)*v(hv)/dump
+.ic v(a)={init/6+4} v(b)={init/3+7} v(c)={init/2+11} v(d)={2*init/3+14} v(e)={5*init/6+18} v(raw)={init+20.8} v(mid)={init+10.4} v(hv)={init} v(fb)={init/1000} v(ov)={init/1010}
+.save v(hv) v(raw) v(mid) v(ov) v(kill) v(cmd) v(drv) v(acin) v(mon) v(integ) i(Lp) i(Ls)
+.tran 80n 3m 0 80n uic
+.end
