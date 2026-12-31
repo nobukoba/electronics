@@ -1,0 +1,24 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+J9,1,USB4125-GF-A,GCT,USB4125-GF-A,C3151650,https://jlcpcb.com/partdetail/C3151650
+"R1,R2",2,5.1k,UNI-ROYAL,0603WAF5101T5E,C23186,https://jlcpcb.com/partdetail/C23186
+U1,1,LM2776DBVR,Texas Instruments,LM2776DBVR,C69527,https://jlcpcb.com/partdetail/C69527
+"C1,C5,C6,C7,C8",5,4.7u,Samsung,CL10A475KO8NNNC,C19666,https://jlcpcb.com/partdetail/C19666
+"C2,C9",2,1u,Samsung,CL10A105KB8NNNC,C15849,https://jlcpcb.com/partdetail/C15849
+C3,1,10u,Samsung,CL10A106KP8NNNC,C19702,https://jlcpcb.com/partdetail/C19702
+R3,1,20k,UNI-ROYAL,0603WAF2002T5E,C4184,https://jlcpcb.com/partdetail/C4184
+"R4,R11,R21,R31,R41",5,10k,UNI-ROYAL,0603WAF1002T5E,C25804,https://jlcpcb.com/partdetail/C25804
+"C11,C13,C14,C21,C23,C24,C31,C33,C34,C41,C43,C44",12,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+"J1,J5,J2,J6,J3,J7,J4,J8",8,EPL.00.250.NTN,LEMO,EPL.00.250.NTN,,
+"U11,U21,U31,U41",4,TLV3601DBVR,Texas Instruments,TLV3601DBVR,C5213958,https://jlcpcb.com/partdetail/C5213958
+"U12,U22,U32,U42",4,OPA695IDBVR,Texas Instruments,OPA695IDBVR,C138301,https://jlcpcb.com/partdetail/C138301
+"R12,R22,R32,R42",4,1.5k,UNI-ROYAL,0603WAF1501T5E,C22843,https://jlcpcb.com/partdetail/C22843
+"R14,R24,R34,R44",4,47R,UNI-ROYAL,0603WAF470JT5E,C23182,https://jlcpcb.com/partdetail/C23182
+"R6,R7,R8",3,1R,UNI-ROYAL,0603WAF100KT5E,C22936,https://jlcpcb.com/partdetail/C22936
+U2,1,TPS22918DBVR,Texas Instruments,TPS22918DBVR,C131941,https://jlcpcb.com/partdetail/C131941
+"C4,C10,C12,C22,C32,C42",6,1n,Samsung,CL10B102KB8NNNC,C1588,https://jlcpcb.com/partdetail/C1588
+R51,1,15R,Vishay,CRCW060315R0FKEAHP,C313670,https://jlcpcb.com/partdetail/C313670
+D1,1,PMEG2010ER,Nexperia,"PMEG2010ER,115",C82288,https://jlcpcb.com/partdetail/C82288
+"R5,R9,R10,R50",4,10R,Vishay,CRCW060310R0FKEAHP,C313648,https://jlcpcb.com/partdetail/C313648
+"R15,R25,R35,R45",4,430R,UNI-ROYAL,0603WAF4300T5E,C23170,https://jlcpcb.com/partdetail/C23170
+"R13,R23,R33,R43",4,560R,UNI-ROYAL,0603WAF5600T5E,C23204,https://jlcpcb.com/partdetail/C23204
+"C15,C25,C35,C45",4,DNP,,,,
