@@ -1,5 +1,7 @@
 # M61 ｜ 四隅の固定穴を左右・前後対称に配置
 
+[M61A 部品配置と配線案](layout/) ｜ 既存USB-C回路のKiCad案。DC入力は候補位置のみ。
+
 [組立STEP](M61-fit.zip) ・ [KiCad外形・穴のみ](M61-mechanical-only.kicad_pcb) ・ [穴位置表](holes.csv) ・ [公称干渉チェック](checks.txt) ・ [外形と穴のDRC](mechanical.rpt)
 
 ![M61の取付寸法](M61.png)
