@@ -55,6 +55,8 @@ define('Usw',box(8,6),{1:(-11,-3,0,3,'VIN'),2:(-4,9,90,3,'GND'),3:(-11,3,0,3,'ON
 define('Upump',box(9,7),{1:(12,3,180,3,'OUT'),2:(0,10,90,3,'GND'),3:(-12,-3,0,3,'VIN'),4:(-12,3,0,3,'EN','input'),5:(12,-5,180,3,'C1+'),6:(12,-1,180,3,'C1-')})
 define('Ucmp',box(9,6)+st('TLV3601',0,0,1.35),{1:(12,0,180,3,'Q','output'),2:(0,9,90,3,'GND'),3:(-12,-2,0,3,'+','input'),4:(-12,2,0,3,'-','input'),5:(0,-9,270,3,'VCC')})
 define('Uamp',box(10,6)+st('OPA695',0,0,1.4),{1:(13,0,180,3,'OUT','output'),2:(0,9,90,3,'V-'),3:(-13,2,0,3,'+','input'),4:(-13,-2,0,3,'-','input'),5:(-5,-9,270,3,'~{DIS}'),6:(2,-9,270,3,'V+')})
+probe='164 52 108'
+define('TP','(circle(center 0 0)(radius 1.02)'+pen(probe,.4)+'(fill(type none)))',{1:(0,2,90,1.2,'~')},True)
 points=defaultdict(set);wires=[]
 def put(r,k,x,y,dx=0,dy=-3,val=None):
     assert r not in placed
@@ -62,7 +64,8 @@ def put(r,k,x,y,dx=0,dy=-3,val=None):
     value=p['Value']
     if val is None:val=value.replace('R','').replace('u','uF').replace('n','nF') if r[0] in 'RC' else ''
     s=f'(symbol(lib_id "MGR:{k}")(at {xy(x,y)} 0)(unit 1)(in_bom yes)(on_board yes)(dnp no)(uuid {uid(r)})'
-    s+=prop('Reference',r,x+dx,y+dy-(1 if val else 0))
+    if k=='TP':s=s.replace('(in_bom yes)','(in_bom no)')
+    s+=prop('Reference',r,x+dx,y+dy-(1 if val else 0),c=probe if k=='TP' else ink)
     passive=r[0] in 'RC'
     s+=prop('Value',value,x+dx,y+dy+1.2,not passive,1.38,teal)
     if val and not passive:note(val,x+dx,y+dy+1.1,1.41,teal)
@@ -210,8 +213,21 @@ for i in range(1,5):
     wire('GND',(286,y+12),(306,y+12));g(306,y+12)
     for n,x,dy,v in rail:
         note(n,x+(-6 if n=='VNEG' else 5),y+dy-2 if n!='VAMP' else y+dy-2.8,1.43,colors[n])
+    for j,(x,h) in enumerate([(57,-2.5),(80,-3.6),(138,-2.3),(257,-.3),(276,-.3)],1):
+        note('P'+str(i)+str(j),x,y+h,1.48,probe)
+# TP references are real single-pad footprints. Pxy are existing resistor pads only.
+for i,x,y,h in [(1,102,12,17),(2,150,44,53),(4,128,44,53),(5,76,45,53),(6,188,44,53),(7,252,44,53),
+                (3,194,28,34),(8,201,28,34),(9,208,28,34)]:
+    r='TP'+str(i)
+    n=pins[r,'1']
+    catalog[r]=dict(Value=n,MPN='',LCSC='',JLCPCB='')
+    put(r,'TP',x,y,4 if i==1 else 0,0 if i==1 else -2.7)
+    wire(n,(x,y+2),(x,h))
+wire('GND',(194,34),(208,34),(208,37))
+g(208,37)
 rule(12,199,318,199)
-note('Rev MGR   /   TTL2NIM-4CH-TYPE-C',42,205,1.85)
+note('Rev MGR-TP   /   TTL2NIM-4CH-TYPE-C',42,205,1.85)
+note('TP1〜9 は専用パッド。Pxy は既存抵抗の端子（x は CH 番号）。',132,205,1.45,probe)
 note('電圧は GND 基準の計算例。USB 5.00 V、電源抵抗 0.20 Ω、D1 降下 0.25 V、全入力 High、出力各 50 Ω。',89,211,1.48)
 note('● は接続点。交差のみは非接続。R は Ω、k は kΩ。J1〜J8 の外筒と J9 のシールドは共通 GND。',88,216,1.42)
 note('D2〜D5・D11・D12   TPD1E05U06      /      D6〜D9   TPD1E01B04      /      D10   TPD1E10B06',88,221,1.31)
@@ -226,7 +242,7 @@ for n,pts in points.items():
         edges=sum((a!=p)+(b!=p) for net,a,b in wires if net==n and all(min(l,r)<=q<=max(l,r) for l,q,r in zip(a,p,b)))
         if edges>=3:add(f'(junction(at {xy(*p)})(diameter 1.05)(color {colors.get(n,teal)} 1))')
 sch=name+'.kicad_sch'
-Path(sch).write_text(f'(kicad_sch(version 20231120)(generator "ttl2nim")(uuid {root})(paper "A3")\n(title_block(title "TTL2NIM | 4-channel LVCMOS to Fast NIM")(rev "MGR")(company "nobukoba / electronics"))\n(lib_symbols '+'\n'.join(defs)+')\n'+'\n'.join(body)+'\n(sheet_instances(path "/"(page "1"))))\n',encoding='utf8')
+Path(sch).write_text(f'(kicad_sch(version 20231120)(generator "ttl2nim")(uuid {root})(paper "A3")\n(title_block(title "TTL2NIM | 4-channel LVCMOS to Fast NIM")(rev "MGR-TP")(company "nobukoba / electronics"))\n(lib_symbols '+'\n'.join(defs)+')\n'+'\n'.join(body)+'\n(sheet_instances(path "/"(page "1"))))\n',encoding='utf8')
 Path('MGR.kicad_sym').write_text('(kicad_symbol_lib(version 20231120)(generator "ttl2nim")\n'+'\n'.join(defs).replace('"MGR:','"')+')\n',encoding='utf8')
 Path('sym-lib-table').write_text('(sym_lib_table\n (version 7)\n (lib (name "MGR") (type "KiCad") (uri "${KIPRJMOD}/MGR.kicad_sym") (options "") (descr "MGR")))\n')
 Path('fp-lib-table').write_text(Path('../pcb/fp-lib-table').read_text().replace('KIPRJMOD}/TTL2NIM.pretty','KIPRJMOD}/../pcb/TTL2NIM.pretty'))
@@ -240,7 +256,7 @@ with tempfile.TemporaryDirectory() as tmp:
     actual={(a.get('ref'),a.get('pin')):net.get('name').lstrip('/') for net in doc.findall('.//nets/net') for a in net.findall('node')}
     for k in pins:
         if actual.get(k)!=pins[k]:print(k,pins[k],actual.get(k))
-    assert actual==pins and len(pins)==219
+    assert actual==pins and len(pins)==228
     assert {c.get('ref'):c.findtext('footprint') for c in doc.findall('.//components/comp')}=={k:foot[k] for k in placed}
     print(len(placed),'components,',len(actual),'pins,',len(set(actual.values())),'nets OK')
 subprocess.run([cli,'sch','erc','--exit-code-violations','-o','erc.rpt',sch],check=True)

@@ -1,4 +1,6 @@
-# Rev MGR ｜ 端子の静電気対策と速度の比較
+# Rev MGR-TP ｜ 端子の静電気対策と速度の比較
+
+[測定点マップと座標](bench/) ｜ 表面に電源・基準電圧6点とGND 3点を追加。信号測定には抵抗の既存パッド20点を使用。実装部品は従来どおり。
 
 **[MGR＋MG57の3次元電磁界と受信波形](em3d/)** ｜ 先頭は最長0.952 ns。3.439 GHzで隣接結合が目標を4.04 dB超過し、設計確定は保留。
 
@@ -14,7 +16,7 @@
 |J5〜J8 負極性NIM出力|D6〜D9 [TPD1E01B04DPYR](https://www.ti.com/lit/ds/symlink/tpd1e01b04.pdf)、DPY代表0.20 pF、最大0.23 pF|47 Ω出力抵抗のコネクタ側に双方向品を置き、通常の負パルスを通す。容量による遅れを確認。|
 |J9 VBUS|D10 [TPD1E10B06DPYR](https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf)、代表12 pF|逆流防止D1の手前に追加。VBUSは5 V専用。抜き差し時の入力容量増加を再計算。|
 |J9 CC1・CC2|D11・D12はD2と同じ単方向品|各CC線に1個。既存の5.1 kΩプルダウンを維持。CCの向きによる動作差は両面挿入で実測する。|
-|実装・筐体|11個ともDPY、表面実装。各保護素子の2番パッド中心から最寄りGNDビア中心まで約0.57〜0.85 mm|219点のピン接続を照合。DRC違反・未配線0。MG57の上下STEPと追加・移動部品の[簡略干渉検査](assembly/MG57-clearance.csv)では追加TVSの最小隙間2.50 mm、対象全体ではU2の0.361 mm。造形・実装公差は未算入。|
+|実装・筐体|11個ともDPY、表面実装。各保護素子の2番パッド中心から最寄りGNDビア中心まで約0.57〜0.85 mm|測定点を含む228点のピン接続を照合。DRC違反・未配線0。MG57の上下STEPと追加・移動部品の[簡略干渉検査](assembly/MG57-clearance.csv)では追加TVSの最小隙間2.50 mm、対象全体ではU2の0.361 mm。造形・実装公差は未算入。|
 
 [基板照合](export.py)では自動実装81点、手付けはLEMO 8点。D1は1番がVBLOCK、D2〜D12は1番が保護線、2番がGND。単方向品の極性・回転、[入力用](https://jlcpcb.com/partdetail/TexasInstruments-TPD1E05U06DPYR/C436349)・[出力用](https://jlcpcb.com/partdetail/TexasInstruments-TPD1E01B04DPYR/C779389)・[電源用](https://jlcpcb.com/partdetail/TexasInstruments-TPD1E10B06DPYR/C48260)の在庫と実装可否は発注時に確認する。
 

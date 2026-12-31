@@ -10,12 +10,12 @@
 
 | 項目 | 内容 |
 |---|---|
-| [MGR回路図](MGR/schematics/) | [A3横・1枚のPDF](MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
+| [MGR-TP回路図](MGR/schematics/) | [A3横・1枚のPDF](MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
 | [基板](pcb/) | KiCad基板、フットプリント、DRC |
 | [ケース](case/MG57/) | MG57の試作STL、断面図、寸法検査 |
 | [部品表・実装](assembly/) | BOM、CPL、手付け部品と調達候補 |
 | [回路シミュレーション](spice/) | 過渡応答、送端抵抗、エッジ時間 |
 | [3次元電磁界解析](em3d/MG56/) | MG56の全16ポート、結合比較、Touchstoneと収束検査 |
-| [初回測定](bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
+| [デバッグ測定点](MGR/bench/) ・ [旧版の初回測定](bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
 
 [設計方針と引き継ぎ](../docs/CODEX_HANDOFF.md) ・ [変更案](../proposals/vents/)

@@ -1,6 +1,6 @@
-# Rev MGR ｜ 電源と全4チャンネルの回路図
+# Rev MGR-TP ｜ 電源と全4チャンネルの回路図
 
-[PDFを開く（A3横・1枚）](circuit.pdf) ・ [KiCad 10編集用一式](MGR-schematic.zip) ・ [回路図データ](ttl2nim-mgr.kicad_sch) ・ [全ピン接続](connections.csv) ・ [部品表](../assembly/parts.csv)
+[デバッグ測定点](../bench/) ・ [PDFを開く（A3横・1枚）](circuit.pdf) ・ [KiCad 10編集用一式](MGR-schematic.zip) ・ [回路図データ](ttl2nim-mgr.kicad_sch) ・ [全ピン接続](connections.csv) ・ [部品表](../assembly/parts.csv)
 
 ![MGR 電源と信号配線](circuit.png)
 
@@ -20,6 +20,6 @@
 ## 編集と照合
 
 - ZIPを展開し、ttl2nim-mgr.kicad_proをKiCad 10で開く。ライブラリ表、ローカルシンボルとLEMOのフットプリントを同梱。標準フットプリントはKiCad 10付属のライブラリを参照する。
-- 本図は既存の[基板](../pcb/ttl2nim-mgr.kicad_pcb)から起こした資料。基板とのUUIDによる同期は未設定。機械穴4点を除く89部品のフットプリントと219ピン・41ネットをKiCadの出力で照合した。単一シートのローカルネット名は先頭の / を除いて比較。
+- 本図は既存の[基板](../pcb/ttl2nim-mgr.kicad_pcb)から起こした資料。基板とのUUIDによる同期は未設定。機械穴4点を除く89部品と専用パッド9点のフットプリントと228ピン・41ネットをKiCadの出力で照合した。単一シートのローカルネット名は先頭の / を除いて比較。
 - [ERC結果](erc.rpt)はエラー・警告ともに0件。電源ピンなどに受動型を使っており、給電能力や電源の極性はERCの保証範囲外。[回路・電磁界の検査結果](../em3d/)も参照。
 - [生成スクリプト](draw.py)はこのディレクトリの回路図・ライブラリと表示用ファイルを再作成する。手編集後の再実行は変更を上書きする。Python 3（pypdf、fontTools、Pillow）、KiCad 10のkicad-cli、Popplerのpdftoppmを使用。

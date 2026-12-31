@@ -12,13 +12,13 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 
 | 項目 | 内容 |
 |---|---|
-| [MGR回路図](rev-m/MGR/schematics/) | [A3横・1枚のPDF](rev-m/MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
+| [MGR-TP回路図](rev-m/MGR/schematics/) | [A3横・1枚のPDF](rev-m/MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
 | [基板](rev-m/pcb/) | KiCad基板、フットプリント、DRC |
 | [ケース](rev-m/case/MG57/) | MG57の試作STL、断面図、寸法検査 |
 | [部品表・実装](rev-m/assembly/) | BOM、CPL、手付け部品と調達候補 |
 | [回路シミュレーション](rev-m/spice/) | 過渡応答、送端抵抗、エッジ時間 |
 | [3次元電磁界解析](rev-m/em3d/MG56/) | MG56の全16ポート、材料・格子感度、Touchstoneと収束検査 |
-| [初回測定](rev-m/bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
+| [デバッグ測定点](rev-m/MGR/bench/) ・ [旧版の初回測定](rev-m/bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
 
 [設計方針と引き継ぎ](docs/CODEX_HANDOFF.md) ・ [スリット比較](proposals/vents/)
 

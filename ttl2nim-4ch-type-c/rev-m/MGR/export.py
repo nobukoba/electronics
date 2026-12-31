@@ -36,9 +36,15 @@ for refs,value,maker,mpn,code in [
  ('D10','TPD1E10B06DPYR','Texas Instruments','TPD1E10B06DPYR','C48260')]:
  parts.append(dict(zip(parts[0],[refs,len(refs.split(',')),value,maker,mpn,code,'https://jlcpcb.com/partdetail/'+code if code else ''])))
 fp={f.GetReference():f for f in b.GetFootprints() if f.GetReference()[0]!='H'}
-assert len(fp)==89
+test={r:f for r,f in fp.items() if r.startswith('TP')}
+assert len(fp)==98 and len(test)==9
+for r,f in test.items():
+ assert f.GetAttributes() & k.FP_EXCLUDE_FROM_BOM and f.GetAttributes() & k.FP_EXCLUDE_FROM_POS_FILES
+ pad=f.FindPadByNumber('1')
+ assert pad.IsOnLayer(k.F_Mask) and not pad.IsOnLayer(k.F_Paste) and pad.GetSizeX()==pad.GetSizeY()==1000000
+ assert f.GetValue()==pad.GetNetname()
 refs=[r for p in parts for r in p['Refs'].split(',')]
-assert len(refs)==len(set(refs))==len(fp) and set(refs)==set(fp)
+assert len(refs)==len(set(refs))==89 and set(refs)==set(fp)-set(test)
 pins={}
 for r,f in fp.items():
  for p in f.Pads():
@@ -54,6 +60,7 @@ for i in range(1,5):
 for i,net in enumerate(['IN1','IN2','IN3','IN4','NIM1','NIM2','NIM3','NIM4','VBUS','CC1','CC2'],2):
  expected[f'D{i}','1']=net
  expected[f'D{i}','2']='GND'
+for i,n in enumerate('VSW VUSB GND VCMP VREF VAMP VNEG GND GND'.split(),1):expected[f'TP{i}','1']=n
 assert pins==expected,set(pins.items())^set(expected.items())
 bom=[]
 cpl=[]
@@ -77,4 +84,4 @@ write(d/'assembly/BOM-MGR-DRAFT.csv',bom)
 write(d/'assembly/CPL-MGR-DRAFT.csv',cpl)
 write(d/'assembly/manual.csv',read(d.parent/'assembly/manual.csv'))
 write(d/'schematics/connections.csv',[dict(Reference=r,Pin=i,Net=n) for (r,i),n in sorted(pins.items())])
-print(len(pins),'pin nets OK, 81 PCBA + 8 manual')
+print(len(pins),'pin nets OK, 81 PCBA + 8 manual + 9 bare TPs')
