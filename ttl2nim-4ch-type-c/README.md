@@ -12,7 +12,7 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 
 | 項目 | 内容 |
 |---|---|
-| [回路図](rev-m/schematics/) | 信号・電源の簡略図、全ピン接続表 |
+| [MGR回路図](rev-m/MGR/schematics/) | [A3横・1枚のPDF](rev-m/MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
 | [基板](rev-m/pcb/) | KiCad基板、フットプリント、DRC |
 | [ケース](rev-m/case/MG57/) | MG57の試作STL、断面図、寸法検査 |
 | [部品表・実装](rev-m/assembly/) | BOM、CPL、手付け部品と調達候補 |

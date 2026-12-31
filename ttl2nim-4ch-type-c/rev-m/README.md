@@ -10,7 +10,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| [回路図](schematics/) | 信号・電源の簡略図、全ピン接続表 |
+| [MGR回路図](MGR/schematics/) | [A3横・1枚のPDF](MGR/schematics/circuit.pdf)、KiCad編集用一式、全ピン接続表 |
 | [基板](pcb/) | KiCad基板、フットプリント、DRC |
 | [ケース](case/MG57/) | MG57の試作STL、断面図、寸法検査 |
 | [部品表・実装](assembly/) | BOM、CPL、手付け部品と調達候補 |
