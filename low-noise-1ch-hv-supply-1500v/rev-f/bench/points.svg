@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 605"><rect width="1160" height="605" fill="#f4f8fa"/>
+<text x="32" y="44" fill="#19374e" font-family="Arial,sans-serif" font-size="25" font-weight="600" text-anchor="start">HV 01    /    LOW-VOLTAGE TEST POINTS</text>
+<text x="1124" y="44" fill="#9c4119" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="end">REV F    •    PLACEMENT ONLY</text>
+<rect x="32" y="83" width="646" height="478" rx="8" fill="#123d47"/>
+<text x="52" y="112" fill="#a5e7d8" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start">REAR   /   USB-C</text>
+<text x="52" y="535" fill="#a5e7d8" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="start">FRONT   /   PANEL</text>
+<text x="654" y="535" fill="#a5e7d8" font-family="Arial,sans-serif" font-size="14" font-weight="600" text-anchor="end">LV DETAIL    •    mm</text>
+<circle cx="90" cy="179" r="10" fill="#f8cf83"/>
+<text x="90" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP01</text>
+<text x="716" y="135" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP01</text>
+<text x="793" y="135" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">LV_GND</text>
+<text x="1111" y="135" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">16 , 110</text>
+<circle cx="186" cy="179" r="10" fill="#a1f6e7"/>
+<text x="186" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP02</text>
+<text x="716" y="169" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP02</text>
+<text x="793" y="169" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">VBUS</text>
+<text x="1111" y="169" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">24 , 110</text>
+<circle cx="282" cy="179" r="10" fill="#a1f6e7"/>
+<text x="282" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP03</text>
+<text x="716" y="203" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP03</text>
+<text x="793" y="203" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">VPA</text>
+<text x="1111" y="203" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">32 , 110</text>
+<circle cx="378" cy="179" r="10" fill="#a1f6e7"/>
+<text x="378" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP04</text>
+<text x="716" y="237" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP04</text>
+<text x="793" y="237" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">PD_OK_N</text>
+<text x="1111" y="237" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">40 , 110</text>
+<circle cx="474" cy="179" r="10" fill="#a1f6e7"/>
+<text x="474" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP05</text>
+<text x="716" y="271" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP05</text>
+<text x="793" y="271" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">RUN</text>
+<text x="1111" y="271" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">48 , 110</text>
+<circle cx="570" cy="179" r="10" fill="#a1f6e7"/>
+<text x="570" y="159" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP06</text>
+<text x="716" y="305" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP06</text>
+<text x="793" y="305" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">POWER_GOOD</text>
+<text x="1111" y="305" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">56 , 110</text>
+<circle cx="90" cy="403" r="10" fill="#f8cf83"/>
+<text x="90" y="383" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP07</text>
+<text x="716" y="339" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP07</text>
+<text x="793" y="339" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">LV_GND</text>
+<text x="1111" y="339" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">16 , 82</text>
+<circle cx="186" cy="403" r="10" fill="#a1f6e7"/>
+<text x="186" y="383" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP08</text>
+<text x="716" y="373" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP08</text>
+<text x="793" y="373" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">SET_BUF</text>
+<text x="1111" y="373" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">24 , 82</text>
+<circle cx="282" cy="403" r="10" fill="#a1f6e7"/>
+<text x="282" y="383" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP09</text>
+<text x="716" y="407" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP09</text>
+<text x="793" y="407" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">MON_BUF</text>
+<text x="1111" y="407" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">32 , 82</text>
+<circle cx="378" cy="403" r="10" fill="#a1f6e7"/>
+<text x="378" y="383" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP10</text>
+<text x="716" y="441" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP10</text>
+<text x="793" y="441" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">MON_OUT</text>
+<text x="1111" y="441" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">40 , 82</text>
+<circle cx="474" cy="451" r="10" fill="#a1f6e7"/>
+<text x="474" y="431" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP11</text>
+<text x="716" y="475" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP11</text>
+<text x="793" y="475" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TRIP_LATCH</text>
+<text x="1111" y="475" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">48 , 76</text>
+<circle cx="570" cy="451" r="10" fill="#f8cf83"/>
+<text x="570" y="431" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="middle">TP12</text>
+<text x="716" y="509" fill="#007566" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">TP12</text>
+<text x="793" y="509" fill="#19374e" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">LV_GND</text>
+<text x="1111" y="509" fill="#425871" font-family="Arial,sans-serif" font-size="15" font-weight="600" text-anchor="end">56 , 76</text>
+<text x="716" y="98" fill="#19374e" font-family="Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start">PAD</text>
+<text x="793" y="98" fill="#19374e" font-family="Arial,sans-serif" font-size="14" font-weight="600" text-anchor="start">NET</text>
+<text x="1111" y="98" fill="#425871" font-family="Arial,sans-serif" font-size="14" font-weight="600" text-anchor="end">X , Y</text>
+<text x="716" y="565" fill="#9c4119" font-family="Arial,sans-serif" font-size="16" font-weight="600" text-anchor="start">No exposed high-voltage test pads</text>
+</svg>

@@ -1,0 +1,13 @@
+ref,net,x_mm,y_mm,reference,model,node,expected,role
+TP01,LV_GND,16,110,,,0,0 V,入力側基準
+TP02,VBUS,24,110,TP01,pd,port,5 V then 15 V,契約前後の入力
+TP03,VPA,32,110,TP01,pd,bus,approx 15 V after PD,保護後電源
+TP04,PD_OK_N,40,110,TP01,pd,ok,low when valid,POWER_OK2は負論理・モデルokは正論理
+TP05,RUN,48,110,TP01,pd,en,armed only,駆動許可・モデルは正規化
+TP06,POWER_GOOD,56,110,TP01,pd,good,valid and bus above threshold,入力許可と電源電圧の両方が正常でHigh
+TP07,LV_GND,16,82,,,0,0 V,制御側基準
+TP08,SET_BUF,24,82,TP07,bridge,set,0 to 1.5 V,ランプ後の設定バッファ
+TP09,MON_BUF,32,82,TP07,bridge,buf,0 to 1.5 V,100 ohm直列抵抗の手前
+TP10,MON_OUT,40,82,TP07,bridge,mon,approx 1.5 V FS,LEMO側・10 MΩ以上
+TP11,TRIP_LATCH,48,76,TP07,bridge,kill,high after OVP,停止ラッチ論理・モデルは正規化
+TP12,LV_GND,56,76,,,0,0 V,計測基準の予備

@@ -1,5 +1,15 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
+**Rev F　仮配置の三次元全波・静電界解析、寄生容量を反映した回路解析、低圧計測点12か所を追加。製造・通電保留。**
+
+[開発方法と注意点](DEVELOPMENT.md) ｜ [解析の結果と判定](rev-f/README.md) ｜ [計測点と記録用紙](rev-f/bench/README.md) ｜ [再計算の手順](rev-f/REPRODUCE.md)
+
+パッド込みの定格近傍で1.43 mVpp、別のゼロ起動条件で4.97 mVpp。数値条件で5 mVppを超える例もあり、実機目標の達成は未確認。**主帰還断線時はMONがほぼ0 Vでも高圧が残る。**
+
+![仮配置の静電界、電界、磁界](rev-f/em/panels.svg)
+
+## Rev E2　回路の基準版
+
 **Rev E2　USB-C PD・一次側・トランス・独立過電圧保護を追加。製造・通電保留。**
 
 [Rev E2 回路と再解析](rev-e/README.md) ・ [部品選定と巻線仕様](rev-e/hardware.md) ・ [回路図](rev-e/front-end.svg) ・ [30条件の集計](rev-e/results.csv) ・ [給電試験](rev-e/pd.csv)
@@ -18,7 +28,7 @@ USB Type-C給電、正極性固定、10回転可変抵抗、HVと1/1000モニタ
 
 [18条件の比較表](rev-c/cw.csv) ・ [再計算用Python](rev-c/compare.py) ・ [旧Rev Aと無通電用ケース](rev-a/README.md)
 
-[設計の最終工程はケースを含む三次元電磁界シミュレーション](rev-c/em3d/README.md)。基板配線・筐体・励振条件の確定後、試作発注前に実施する。現在は未実行。
+[設計の最終工程はケースを含む三次元電磁界シミュレーション](rev-c/em3d/README.md)。基板配線・筐体・励振条件の確定後、試作発注前に実施する。[仮配置での解析](rev-f/README.md)は実施済み。最終組立版は未実行。
 
 ## HV出力ノイズの設計目標　5 mVpp以下
 
