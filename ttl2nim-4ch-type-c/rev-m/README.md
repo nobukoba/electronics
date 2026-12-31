@@ -1,5 +1,7 @@
 # Rev M ｜ 設計資料
 
+[MG56の組立図・分解ビューア・STEP・STL](case/MG56/) ｜ 旧版M54Fは比較用。
+
 **[Rev MG 基板と3.3 V LVCMOSの接続](pcb/ground.md)** ｜ LEMO間のGNDを強化した試作候補。
 
 | 項目 | 内容 |
