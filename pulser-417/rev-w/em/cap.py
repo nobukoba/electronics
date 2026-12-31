@@ -5,7 +5,7 @@ import re,csv
 from PIL import Image, ImageDraw
 import numpy as np
 base=Path(__file__).resolve().parent
-def copper(ext,h,n):
+def copper(ext,h,n,labels=None,center=(12.5,12.5)):
     with ZipFile(base.parent/'gerber/PP417-W-single-DRAFT.zip') as z:
         s=z.read(next(q for q in z.namelist() if q.endswith(ext))).decode()
     assert '%LPC' not in s and '%FSLAX46Y46' in s
@@ -18,12 +18,12 @@ def copper(ext,h,n):
             k,t,a=re.match(r'%ADD(\d+)([CR]),(.*)\*%',l).groups()
             aps['D'+k+'*']=t,[v/h for v in map(float,a.split('X'))]
         if l in aps:t,dim=aps[l]
-        col={'PIN':2,'DRV':3}.get(net,1)
+        col=(labels or {'PIN':2,'DRV':3}).get(net,1)
         if l=='G36*':poly=[]
         if l=='G37*':d.polygon(poly,fill=col);poly=None
         if not l.startswith('X'):continue
         a,b,op=map(int,re.fullmatch(r'X(-?\d+)Y(-?\d+)D(\d+)\*',l).groups())
-        x,y=[(v/1e6-c)/h+n//2 for v,c in zip((a,b),(12.5,12.5))]
+        x,y=[(v/1e6-c)/h+n//2 for v,c in zip((a,b),center)]
         if poly is not None:poly.append((round(x),round(y)))
         elif op!=2:
             w,r=dim[0]/2,dim[-1]/2

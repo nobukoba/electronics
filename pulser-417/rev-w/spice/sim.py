@@ -8,7 +8,7 @@ s=(base/'standard.cir').read_text()
 fields='R_L2 R6 C9 C10 R9 L1 C12 R2 C2 R7 C7'.split()
 nom=np.array([10,3900,6.8,27,18,82,1,1000,22,22000,4.7])
 tol=np.array([.1,39,.25,1.35,.18,1.64,.25,10,1.1,220,.47])
-def test(case):
+def test(case,observe=None):
     name,ps,end,rt,v=case
     deck=s.replace('10p 1u',f'{ps}p {end}n').replace('reltol=0.003',f'reltol={rt}')
     for k,val in zip(fields,v):
@@ -27,6 +27,7 @@ def test(case):
             print(name,'failed',t[-1],flush=True)
             return key+[t[-1]]
         a=(y[0]-y)*1000
+        if observe is not None:observe(t,a)
         j=np.argmax(a)
         assert 600<a[j]<1000,(name,a[j])
         m=run.measure(t,a)
