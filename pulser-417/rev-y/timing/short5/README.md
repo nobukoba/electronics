@@ -1,5 +1,7 @@
 # PP417 Rev Y1S | 5 pF負荷で半値幅3.4 nsを狙う試作案
 
+[再通過と電磁界の感度試験](stability/)でC9だけを2.2 pFにしたY1Gも比較した。線路と終端がともに公称からずれる場合は追加試験を参照。
+
 共通基板31.15 × 25.5 mmとケースを維持。L1は68 nHの1個。L2の位置には22 Ω抵抗を実装する。[回路図](Y1S/circuit-Y1S.pdf)・[KiCad](Y1S/PP417-Y1S-KiCad.zip)・[BOM](Y1S/Y1S-BOM.csv)・[SMA試作一式](Y1S/PP417-Y1S-shared-SMA-Standard-DRAFT.zip)。KiCad DRC、回路図照合、Gerber層・穴・CPLが従来と同一であることを確認した。部品在庫と実装承認は未確認。
 
 ![5 pFでの公称比較](comparison.png)

@@ -6,7 +6,11 @@ def edge(t,y,j,level):
 def events(t,y,mv,hys=0):
     # Leading-edge discriminator: falling at -mv, reset at -mv+hys.
     low=np.flatnonzero((y[:-1]>-mv)&(y[1:]<=-mv))
-    high=np.flatnonzero((y[:-1]<-mv+hys)&(y[1:]>=-mv+hys))
+    # An isolated sample exactly at the trip level is a zero-duration
+    # touch with zero hysteresis. Include its outgoing segment as a reset.
+    reset=-mv+hys
+    high=np.flatnonzero(((y[:-1]<reset)&(y[1:]>=reset))|
+                        ((y[:-1]==reset)&(y[1:]>reset)))
     stop=-1
     out=[]
     for j in low:

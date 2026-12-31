@@ -13,7 +13,8 @@ codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
 if keep:
     del opt['R7'],codes['R7']
     (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
-short5='--short5' in sys.argv
+guard='--guard5' in sys.argv
+short5=guard or '--short5' in sys.argv
 heavy=short5 or '--load5' in sys.argv
 match=heavy or '--match' in sys.argv
 if match:
@@ -57,6 +58,15 @@ if match:
         for a,b in [('pad9 post 18','pad9 post 4.7'),('match vp 91','match vp 75'),('rC9 vp 10p','rC9 vp 3.9p'),('rC10 ac 43p','rC10 ac 39p'),('c12 vp 1p','c12 vp 4.7p'),('pad5 match 10','pad5 match 22'),('clk delay 560','clk delay 750'),('pin vp 22000','pin vp 10000'),('Rscope front vp 50','Cinstrument front vp 5p\nRscope front vp 50')]:
             assert source.count(a)==1
             source=source.replace(a,b)
+    if guard:
+        version='Y1G'
+        dest=root/'timing/short5/stability/Y1G'
+        dest.mkdir(parents=True,exist_ok=True)
+        opt.update(C9='2p2')
+        additions['2p2']=('0603CG2R2C500NT','C1651','FH','C0603')
+        codes['C9']='C1651'
+        assert source.count('rC9 vp 3.9p')==1
+        source=source.replace('Rev Y1S','Rev Y1G').replace('rC9 vp 3.9p','rC9 vp 2.2p')
     (dest/(version+'.cir')).write_text(source)
 def readbom(p):
     with p.open(encoding='utf-8-sig') as f:

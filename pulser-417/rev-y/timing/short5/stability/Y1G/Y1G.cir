@@ -1,0 +1,118 @@
+* seven 0.20mm experimental fit
+* Murata LQW18AN68NG00D, fit generated locally
+* Rev Y1G, SW1 on, TI PSpice macros. Global zero = cell negative, coax shield = vp
+.include SN74LVC1G132.cir
+.include SN74LVC1G08.cir
+
+.param BAT=3
+Vbat cell 0 {BAT}
+Rb cell raw 15
+Rsw raw vin 0.1
+C13 vin 0 10u
+Iq vin 0 25n
+Breg reg 0 V=max(0,min(2.5,v(vin)-0.05))
+Rreg reg vp 0.25
+Bload vin 0 I=max(0,i(Breg)*(-1))
+Ct6 clk vp .15p
+Ct7 delay vp .15p
+Ct8 inv vp .15p
+Lpkg drv pin 1n
+Rbulk vp cb 0.12
+C8 cb 0 10u
+Rlocal vp dec 0.05
+C3 dec 0 100n
+C4 dec 0 100n
+C5 dec 0 100n
+C15 dec 0 100n
+Vtime sense 0 PULSE(2.5 0 10n 2n 2n 50u 100u)
+XU1 clk sense en vp 0 SN74LVC1G132
+R2 clk delay 750
+C2 delay 0 10p
+XU2 inv vp delay vp 0 SN74LVC1G132
+Vs drv sink 0
+Q1 sink base src Q3356
+.model Q3356 npn(Is=1e-14 Bf=120 Tf=20p Tr=2n Cje=2p Cjc=1.3p Rb=10 Rc=.4 Re=.2 Ikf=.2 Vaf=75)
+Ls src 0 0.5n
+XU3 logic inv clk vp 0 SN74LVC1G08
+Vg logic bond 0
+Lu bond outg 1n
+Vb outg rbnode 0
+R11 rbnode base 560
+R12 base vp 3900
+R9 pad9 post 4.7
+Cpcb5 base vp 0.4985702973p
+Ccouple50 base pin 0.0025152251p
+Ccouple51 base post 0.0001542560p
+Ccouple52 base ac 0.0000504112p
+Ccouple53 base mid 0.0004151979p
+Ccouple54 base match 0.0001063985p
+Cpcb6 outg vp 0.3846115612p
+Ccouple60 outg pin 0.0015365011p
+Ccouple61 outg post 0.0004886000p
+Ccouple62 outg ac 0.0000413917p
+Ccouple63 outg mid 0.0002890061p
+Ccouple64 outg match 0.0000444717p
+Ccouple65 outg base 0.0040162737p
+R7 pin vp 10000
+LC10 post lC10 0.6n
+RC10 lC10 rC10 0.1
+C10 rC10 ac 39p
+.include coil68.inc
+Lpad5 mid pad5 0.35n
+Lpad9 pin pad9 0.35n
+LC12 mid l12 0.6n
+RC12 l12 c12 0.1
+C12 c12 vp 4.7p
+R_L2 pad5 match 22
+R6 match vp 75
+LC9 match lC9 0.6n
+RC9 lC9 rC9 0.1
+C9 rC9 vp 2.2p
+LC7 match lC7 0.6n
+RC7 lC7 rC7 0.1
+C7 rC7 out 4.7n
+R3 out 0 100k
+R4 out en 100k
+C6 en 0 1n
+* 50 ohm S fit, port 1 out, port 2 jack, common vp
+CEM0 out vp 0.02359397618p
+LEM0 out em1 1.057559677n
+CEM1 em1 vp 1.025948251p
+LEM1 em1 em2 1.758218553n
+CEM2 em2 vp 0.1871963577p
+LEM2 em2 em3 0.3635991285n
+CEM3 em3 vp 0.6896073239p
+LEM3 em3 em4 0.4435431574n
+CEM4 em4 vp 0.1360775654p
+LEM4 em4 jack 2.251287818n
+CEM5 jack vp 0.2503624325p
+LES em1 stub 4.696850566n
+CES stub vp 0.5147395176p
+CM20 match vp 0.5449315906p
+CM21 match out 0.001208005099p
+CM30 mid vp 0.4429415543p
+CM32 mid jack 0.0006071551957p
+CM33 mid match 0.0210658359p
+CM40 ac vp 0.4651721677p
+CM43 ac match 0.03101379271p
+CM44 ac mid 0.02747319507p
+CM50 post vp 0.7629693672p
+CM53 post match 0.0060890602p
+CM55 post ac 0.009685413049p
+CM60 pin vp 0.5538906825p
+CM63 pin match 0.04505396325p
+CM64 pin mid 0.0898980627p
+CM66 pin post 0.0137376521p
+Tcable jack vp front vp Z0=50 TD=5.054001442396243e-09
+Cinstrument front vp 5p
+Rscope front vp 50
+Ediff diff 0 front vp 1
+.options method=gear temp=25 reltol=0.003
+.tran 10p 160n
+.control
+set noaskquit
+run
+wrdata samples.tsv v(diff) i(Vs) v(base) v(pin) i(Vg) i(Vb)
+quit
+.endc
+.end

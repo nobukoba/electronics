@@ -1,6 +1,8 @@
 # pulser-417 の開発を引き継ぐAIへ
 
-[Rev Y1S](rev-y/timing/short5/)が1 m・5 pF向けの最新試作候補。design/timing_variant.py --short5、spice/short_final.pyを参照。Y1SのみL2位置は22 Ω、L1は68 nH。Y1M・Y1HのBOMと混ぜない。
+1 m同軸・5 pFの最新試作候補は[Y1G](rev-y/timing/short5/stability/)。Y1SからC9だけ2.2 pFへ変更。design/timing_variant.py --guard5で生成する。しきい値−10 mVの再通過を公差と線路不整合の組合せで評価し、電磁界格子・時間窓による判定変化も明記する。
+
+[Rev Y1S](rev-y/timing/short5/)がY1Gの比較元。design/timing_variant.py --short5、spice/short_final.pyを参照。Y1SとY1GのL2位置は22 Ω、L1は68 nH。Y1M・Y1HのBOMと混ぜない。
 
 このディレクトリの作業では、直近のユーザー指示を最優先し、日本語で結果と未確認事項を伝える。開始時に [概要](README.md)、対象版のREADME、git statusを確認する。共通SMA・1コイルの旧候補は[Rev Y1M](rev-y/timing/match/)。design/timing_variant.py --matchで再生成し、1 m・50 Ω・2 pF、−10 mVの再通過と正側の極値を確認する。Y1Kは比較元。母体は [Rev Y](rev-y/README.md)。旧版は比較用に残し、別プロジェクトやユーザーの未コミット変更を巻き込まない。
 

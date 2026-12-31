@@ -4,11 +4,11 @@ dest=folder.parent/'short5'
 dest.mkdir(exist_ok=True)
 @lru_cache(None)
 def component(nh):return model(nh)
-def trial(job):
+def trial(job, *, deck=None, line_z=50, steps=None, capture=False):
     p,label,tag,cap,r,d,quick=job
     nh,a,b,c,e,f,g=p
     winding,lh=component(nh)
-    net=(folder/(label+'.cir')).read_text()
+    net=(folder/(label+'.cir')).read_text() if deck is None else deck
     net=net.split('L1 ac coil')[0]+winding+'Lpad5'+net.split('Lpad5')[1]
     pars=dict(R9=a,R_L2=b,R6=c,C9=f'{e}p',C10=f'{f}p',C12=f'{g}p',Rscope=r)
     if d:
@@ -21,11 +21,12 @@ def trial(job):
         net=re.sub(r'(?m)^(CM[0-9]+ .*? )([0-9.]+)p',lambda m:m[1]+str(float(m[2])*d['board'])+'p',net)
     if d:pars.update(d)
     if tag=='long':net=net.replace('10p 160n','10p 1500n')
-    for step in ([2,1] if tag.startswith('fine') else [10,5,2]):
-        res=run(('short',dict(pars,step=step)),line=(1,50,cap),netlist=net,preview=quick)
+    for step in steps or ([2,1] if tag.startswith('fine') else [10,5,2]):
+        res=run(('short',dict(pars,step=step)),line=(1,line_z,cap),netlist=net,preview=quick)
         if res is not None and (tag!='long' or res[1][-1]>=1499.99):break
         res=None
     if res is None:raise RuntimeError(job)
+    if capture:return step,res
     m,t,v=res;t-=t[v.argmin()]
     assert np.isfinite(m).all()
     ev=events(t,v,10)
