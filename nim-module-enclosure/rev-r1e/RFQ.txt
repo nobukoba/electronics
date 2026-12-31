@@ -1,0 +1,13 @@
+NIM 1W R1-E | feasibility and quotation ONLY | mm
+Quote 1 and 10 sets. Use 01-04 once and 05 twice per set. R1E.step is reference only.
+03 FRONT PANEL MUST REMAIN FLAT, 3 mm, NO BENDING. Bend 05 separately, 90 degrees.
+No machined blocks. Review 16 mm bend length, inside radius 1.5, blank development,
+reliefs, bend sequence, 3 nut installations on each angle and tool clearance near bend.
+Confirm the closest front nut pilot edge 2.075 from bend tangent, 5.075 from outer edge.
+Seat 01 and 02 front edges on 03 rear face Y=3, nominal gap zero. Verify edge bow,
+squareness, deburring, finish and fixture alignment. State achievable assembled gap.
+Check 27 slots per horizontal face, web 2.5, edge to tangent 3.45, distortion.
+Confirm all M3 nut types, 4.25 pilots, flush 90 degree countersinks 5.8/3.3,
+0.25 residual on 1.5 sheet, screw dimensions and hole registration.
+Itemize hardware, insertion, setup, shipping and finish. No production release.
+Do not quote fit model as parts. Bin and connector interfaces provisional.

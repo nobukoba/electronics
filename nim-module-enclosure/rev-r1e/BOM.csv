@@ -1,0 +1,8 @@
+item,material,qty_per_unit,qty_10,notes
+01_frame,A5052-H32 1.5 mm,1,10,5 bends Ri1.5 and 10 nut pilots
+02_cover,A5052-H32 1.5 mm,1,10,flat 6 countersinks
+03_front,A5052-H32 3 mm,1,10,FLAT NO BENDS - 4 countersinks
+04_rear,A5052-H32 1.5 mm,1,10,provisional connector opening
+05_angle,A5052-H32 1.5 mm,2,20,one 90 degree bend and 3 M3 nut pilots per angle
+M3 flush screw 90 deg,TBD,16,160,4 front M3x8 and 12 M3x6 provisional
+M3 self-clinching nut,TBD,16,160,10 in frame and 6 in angles - confirm pilots and tooling
