@@ -7,6 +7,13 @@
 
 ## 3D CADプレビュー
 
+**GitHub上で直接回転・拡大できる3Dモデル（STL）:**
+
+- [完成状態を3D表示](NIM_1W_R0_assembled.stl)
+- [分解状態を3D表示](NIM_1W_R0_exploded.stl)
+
+PCのWebGL対応ブラウザでドラッグして回転、スクロールで拡大縮小。STLはCAD形状から生成した閲覧用メッシュ（単色）で、製造・編集にはSTEPを使用してください。[STL再生成コード](export_stl.py)。
+
 ![3D CAD完成図・分解図](NIM_1W_3D_preview.png)
 
 - [STEPアセンブリ](NIM_1W_R0_assembly.step)
