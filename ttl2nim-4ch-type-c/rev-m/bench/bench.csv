@@ -1,0 +1,1 @@
+run_id,pcb_rev,case_id,channel,mode,active_channels,source_total_ohm,source_open_V,input_m,output_m,load_ohm,load_pF,input_edge_ns,input_width_ns,scope_bandwidth_MHz,sample_GSa_s,threshold_V,baseline_V,peak_V,plateau_V,fall_ns,rise_ns,width_ns,crossings,counter_hits,vbus_V,vusb_V,vcmp_V,vamp_V,vraw_V,vneg_V,vref_V,usb_mA,ambient_C,case_C,trace_file,notes
