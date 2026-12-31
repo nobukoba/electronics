@@ -1,4 +1,4 @@
-"""Rebuild both revisions in isolation and compare against the checked-out CAD."""
+"""Rebuild all revisions in isolation and compare against the checked-out CAD."""
 from pathlib import Path
 import argparse
 import ctypes
@@ -60,8 +60,8 @@ def mesh(path):
     return n, [(round(min(c), 3), round(max(c), 3)) for c in coords]
 
 
-def check_zip(folder, names):
-    with zipfile.ZipFile(folder / "R1_RFQ.zip") as archive:
+def check_zip(folder, names, archive_name):
+    with zipfile.ZipFile(folder / archive_name) as archive:
         require(sorted(archive.namelist()) == sorted(names), "RFQ member list")
         for name in names:
             a, b = archive.read(name), (folder / name).read_bytes()
@@ -85,7 +85,9 @@ def rebuild(work, revision, source, scripts, inputs, steps, stls):
         require(mesh(source / name) == mesh(out / name), f"STL count or bounds differ: {name}")
     if inputs:
         for folder in (source, out):
-            check_zip(folder, steps + inputs + [report])
+            archive_name = 'R1C_RFQ.zip' if revision == 'R1-C' else 'R1_RFQ.zip'
+            quoted = [name for name in steps if name != 'R1C_fit.step']
+            check_zip(folder, quoted + inputs + [report], archive_name)
     print(f"PASS {revision}: validation, {len(steps)} STEP, {len(stls)} STL"
           + (", RFQ ZIP" if inputs else ""), flush=True)
 
@@ -100,6 +102,10 @@ if __name__ == "__main__":
         work.mkdir(parents=True, exist_ok=False)
     print(f"Output: {work}", flush=True)
     runtime = windows_runtime(work)
+    rebuild(work, "R1-C", ROOT / "rev-r1c", ["build.py"],
+            ["RFQ.txt", "BOM.csv"],
+            ["01_frame.step", "02_cover.step", "03_front.step", "04_rear.step", "R1C.step", "R1C_fit.step"],
+            ["assembled.stl", "insertion.stl", "exploded.stl"])
     rebuild(work, "R1-B", ROOT / "rev-r1", ["build.py"],
             ["RFQ.txt", "BOM.csv", "sections.svg"],
             ["01_frame.step", "02_cover.step", "03_front.step", "04_rear.step", "R1.step"],
@@ -111,13 +117,15 @@ if __name__ == "__main__":
 
     # Check the released CAD inputs before comparing the separate drawing set.
     import subprocess
-    drawings = work / 'drawings'
-    subprocess.run([sys.executable, ROOT/'rev-r1/draw.py', '--out', drawings], check=True)
-    for generated in drawings.iterdir():
-        saved = ROOT/'rev-r1/drawings'/generated.name
-        if generated.suffix == '.svg':
-            require(saved.read_text(encoding='utf8') == generated.read_text(encoding='utf8'),
-                    f'SVG differs: {saved}')
-        else:
-            require(saved.read_bytes() == generated.read_bytes(), f'PDF differs: {saved}')
-    print('PASS drawing comparison: 5 SVG and A3 PDF')
+    for revision, count in [('rev-r1c', 6), ('rev-r1', 5)]:
+        drawings = work / (revision + '-drawings')
+        subprocess.run([sys.executable, ROOT/revision/'draw.py', '--out', drawings], check=True)
+        require(len(list(drawings.glob('*.svg'))) == count, 'SVG count')
+        for generated in drawings.iterdir():
+            saved = ROOT/revision/'drawings'/generated.name
+            if generated.suffix == '.svg':
+                require(saved.read_text(encoding='utf8') == generated.read_text(encoding='utf8'),
+                        f'SVG differs: {saved}')
+            else:
+                require(saved.read_bytes() == generated.read_bytes(), f'PDF differs: {saved}')
+        print(f'PASS drawing comparison: {count} SVG and A3 PDF')

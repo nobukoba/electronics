@@ -1,0 +1,8 @@
+item,material,qty_per_unit,qty_10,notes
+01_frame,A5052-H32 1.5 mm,1,10,7 bent segments Ri1.5 and 14 provisional nut holes
+02_cover,A5052-H32 1.5 mm,1,10,flat 6 countersinks
+03_front,A5052-H32 3 mm,1,10,blank 4 countersinks
+04_rear,A5052-H32 1.5 mm,1,10,provisional connector opening 4 countersinks
+M3 flush screw 90 deg,TBD,14,140,4 front M3x8 and 10 M3x6 provisional - verify heads and engagement
+M3 self-clinching nut,TBD,14,140,OD6.4 H3 proxy - verify 4.25 pilot and edge distances
+

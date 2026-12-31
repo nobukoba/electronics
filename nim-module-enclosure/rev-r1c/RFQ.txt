@@ -1,0 +1,19 @@
+NIM 1W R1-C | feasibility and quotation ONLY | mm
+Quote 1 and 10 sets separately. Use 01-04 once each. R1C.step is reference only.
+Split front tabs at Z +/-64 to +/-80. Review reliefs and common bend setup. No manufacturing release. Confirm alloy, temper, grain,
+flat pattern, bend allowance, inside radius 1.5, reliefs, tooling and sequence
+for both inward returns and end tabs. Flag any tool collision or inaccessible
+nut before quoting. Check flange coplanarity, long bow and cover edge clearance
+after finish. Report tolerances and achievable body width including fasteners.
+Deburr all edges. Quote conductive conversion coating separately.
+Check 90 deg nominal countersinks OD 5.8 through 3.3, residual 0.25 in thin
+sheet, actual screw fit and flush seating. Propose matched hardware and pilot
+diameters, verify nut installation direction, end distances and thread length.
+Itemize installation, hardware, setup, finish, shipping and tax separately.
+PCB hardware and connector system excluded. Rear cutout and bin mounts pending.
+Do not change features without review.
+
+Check 27 obrounds on each horizontal face, minimum web 2.5 mm, bend tangent
+margin 3.45 mm. Confirm flatness. R1C_fit.step is excluded from this RFQ.
+Fasteners in the separate fit model are only placeholders. Check 4 front
+M3x8 and 10 M3x6 lengths. See separate A3 drawing set for review.
