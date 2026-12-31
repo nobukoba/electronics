@@ -1,0 +1,23 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+BT1,1,CR2032 / 3034TR,Keystone,3034TR,C5213768,https://jlcpcb.com/partdetail/C5213768
+"C1,C6",2,1n,YAGEO,CC0603JRNPO9BN102,C106246,https://jlcpcb.com/partdetail/C106246
+C2,1,22p,Samsung,CL10C220JB8NNNC,C1653,https://jlcpcb.com/partdetail/C1653
+"C3,C4,C5,C15",4,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+C7,1,4n7,FH,0603B472K500NT,C53987,https://jlcpcb.com/partdetail/C53987
+"C8,C13",2,10u,Samsung,CL21A106KAYNNNE,C15850,https://jlcpcb.com/partdetail/C15850
+C9,1,6p8,FH,0603CG6R8C500NT,C1679,https://jlcpcb.com/partdetail/C1679
+C10,1,27p,FH,0603CG270J500NT,C92670,https://jlcpcb.com/partdetail/C92670
+C12,1,1p,FH,0603CG1R0C500NT,C37117,https://jlcpcb.com/partdetail/C37117
+L1,1,82nH,Coilcraft,0603HP-82NXGRW,C40536204,https://jlcpcb.com/partdetail/C40536204
+L2,1,10,UNI-ROYAL,0603WAF100JT5E,C22859,https://jlcpcb.com/partdetail/C22859
+Q1,1,2SC3356,Guangdong Hottech,2SC3356,C193010,https://jlcpcb.com/partdetail/C193010
+"R1,R3,R4",3,105k,UNI-ROYAL,0603WAF1053T5E,C16840,https://jlcpcb.com/partdetail/C16840
+R2,1,1k,UNI-ROYAL,0603WAF1001T5E,C21190,https://jlcpcb.com/partdetail/C21190
+R6,1,3k9,UNI-ROYAL,0603WAF3901T5E,C23018,https://jlcpcb.com/partdetail/C23018
+R7,1,22k,UNI-ROYAL,0603WAF2202T5E,C31850,https://jlcpcb.com/partdetail/C31850
+R9,1,47,UNI-ROYAL,0603WAF470JT5E,C23182,https://jlcpcb.com/partdetail/C23182
+R11,1,390,UNI-ROYAL,0603WAF3900T5E,C23151,https://jlcpcb.com/partdetail/C23151
+SW1,1,MSK12C02,SHOU HAN,MSK12C02,C431540,https://jlcpcb.com/partdetail/C431540
+"U1,U2",2,74LVC1G132,Texas Instruments,SN74LVC1G132DBVR,C403723,https://jlcpcb.com/partdetail/C403723
+U3,1,74LVC1G08,Texas Instruments,SN74LVC1G08DCKR,C7832,https://jlcpcb.com/partdetail/C7832
+U4,1,TPS7A0225,Texas Instruments,TPS7A0225PDBVR,C1693617,https://jlcpcb.com/partdetail/C1693617

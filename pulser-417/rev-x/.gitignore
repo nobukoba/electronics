@@ -1,0 +1,11 @@
+*.kicad_prl
+compact/fit/
+__pycache__/
+
+spice/3904.*
+spice/bjt.*
+spice/rf.*
+spice/save*.csv
+!spice/saveX390.csv
+!spice/saveDual.csv
+spice/audit.txt
