@@ -4,6 +4,8 @@
 
 [回路図](circuit.pdf) ・ [KiCad一式](Y4G-KiCad.zip) ・ [基板表](top.png) ・ [測定点の座標](probes.csv) ・ [検証条件](PLAN.md) ・ [ngspice結果](probe-load.csv)
 
+[JLC製造条件と未決事項](JLC.md) ・ [Gerber検査27項目](jlc-check.csv) ・ [裏面シルク](bottom.png)
+
 ![裏面の測定点](probe-map.png)
 
 [実装イメージ](bottom.png) ・ [12点の隙間一覧](clearances.csv)
@@ -45,7 +47,7 @@
 
 ## 設計照合
 
-KiCad 10.0.9でERC、DRC、未配線、回路図との不一致はいずれも0。元の153配線区間、15ビア、部品位置、BOM・CPLは維持。BASEに幅0.22 mm、長さ約0.453 mmの分岐を1本追加。12点ともステンシル開口なし。
+KiCad 10.0.9でERC、DRC、未配線、回路図との不一致はいずれも0。元の15ビア、部品位置、BOM・CPLは維持。VINのU4側はT字分岐に整理し、全154配線区間。BASEに幅0.22 mm、長さ約0.453 mmの分岐を1本追加。12点ともステンシル開口なし。
 
 [Gerber](Y4G-SMA-DFM-Gerber.zip)・[BOM](Y4G-SMA-BOM.csv)・[CPL](Y4G-SMA-CPL.csv)・[審査依頼案](DFM.md)はこの版の組。assembly.csvの在庫は旧Y4確認時点。発注や再見積もりは行っていない。
 
@@ -64,7 +66,7 @@ KiCad 10.0.9でERC、DRC、未配線、回路図との不一致はいずれも0�
 
 ## 再現方法
 
-[旧版の前提環境](../board/RUN.md)と同じ作業コピーで、rev-yから以下を実行。Y4_GNDを設定しない場合は旧版を再生成するので注意。接触検査はOCPとKiCad 10の3Dライブラリ、配置図はPillowとArialを使用。7ポートは旧版を固定し、Gerberから局所容量のみ再抽出。SPICE内部のvpは実基板GND、ノード0はVEEのまま。
+[旧版の前提環境](../board/RUN.md)と同じ作業コピーで、rev-yから以下を実行。Y4_GNDを設定しない場合は旧版を再生成するので注意。Gerber検査はShapely 2、接触検査はOCPとKiCad 10の3Dライブラリ、配置図はPillowとArialを使用。7ポートは旧版を固定し、Gerberから局所容量のみ再抽出。SPICE内部のvpは実基板GND、ノード0はVEEのまま。
 
 ~~~powershell
 $env:Y3_WORK="$HOME/PP417-Y4G-fresh"
@@ -74,6 +76,7 @@ python design/y4.py
 python design/y4_assembly.py
 python design/y4_pack.py
 python design/y4g_check.py
+python design/y4g_jlc.py
 python design/y4g_access.py
 python design/y4g_map.py
 New-Item -ItemType Directory "$env:Y3_WORK/em"

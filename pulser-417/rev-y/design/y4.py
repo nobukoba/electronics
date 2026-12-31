@@ -82,6 +82,19 @@ silk('11 VIN  B BASE',8.9,2.85)"""),
              ('Probe J1 with one 50 ohm termination.',"11 VIN (SW1 on)    B = 12 BASE (Q1)',116,181)\ntext('Probe J1 with one 50 ohm termination."),
              ("termination.',116,181","termination.',116,186"),
              ('REV Y4    |','REV Y4G   |'),('(rev "Y4")','(rev "Y4G")'))
+        # Keep only essential assembly and probe markings on the small board.
+        board=work/'design/board.py'
+        txt=board.read_text('utf8')
+        txt=txt[:txt.index("silk('PP417")]+(root/'design/y4g_silk.inc').read_text('utf8')+txt[txt.index("track('BASE',(14.8,8.78),(14.96"): ]
+        txt=txt.replace('thickness .13','thickness .16').replace('size=.82','size=1.0')
+        txt=txt.replace("lx,ly,'B',.8)","*probe_label[i])")
+        txt=txt.replace("'min_clearance':.18", """'min_silk_clearance':.15,'min_text_height':1.0,'min_text_thickness':.15,
+          'min_hole_clearance':.25,'min_hole_to_hole':.2,'min_clearance':.18""")
+        txt=txt.replace("1.92 if k=='npn'", "1.85 if k=='npn'").replace("2.07 if k=='npn'", "2.00 if k=='npn'")
+        # T-junction on VIN, removing the acute copper notch at U4.
+        assert '(18,21.75),(17.14,22.05)' in txt
+        txt=txt.replace('(16.16,21.7),(18,21.75)','(16.16,21.7),(17.14,21.75),(18,21.75)').replace('(18,21.75),(17.14,22.05)','(17.14,21.75)')
+        board.write_text(txt,encoding='utf8')
         sch=work/'design/schematic.py'
         src=sch.read_text(encoding='utf8')
         layout=(root/'design/y4g_layout.inc').read_text(encoding='utf8')

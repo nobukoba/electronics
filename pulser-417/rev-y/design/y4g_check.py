@@ -11,13 +11,23 @@ def sections(s,kind):
 for k in ['segment','via']:
     def tracks(s):
         return collections.Counter(re.sub(r'\(uuid .*?\)','',t) for t in sections(s,k))
-    extra=tracks(b)-tracks(a)
-    assert tracks(a) and not tracks(a)-tracks(b)
-    assert sum(extra.values())==(1 if k=='segment' else 0)
-    if extra:
-        stub=next(iter(extra))
-        assert all(t in stub for t in ['(net "BASE")','(start 115.56 90.82)','(end 115.88 90.5)','(width 0.22)'])
-    print(k,len(sections(a,k)))
+    def lines(doc):
+        fmt=r'\(start ([^)]+)\)\s+\(end ([^)]+)\)\s+\(width ([^)]+)\)\s+\(layer "B.Cu"\)\s+\(net "([^"]+)"\)'
+        return collections.Counter(re.findall(fmt,doc))
+    minus,plus=tracks(a)-tracks(b),tracks(b)-tracks(a)
+    if k=='via':assert tracks(a) and not minus and not plus
+    else:
+        assert len(minus)==3 and len(plus)==4
+        assert lines(a)-lines(b)==collections.Counter([
+            ('116.16 101.7','118 101.75','0.32','VIN'),
+            ('118 101.75','117.14 102.05','0.18','VIN'),
+            ('117.14 102.05','117.14 103.2','0.18','VIN')])
+        assert lines(b)-lines(a)==collections.Counter([
+            ('116.16 101.7','117.14 101.75','0.32','VIN'),
+            ('117.14 101.75','118 101.75','0.32','VIN'),
+            ('117.14 101.75','117.14 103.2','0.18','VIN'),
+            ('115.56 90.82','115.88 90.5','0.22','BASE')])
+    print(k,len(sections(b,k)))
 def pads(s):
     out={}
     for f in sections(s,'footprint'):
@@ -41,4 +51,4 @@ for ref,net,x,y,d in rows:
     assert float(re.search(r'\(pad "1".*?\(size ([\d.]+)',f,re.S)[1])==float(d)
 for tail in ['SMA-BOM.csv','SMA-CPL.csv']:
     assert (old/('Y4-'+tail)).read_bytes()==(new/('Y4G-'+tail)).read_bytes()
-print('PASS: one added BASE stub, unchanged placements, connectivity, BOM/CPL. 12 probe pads.')
+print('PASS: VIN tee and BASE stub, unchanged placements, connectivity, BOM/CPL. 12 probe pads.')
