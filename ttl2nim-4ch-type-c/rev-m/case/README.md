@@ -1,5 +1,9 @@
 # M54F ｜ ケースと端子支持
 
+[上下STLの試作ZIP](TTL2NIM-M54F-JLC3DP.zip) ・ [取付穴寸法](holes.csv) ・ [底面](underside.png) ・ [内部](inside.png)
+
+**このZIPは板厚0.85 mmのばねを持つ現行試作版。PA12向け変更案とスリット拡大案は含まない。**
+
 [板ばね断面図 PDF](M54F-section.pdf) ｜ [機械検査](checks/checks.csv) ｜ [外観と内部](preview.png)
 
 

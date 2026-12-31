@@ -1,6 +1,6 @@
 # 通気スリット拡大案 ｜ 未採用
 
-[比較図 PDF](M54F-vent-comparison.pdf) ｜ [現行のM54F](../../rev-m/cad-flush/)
+[比較図 PDF](M54F-vent-comparison.pdf) ｜ [現行のM54F](../../rev-m/case/)
 
 ![現行と拡大案の比較](M54F-vent-comparison.png)
 
