@@ -1,0 +1,28 @@
+"""M62 supply screening only. Needs KiCad 10 ngspice.dll, NumPy, and rev-m/spice/receiver/ng.py."""
+import csv,os,sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0,str(Path(os.getenv('REV',Path(__file__).resolve().parents[2]))/'spice/receiver'))
+from ng import run
+def test(v1,v2,drop,scale,dt):
+ # Magnitudes only for the charge pump. 2 V/ms, 28.3 mOhm, 0.5 A typical idealized limiter.
+ lines=['.options method=gear reltol=.0002', 'Cbus sw 0 500p','Rleak sw 0 100k']
+ for j,v in enumerate([v1,v2],1):
+  event=f' 4m {v} 4.01m 0' if drop==j else ''
+  lines.extend([f'Vs{j} src{j} 0 PWL(0 0 10u {v}{event})',f'Rsrc{j} src{j} a{j} .2',f'L{j} a{j} b{j} .5u',f'Cin{j} b{j} 0 100n',f'Rd{j} b{j} d{j} 15',f'Cd{j} d{j} 0 {scale}u',f'Rdiv{j} b{j} 0 35.07k',f'Vg{j} g{j} 0 PWL(0 0 100u 0 3100u 6)',f'Vsen{j} b{j} p{j} 0',f'B{j} p{j} sw I=min(.5,max(0,(min(v(g{j}),v(p{j}))-v(sw))/.0283))'])
+ lines+=['Rin sw usb 5','Rp sw pump 5','Rc usb cmp 1','Ra usb amp 1','R8 raw neg 1',
+ 'Bc cmp 0 I=.035*min(1,max(0,(v(cmp)-1.5)/1.5))','Ba amp 0 I=.056*min(1,max(0,(v(amp)-1.5)/1.5))',
+ 'Bn neg 0 I=.145*min(1,max(0,(v(neg)-1.4)/1.5))','Bp pump raw I=min(.2,max(0,(v(pump)-v(raw))/2.5))*min(1,max(0,(v(pump)-2.5)/.2))',
+ 'R3 cmp ref 20k','R4 ref 0 10k','Cr ref 0 14n']
+ for node in ['usb','pump','cmp','amp','raw','neg']:
+  lines.append(f'C{node} {node} 0 {10*scale+(.4 if node in ["cmp","amp","neg"] else 0)}u')
+ t,sw,i,j,c,a,n,r,u,v=run('\n'.join(lines),f'tran {dt}u 5m 0 {dt}u','time sw vsen1#branch vsen2#branch cmp amp neg ref vs1#branch vs2#branch')
+ assert t[-1]>=.004999
+ return [v1,v2,drop,scale,dt]+[round(x,6) for x in [max(-min(u),-min(v)),max(max(i),max(j)),min(sw[t>=.00395]),max(sw),c[-1],a[-1],-n[-1],r[-1]]]
+with open('supply.csv','w',newline='') as f:
+ w=csv.writer(f,lineterminator='\n')
+ w.writerow('USB_V DC_V remove scale dt_us source_peak_A branch_peak_A min_sw_after3950us_V max_sw_V cmp_end_V amp_end_V neg_end_V ref_end_V'.split())
+ for x in [(5,0,0),(0,5,0),(5,5,0),(5.15,4.85,1),(4.85,5.15,2),(4.75,0,0),(0,5.25,0)]:
+  for scale in [.4,1]:
+   for dt in [.5,.25]:w.writerow(test(*x,scale,dt))
+
