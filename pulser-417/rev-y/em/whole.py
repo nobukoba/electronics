@@ -2,11 +2,11 @@
 import ctypes as ct,sys,csv
 from cap import *
 here=Path(__file__).resolve().parent
-def resin(x,y,z):
+def resin(x,y,z,mode='sma'):
     # Ray cast along X with tiny offset away from vertex coincidences.
     solid=np.zeros((len(x),len(y),len(z)),bool)
     for name in ('base','lid'):
-        f=here.parent/'compact'/'fit'/(name+'-sma.stl')
+        f=here.parent/'compact'/'fit'/(name+'-'+mode+'.stl')
         m=np.fromfile(f,dtype=[('n','<3f4'),('v','<f4',(3,3)),('attr','<u2')],offset=84)['v'].astype(float)
         m-=[1.6,1.6,5.1]
         cuts=np.zeros_like(solid)
@@ -28,16 +28,16 @@ def resin(x,y,z):
         solid|=mask
     return solid
 
-def solve(h,plastic,margin=5,ports=False,stubs=False):
+def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False):
     ix=lambda a:round(a/h)
     x=np.arange(-ix(9.5+margin if ports else 13),ix(32.75+margin)+1)*h
     y=np.arange(-ix(14.7+margin),ix(14+margin)+1)*h+13.1
-    z=np.arange(-ix(5.1+margin),ix(6.3+margin)+1)*h
+    z=np.arange(-ix(5.1+margin),ix((8.75 if lemo else 6.3)+margin)+1)*h
     X=x[:,None,None];Y=y[None,:,None];Z=z[None,None,:]
     m=tuple(map(len,(x,y,z)))
     er=np.ones(m,'f');metal=np.zeros(m,'u1')
     if plastic:
-        case=resin(x,y,z)
+        case=resin(x,y,z,'lemo' if lemo else 'sma')
         print('resin mm3',case.sum()*h**3,flush=True)
         er[case]=plastic
     er[(X>=0)&(X<=31.15)&(Y>=0)&(Y<=25.5)&(Z>=-1.6)&(Z<=0)]=4.3
@@ -86,13 +86,29 @@ def solve(h,plastic,margin=5,ports=False,stubs=False):
     metal[(r2<100)&(Z>=.4)&(Z<=3.2)]=33
     metal[(r2<8**2)&(Z>.01)&(Z<.35)]=34
     metal[(abs(X-18.5)<=3)&(abs(Y-13.25)<11)&(Z>3.19)&(Z<=3.5)]=33
-    # Effective 50 ohm coax: a=.48, b=1.60, PTFE er=2.1
-    R=np.sqrt((Y-13.1)**2+(Z-.48)**2)
-    er[(X<0)&(R<1.6)]=2.1
-    metal[(X<0)&(R>=1.6)&((R<=2.72)|((X>=-1.5)&(abs(Y-13.1)<3.25)&(abs(Z-.48)<3.25)))]=3
-    metal[(X<=2.8)&(R<=.48001)]=2
-    for k in (0,-1.6):
-        metal[(X>=-.6)&(X<=4)&(abs(abs(Y-13.1)-2.55)<.45)&(abs(Z-k-(.45 if k==0 else -.45))<.45001)]=3
+    if lemo:
+        assert ports
+        # Surrogate elbow, not a manufacturer model. 0.7 mm contact and
+        # ideal 50 ohm PTFE radius ratio, 3.5 mm axis above top copper.
+        R=np.sqrt((Y-13.1)**2+(Z-3.5)**2)
+        T=np.sqrt((Y-13.1)**2+(X-3.5)**2)
+        core=((X<=3.5)&(R<=.35))|((Z>=0)&(Z<=3.5)&(T<=.35))
+        ins=((X<=3.5)&(R<=1.17))|((Z>=.1)&(Z<=3.5)&(T<=1.17))
+        shell=((X<=3.5)&(R<=3.1))|((abs(X-3.5)<=2.85)&(abs(Y-13.1)<=2.85)&(Z>=.4)&(Z<=6.5))
+        metal[shell&~ins]=3
+        er[ins]=2.1
+        metal[core]=2
+        for u in (.96,6.04):
+            for v in (10.56,15.64):
+                metal[((X-u)**2+(Y-v)**2<=.42**2)&(Z>=0)&(Z<=1)]=3
+    else:
+        # Effective 50 ohm coax: a=.48, b=1.60, PTFE er=2.1
+        R=np.sqrt((Y-13.1)**2+(Z-.48)**2)
+        er[(X<0)&(R<1.6)]=2.1
+        metal[(X<0)&(R>=1.6)&((R<=2.72)|((X>=-1.5)&(abs(Y-13.1)<3.25)&(abs(Z-.48)<3.25)))]=3
+        metal[(X<=2.8)&(R<=.48001)]=2
+        for k in (0,-1.6):
+            metal[(X>=-.6)&(X<=4)&(abs(abs(Y-13.1)-2.55)<.45)&(abs(Z-k-(.45 if k==0 else -.45))<.45001)]=3
     if ports:
         face=idx(x,-9.5)
         metal[:face]=0

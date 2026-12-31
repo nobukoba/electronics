@@ -13,11 +13,12 @@ codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
 if keep:
     del opt['R7'],codes['R7']
     (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
-match='--match' in sys.argv
+heavy='--load5' in sys.argv
+match=heavy or '--match' in sys.argv
 if match:
     assert not keep
-    version='Y1M'
-    dest=root/'timing/match/Y1M'
+    version='Y1H' if heavy else 'Y1M'
+    dest=root/('timing/multi/Y1H' if heavy else 'timing/match/Y1M')
     dest.mkdir(parents=True,exist_ok=True)
     opt=dict(R2='560',C2='10p',R9='20',R6='130',C9='10p',C10='33p')
     codes=dict(R2='C23204',C2='C1634',R9='C22950',R6='C22796',C9='C1634',C10='C1663')
@@ -27,7 +28,14 @@ if match:
     for a,b in [('Rev Y1K','Rev Y1M'),('pad9 post 47','pad9 post 20'),('match vp 3900','match vp 130'),('rC9 vp 6.8p','rC9 vp 10p'),('rC10 ac 27p','rC10 ac 33p')]:
         assert source.count(a)==1
         source=source.replace(a,b)
-    (dest/'Y1M.cir').write_text(source)
+    if heavy:
+        opt.update(R9='18',R6='91',C10='43p')
+        codes.update(R9='C22830',R6='C25199',C10='C1670')
+        additions.update({'91':('0603WAF910JT5E','C25199','UNI-ROYAL','R0603'),
+                          '43p':('0603CG430J500NT','C1670','FH','C0603')})
+        # Reproducible public reference only. The local coil fit is inserted by multi_run.
+        source=(dest.parent/'seven.cir').read_text().replace('Rev Y1M','Rev Y1H').replace('pad9 post 20','pad9 post 18').replace('match vp 130','match vp 91').replace('rC10 ac 33p','rC10 ac 43p')
+    (dest/(version+'.cir')).write_text(source)
 def readbom(p):
     with p.open(encoding='utf-8-sig') as f:
         return {r:code for mpn,refs,pkg,code in list(csv.reader(f))[1:] for r in refs.split(',')}

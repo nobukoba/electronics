@@ -1,5 +1,7 @@
 # PP417 Y1M | 1 m同軸用の出力調整
 
+5 pFの受信端には[追加試験とY1H案](../multi/)を参照。以下は従来の推定コイルでの結果。
+
 **試作候補は[Y1M](Y1M/)**。共通基板の横付けSMA、31.15 × 25.5 mm、L1は82 nHの1個、L2位置は10 Ωのまま。定数だけを変更し、Gerber各層・ドリルとCPLの一致、KiCad DRC・回路図照合、32実装点のBOMを確認した。[回路図](Y1M/circuit-Y1M.pdf)・[KiCad](Y1M/PP417-Y1M-KiCad.zip)・[BOM](Y1M/Y1M-BOM.csv)・[試作データ](Y1M/PP417-Y1M-shared-SMA-Standard-DRAFT.zip)。在庫・実装可否は発注前に再照合する。
 
 |箇所|Y1K|Y1M|部品番号|
