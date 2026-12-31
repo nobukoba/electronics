@@ -1,0 +1,14 @@
+NIM 1-width modular instrument enclosure — Rev R0, dimensional prototype / QUOTATION ONLY.
+Quote one set, and an alternate quote for ten sets. Four unique sheet metal parts.
+Upload assembly STEP, or price the four individual part STEP files; do not count both.
+01_main_frame: Aluminum 5052-H32, t=1.5 mm, 4 bends, 4 M3 flush self-clinching nuts (mount on INSIDE of end flanges).
+02_side_cover: Aluminum 5052-H32, t=1.5 mm, 4 bends, 14 M3 flush self-clinching nuts (install on INNER surfaces of top/bottom and end flanges).
+03_front_panel: Aluminum 5052-H32, t=3.0 mm, flat, modeled countersunk screw holes.
+04_rear_panel: Aluminum 5052-H32, t=1.5 mm, flat, modeled countersunk screw holes.
+Bend inside radius 1.5 mm nominal. Please review tooling access, bend relief, fastener clearance close to bends and minimum flange widths before accepting. Please propose adjustments, but do not change the mating envelope without approval.
+M3 clinch-nut pilot holes are 4.25 mm in CAD (final size/tolerance to suit your approved fastener e.g. PEM S-M3-1 equivalent). Confirm 4.8 mm nominal minimum edge distance and proximity to bends. Nuts must be installed flush with the OUTER mating surface, on INSIDE.
+No welding. No external protruding screw heads. Deburr all cut edges.
+Quote bare/deburred finish and conductive conversion coating (or equivalent conductive surface treatment) alternatives. Preserve electrical bonding of contacting faces; no insulating coating on bonding interfaces.
+The parts are bent 3D solids; supplier to develop flat patterns and bend allowance based on material/tooling.
+NIM connector, connector hood, guide parts, screws, PCB not included in sheet metal scope.
+Critical provisional dimensions — connector cutout/location/engagement and front bin screw holes need actual bin/connector sample verification before fabrication. This file is suitable for RFQ and manufacturing review, not release for quantity production. Notify us of DFM changes and do not manufacture until approved.

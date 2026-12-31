@@ -1,0 +1,13 @@
+assembly,item,TE_candidate,qty_per_set,qty_for_10,note
+Module,42-position male housing,204186-5 or 204186-1,1,10,DOE/ER-0457T Fig3a; 202515-1 requires interchange proof
+Module,Type III+ gold male contacts,66102-3,8,80,Confirm required long-contact engagement
+Module,Ground guide pin,202514-1,1,10,Required
+Module,Guide pin,200833-2,1,10,Required
+Module,Guide socket,203964-5,2,20,Required
+Module,Module metal protective hood,202394-2,1,10,Required separate part
+Cable,42-position female housing,202516-1,1,10,202516-3 alternate
+Cable,Type III+ gold socket contacts,66105-3,8,80,Confirm required long-contact engagement
+Cable,Ground guide socket,202512-1,1,10,Required
+Cable,Guide pin,200833-2,2,20,Required
+Cable,Guide socket,203964-5,1,10,Required
+Cable,Bin external hood,202579-5,1,10,Grounding type; cable backshell additional

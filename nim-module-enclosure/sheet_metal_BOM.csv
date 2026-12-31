@@ -1,0 +1,5 @@
+part,material,thickness_mm,qty_per_case,qty_for_10,process,hardware
+01_main_frame,A5052-H32,1.5,1,10,laser+bend,4 M3 clinch nuts per part
+02_side_cover,A5052-H32,1.5,1,10,laser+bend,14 M3 clinch nuts per part
+03_front_panel,A5052-H32,3,1,10,laser+countersink,none
+04_rear_panel,A5052-H32,1.5,1,10,laser+countersink,none

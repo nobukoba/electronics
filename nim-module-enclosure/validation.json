@@ -1,0 +1,44 @@
+{
+  "01_main_frame": {
+    "solids": 1,
+    "size_mm": [
+      31.2,
+      241.2,
+      199.6
+    ],
+    "volume_mm3": 92566.15
+  },
+  "02_side_cover": {
+    "solids": 1,
+    "size_mm": [
+      12.2,
+      241.2,
+      196.2
+    ],
+    "volume_mm3": 82381.2
+  },
+  "03_front_panel": {
+    "solids": 1,
+    "size_mm": [
+      34.2,
+      3.0,
+      221.3
+    ],
+    "volume_mm3": 22361.22
+  },
+  "04_rear_panel": {
+    "solids": 1,
+    "size_mm": [
+      31.0,
+      1.5,
+      199.2
+    ],
+    "volume_mm3": 7530.61
+  },
+  "assembly": {
+    "solids": 4,
+    "interference_mm3": "<0.01 for all pairs",
+    "mass_g_approx": 549.0,
+    "open_area_each_top_bottom_mm2": 1442.5
+  }
+}
