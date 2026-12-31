@@ -1,10 +1,14 @@
 # M62G ｜ GND面・リターン経路の強化
 
+[回路図 A4横1枚](schematics/M62G-A4.pdf) ・ [拡大印刷用 A4横4枚](schematics/M62G-A4-detail.pdf)
+
+KiCad一式はA4横、接続グリッド25 mil。付属の A4.kicad_wks はプロジェクトと同じ場所に置く。拡大版の1・2ページは電源、3・4ページは信号。各図は同じ回路の部分拡大で一部に重複がある。
+
 [KiCad 10一式](pcb/M62G-KiCad.zip) ・ [表裏のGND図](pcb/ground.png) ・ [追加ビア座標](pcb/stitch.csv) ・ [DRC・回路図照合](pcb/parity.rpt) ・ [ERC](schematics/erc.rpt)
 
 ![GND補強箇所](pcb/ground.png)
 
-[M62F](../M62F/)と同じ49.5 × 53 mm、4層。電源の2段RC、ソフトスタート、部品配置、全非GND配線、LEMO間隔、対称取付穴を維持した。部品は追加していない。[回路図PDF（回路内容共通）](../M62F/schematics/circuit.pdf) ・ [部品表](../M62F/assembly/parts.csv) ・ [ケース](../M62/case/M62-STEP.zip)
+[M62F](../M62F/)と同じ49.5 × 53 mm、4層。電源の2段RC、ソフトスタート、部品配置、全非GND配線、LEMO間隔、対称取付穴を維持した。部品は追加していない。[部品表](../M62F/assembly/parts.csv) ・ [ケース](../M62/case/M62-STEP.zip)
 
 ## 銅箔の変更
 
