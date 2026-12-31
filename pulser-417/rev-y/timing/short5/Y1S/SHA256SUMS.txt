@@ -1,0 +1,2 @@
+b4fecf20e444fe2f8d26cdfbfc0a6e4dcf317ec7f63416dbe956d4aeb1bf530c  PP417-Y1S-KiCad.zip
+1f6ba13fe9711ecf52eb007b701a43c022803e6b5c35a44a79793a4f6c020733  PP417-Y1S-shared-SMA-Standard-DRAFT.zip

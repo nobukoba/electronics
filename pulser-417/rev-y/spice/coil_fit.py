@@ -1,8 +1,8 @@
 """Fit a passive local inductor. Never export the vendor data or coefficients."""
 import numpy as np,os
 from pathlib import Path
-def model():
-    path=Path(os.environ['X_MODELS'])/'LQW18AN82NG00.s2p'
+def model(nh=82):
+    path=Path(os.environ['X_MODELS'])/f'LQW18AN{nh}NG00.s2p'
     assert '# Hz S RI R 50' in path.read_text(errors='ignore')
     raw=np.loadtxt(path,comments=['!','#'])
     raw=raw[raw[:,0]<=4e9]
@@ -16,7 +16,7 @@ def model():
         trans=100*y/(1+100*y)
         delta=np.stack((1-trans,trans,trans,1-trans),1)-s.reshape(-1,4)
         return delta.copy().reshape(-1).view(float)
-    x=np.log([80,.032,.5,1e5,1,2,6,40])
+    x=np.log([80*nh/82,.032,.5,1e5,1,2,6,40])
     lam=.001
     for _ in range(150):
         r=residual(x)

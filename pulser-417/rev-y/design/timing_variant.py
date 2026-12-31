@@ -13,7 +13,8 @@ codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
 if keep:
     del opt['R7'],codes['R7']
     (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
-heavy='--load5' in sys.argv
+short5='--short5' in sys.argv
+heavy=short5 or '--load5' in sys.argv
 match=heavy or '--match' in sys.argv
 if match:
     assert not keep
@@ -35,6 +36,27 @@ if match:
                           '43p':('0603CG430J500NT','C1670','FH','C0603')})
         # Reproducible public reference only. The local coil fit is inserted by multi_run.
         source=(dest.parent/'seven.cir').read_text().replace('Rev Y1M','Rev Y1H').replace('pad9 post 20','pad9 post 18').replace('match vp 130','match vp 91').replace('rC10 ac 33p','rC10 ac 43p')
+    if short5:
+        version='Y1S'
+        dest=root/'timing/short5/Y1S'
+        dest.mkdir(parents=True,exist_ok=True)
+        opt.update(R2='750',R7='10k',R9='4R7',R6='75',L1='68nH',L2='22',C9='3p9',C10='39p',C12='4p7')
+        additions.update({'750':('0603WAF7500T5E','C23241','UNI-ROYAL','R0603'),
+                          '10k':('0603WAF1002T5E','C25804','UNI-ROYAL','R0603'),
+                          '4R7':('0603WAF470KT5E','C23164','UNI-ROYAL','R0603'),
+                          '75':('0603WAF750JT5E','C4275','UNI-ROYAL','R0603'),
+                          '22':('0603WAF220JT5E','C23345','UNI-ROYAL','R0603_RF'),
+                          '68nH':('LQW18AN68NG00D','C86135','Murata','L0603'),
+                          '39p':('0603CG390J500NT','C1666','FH','C0603'),
+                          '4p7':('0603CG4R7C500NT','C1669','FH','C0603')})
+        codes.update({k:additions[v][1] for k,v in opt.items() if v in additions})
+        codes['C9']='C1662'
+        # Public netlist requires a local model include. See short_final.py.
+        source=source.replace('Rev Y1H','Rev Y1S').replace('LQW18AN82NG00D: Qmin 34 at 150 MHz, SRFmin 2 GHz, lumped estimate','LQW18AN68NG00D, fit generated locally')
+        source=source.split('L1 ac coil')[0]+'.include coil68.inc\nLpad5'+source.split('Lpad5')[1]
+        for a,b in [('pad9 post 18','pad9 post 4.7'),('match vp 91','match vp 75'),('rC9 vp 10p','rC9 vp 3.9p'),('rC10 ac 43p','rC10 ac 39p'),('c12 vp 1p','c12 vp 4.7p'),('pad5 match 10','pad5 match 22'),('clk delay 560','clk delay 750'),('pin vp 22000','pin vp 10000'),('Rscope front vp 50','Cinstrument front vp 5p\nRscope front vp 50')]:
+            assert source.count(a)==1
+            source=source.replace(a,b)
     (dest/(version+'.cir')).write_text(source)
 def readbom(p):
     with p.open(encoding='utf-8-sig') as f:
@@ -56,6 +78,7 @@ with tempfile.TemporaryDirectory() as tmp:
         f.write(f'\nfor ref,k in {opt!r}.items():parts[ref]=(k,*parts[ref][1:])\n')
     sch=work/'design/schematic.py'
     sch.write_text(sch.read_text().replace('REV Y     |',f'REV {version}    |').replace('(rev "Y")',f'(rev "{version}")'))
+    if short5:sch.write_text(sch.read_text().replace('L2 = 10 ohm','L2 = 22 ohm'))
     def run(*cmd):subprocess.run(cmd,cwd=work,check=True)
     run(sys.executable,'design/schematic.py')
     # Use the released board as is. Only assembly fields change.
