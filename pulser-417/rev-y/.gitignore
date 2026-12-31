@@ -17,3 +17,7 @@ scem*.zip
 SCEM*.zip
 
 spice/cable-traces.npz
+
+/em/partial*.tmp
+/scatter.dll
+/scatter.so

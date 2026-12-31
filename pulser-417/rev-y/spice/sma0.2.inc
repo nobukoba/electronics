@@ -1,0 +1,14 @@
+* 50 ohm S fit, port 1 out, port 2 jack, common vp
+CEM0 out vp 0.02117810387p
+LEM0 out em1 1.057409705n
+CEM1 em1 vp 1.032311768p
+LEM1 em1 em2 1.755342446n
+CEM2 em2 vp 0.1955128283p
+LEM2 em2 em3 0.3814152014n
+CEM3 em3 vp 0.6768718731p
+LEM3 em3 em4 0.466511257n
+CEM4 em4 vp 0.1411048009p
+LEM4 em4 jack 2.214166946n
+CEM5 jack vp 0.2468685005p
+LES em1 stub 4.706887316n
+CES stub vp 0.5138310465p

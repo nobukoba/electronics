@@ -28,9 +28,9 @@ def resin(x,y,z):
         solid|=mask
     return solid
 
-def solve(h,plastic,margin=5):
+def solve(h,plastic,margin=5,ports=False,stubs=False):
     ix=lambda a:round(a/h)
-    x=np.arange(-ix(13),ix(32.75+margin)+1)*h
+    x=np.arange(-ix(9.5+margin if ports else 13),ix(32.75+margin)+1)*h
     y=np.arange(-ix(14.7+margin),ix(14+margin)+1)*h+13.1
     z=np.arange(-ix(5.1+margin),ix(6.3+margin)+1)*h
     X=x[:,None,None];Y=y[None,:,None];Z=z[None,None,:]
@@ -51,6 +51,22 @@ def solve(h,plastic,margin=5):
     for ext,k in [('gtl',top),('gbl',bot)]:
         a=copper(ext,h/4,2001,names,(12,13.1))
         metal[:,:,k]=a[np.ix_(1000+np.rint((y-13.1)*4/h).astype(int),1000+np.rint((x-12)*4/h).astype(int))].T
+    if stubs:
+        # Preserve 6-neighbour continuity along the actual 0.20 mm OUT
+        # centre lines (design/board.py, coordinates converted to Gerber).
+        routes=[[(5.44,13.1),(5.44,9.4),(5.05,8.9),(4.05,8.9)],
+                [(5.44,9.4),(6,8.95),(6,7.1),(6.45,6.65),(7.15,6.65)]]
+        for route in routes:
+            last=None
+            for a,b in zip(route,route[1:]):
+                for u,v in np.linspace(a,b,251):
+                    i,j=idx(x,u),idx(y,v)
+                    if last and i!=last[0] and j!=last[1]:
+                        assert metal[i,last[1],bot] in (0,2)
+                        metal[i,last[1],bot]=2
+                    assert metal[i,j,bot] in (0,2),(u,v,metal[i,j,bot])
+                    metal[i,j,bot]=2
+                    last=i,j
     for a,b in re.findall(r'X([.0-9]+)Y([.0-9]+)',drill):
         u,v=float(a),float(b)
         i,j=idx(x,u),idx(y,v)
@@ -77,13 +93,19 @@ def solve(h,plastic,margin=5):
     metal[(X<=2.8)&(R<=.48001)]=2
     for k in (0,-1.6):
         metal[(X>=-.6)&(X<=4)&(abs(abs(Y-13.1)-2.55)<.45)&(abs(Z-k-(.45 if k==0 else -.45))<.45001)]=3
+    if ports:
+        face=idx(x,-9.5)
+        metal[:face]=0
+        er[:face]=1
     c=np.zeros((4,*m),'f')
     for j in range(3):
         neighbor=np.roll(metal,-1,j)
         c[j]=1.08/(er+np.roll(er,-1,j))
         c[j][(metal>0)&(metal==neighbor)]=0
     dist=np.minimum(np.minimum(x[-1]-X,np.minimum(Y-y[0],y[-1]-Y)),np.minimum(Z-z[0],z[-1]-Z))
+    if ports:dist=np.minimum(dist,X-x[0])
     c[3]=np.exp(-.38*np.maximum(0,1-dist/3.8)**3)
+    if ports:return c,metal,x,y,z,bot,axis,face
     phi=np.log(1.6/np.clip(R[0],.48,1.6))/np.log(1.6/.48)
     src=np.array([phi-np.roll(phi,-1,j) for j in [0,1]],'f')
     pos=[]

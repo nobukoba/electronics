@@ -3,9 +3,9 @@ import numpy as np,os,csv,subprocess,tempfile,shutil,re
 from concurrent.futures import ThreadPoolExecutor
 here=Path(__file__).resolve().parent
 models=Path(os.environ['X_MODELS'])
-def run(item, *, line=None):
+def run(item, *, line=None, netlist=None):
     name,vals=item
-    s=(here/'Y.cir').read_text()
+    s=(here/'Y.cir').read_text() if netlist is None else netlist
     for k,v in vals.items():
         if k=='temp':s=s.replace('temp=25',f'temp={v}');continue
         if k=='dual':

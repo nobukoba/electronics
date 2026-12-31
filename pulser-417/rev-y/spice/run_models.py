@@ -92,6 +92,7 @@ def main():
     ap.add_argument('--mos', action='store_true', help='include optional Toshiba comparison (interactive consent on first download)')
     ap.add_argument('--full', action='store_true', help='also regenerate sweeps and plot in a new results folder outside Git')
     ap.add_argument('--cable', action='store_true', help='run 72 cable, connector and termination tests with plots')
+    ap.add_argument('--em',choices=('0.16','0.2'),help='fit and run SMA EM two-port, grid in mm')
     args = ap.parse_args()
     folder = args.cache.expanduser().resolve()
     if folder.is_relative_to(HERE.parents[2]):
@@ -102,7 +103,7 @@ def main():
     if not exe or not shutil.which(exe):
         ap.error('Set NGSPICE to the console executable path.')
     import numpy
-    if args.full or args.cable:
+    if args.full or args.cable or args.em:
         from PIL import ImageFont
         ImageFont.truetype('arial.ttf', 16)
     folder.mkdir(parents=True, exist_ok=True)
@@ -114,7 +115,7 @@ def main():
     def run(script, *flags):
         subprocess.run([sys.executable, '-u', str(HERE/script), *flags], env=env, check=True)
     run('check_models.py', *(['--mos'] if args.mos else []))
-    if args.full or args.cable:
+    if args.full or args.cable or args.em:
         dest = Path(tempfile.mkdtemp(prefix='results-', dir=folder))
         print('Results:', dest, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
@@ -130,11 +131,20 @@ def main():
                 scripts.extend(('cable.py', 'cable_plot.py', 'delay_test.py'))
             for src in [HERE/'Y.cir', *HERE.glob('*.py')]:
                 shutil.copy(src, work)
+            if args.em:
+                em = work.parent/'em'
+                em.mkdir()
+                for file in ['touchstone.py',f'sma{args.em}.s2p',f'ports{args.em}.csv']:
+                    shutil.copy(HERE.parent/'em'/file,em)
+                scripts.extend(('fit_sma.py','verify_sma.py','linked.py','robust_sma.py','scope_sma.py','plot_sma.py'))
             for script in scripts:
+                flags = []
+                if script=='linked.py':flags=['old',args.em]
+                elif script.endswith('_sma.py'):flags=[args.em]
                 with (dest/(script+'.log')).open('w') as log:
                     print('Running', script, flush=True)
-                    subprocess.run([sys.executable, '-u', str(work/script)], env=env, check=True, stdout=log)
-                for file in [*work.glob('*.csv'), *work.glob('*.png'), *work.glob('*.npz')]:
+                    subprocess.run([sys.executable, '-u', str(work/script), *flags], env=env, check=True, stdout=log)
+                for file in [*work.glob('*.csv'), *work.glob('*.png'), *work.glob('*.npz'), *work.glob('*.inc'), *work.glob('Y-sma*.cir')]:
                     shutil.copy(file, dest)
 
 
