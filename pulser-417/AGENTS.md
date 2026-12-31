@@ -1,5 +1,7 @@
 # pulser-417 の開発を引き継ぐAIへ
 
+[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/)。スリット付きは比較用に限定する。
+
 [裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
 
 ## Y4Gを変更したときの製造確認

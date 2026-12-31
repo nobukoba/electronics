@@ -4,7 +4,7 @@
 
 ~~~powershell
 python design/y4g_bottom.py
-python design/y4g_vent.py
+python design/y4g_vent.py --compare
 $base=$env:Y3_WORK
 $env:STABLE_WORKERS="6"
 $env:OPENBLAS_NUM_THREADS="1"

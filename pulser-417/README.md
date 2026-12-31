@@ -1,5 +1,7 @@
 # 携帯型パルサー 417
 
+[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/)。スリット付きは比較用に限定する。
+
 [裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
 
 [Rev Y4G 測定点12個の最新版](rev-y/timing/Y4/gnd/)　J1外皮＝GND 0 V、電池負極＝VEE −2.5 V（安定時）。TP11 VIN、TP12 BASE追加。製造保留。

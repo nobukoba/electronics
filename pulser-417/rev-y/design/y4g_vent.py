@@ -41,5 +41,10 @@ def slots(s):
             lid=cut(lid,slot)''')
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description='Generate the standard SMA enclosure without vents.')
+    parser.add_argument('--compare',action='store_true',help='Also build a vented lid for comparison.')
+    args=parser.parse_args()
     generate(False)
-    generate(True)
+    if args.compare:
+        generate(True)

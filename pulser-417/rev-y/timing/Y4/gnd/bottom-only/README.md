@@ -1,6 +1,12 @@
 # Y4G ｜ 裏面のみJLC実装・BT1とJ1は手元で取り付け
 
-[スリット付きSMAケースと電磁界・回路の再検証](validation/)
+**標準ケースは放熱スリットなし。** SMA用、34.35 × 28.70 × 11.85 mm（コネクタ突起を除く）。M2皿ねじとナット各4個で固定する。
+
+![スリットなしの標準仕様](case/closed.png)
+
+[造形用STL](case/Y4G-SMA-STL.zip) ・ [組立STEPと上下ケース](case/Y4G-SMA-CAD.zip) ・ [標準ケースの解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
+
+JLC3DPにはZIPを展開して lid-sma.stl と base-sma.stl を各5個、原寸mmで指定する。組立STEPは確認用。再生成はY4Gの作業用エクスポートを指定し、rev-y から python design/y4g_vent.py を実行する。標準の出力は Y3_WORK 配下の plain/compact/fit。
 
 **見積もり用。製造保留。** [両面版](../)と回路、パッド、ケース、A4回路図は共通。5枚、31.15 × 25.50 mm、2層FR-4、1.6 mm、1 oz、緑、白文字、ENIG。片面は部品の実装面を指す。銅箔は両面とも残す。
 
