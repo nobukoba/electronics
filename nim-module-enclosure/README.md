@@ -5,6 +5,15 @@
 
 いずれも実機未検証。R0の背面タブはコネクタ窓に一部重なるため製作前に要修正。
 
+## CAD作成ソフトとバージョン
+
+| 設計版 | Python | CadQuery | STEP出力 | 生成スクリプトの版（Gitコミット） |
+|---|---|---|---|---|
+| R1-B | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1/build.py) `2de0b97` |
+| R0 | 3（詳細版不明） | 2.7.0 | Open CASCADE 7.8 | [generate_nim.py](generate_nim.py) `b29ca38`、[export_stl.py](export_stl.py) `757ba7b` |
+
+R1-Bは[生成環境の詳細](rev-r1/README.md#生成環境)を参照。R0のPythonとCadQueryは[引き継ぎ記録](CODEX_HANDOFF.md)に基づく。STEP出力の版は両版の個別・組立ファイルのヘッダーで確認した。
+
 # NIM 1幅 汎用モジュールケース R0 — JLCCNC見積・試作用
 作成日: 2026-12-31 / 単位 mm / この版は量産承認図ではありません。
 
