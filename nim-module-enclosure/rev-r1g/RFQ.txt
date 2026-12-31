@@ -1,0 +1,20 @@
+NIM 1W R1-G | JLCCNC manufacturability review and quotation ONLY | mm
+Please quote 1 and 10 sets separately: 01-04 once each. R1G.step is the assembly
+reference, not an additional set. A3 drawings provided separately. No release to cut.
+Confirm 5052-H32 stock, 1.5 except front 3.0. 03 and 04 must stay FLAT.
+01: 4 long bends plus 4 integral tabs; Ri1.25 / Ro2.75, all 90 degrees.
+8 open round-ended reliefs, width 3, depth 6.5 from finished seating planes,
+tip R1.5. Local gaps here are acceptable. Please develop blanks to your tooling.
+Can the two 16.8 inward returns and the two pairs of end tabs be formed without
+punch, die or backgauge collision? Check sequence, springback and end-tab relief.
+Report any change needed before quoting. No welding or separate brackets.
+27 obrounds per horizontal face; minimum web 2.5. Nearest slot edge is 6.45
+from virtual outside corner / 3.70 from tangent. Nearest tab pilot edge
+6.575 / 3.825 respectively. Please confirm your bend-edge datum and slot rule.
+Confirm M3 nut type, 14 inward installations and 4.25 pilot size and tolerance.
+Tab nut body only 2.75 from tangent for assumed OD6.4. Confirm insertion tools.
+Confirm flush M3 heads: 5.8 x 90 degrees / 3.3 thru leaves 0.25 on thin sheet.
+Seat straight edges at Y 3 and 244.2. Match 02 to finished opening without bowing.
+Report achievable gap, flatness, required clearance and trimming cost. Check removal.
+Deburr. Itemize finish, setup, hardware, insertion, shipping and tax. Connector
+and bin interfaces provisional. Fit model with placeholder fasteners is excluded.
