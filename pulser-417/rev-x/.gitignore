@@ -15,3 +15,5 @@ SN74LVC1G*.cir
 SSM3K35AMFV.*
 scem*.zip
 SCEM*.zip
+
+spice/cable-traces.npz

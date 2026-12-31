@@ -91,6 +91,7 @@ def main():
     ap.add_argument('--offline', action='store_true', help='only use previously verified files')
     ap.add_argument('--mos', action='store_true', help='include optional Toshiba comparison (interactive consent on first download)')
     ap.add_argument('--full', action='store_true', help='also regenerate sweeps and plot in a new results folder outside Git')
+    ap.add_argument('--cable', action='store_true', help='run 72 cable, connector and termination tests with plots')
     args = ap.parse_args()
     folder = args.cache.expanduser().resolve()
     if folder.is_relative_to(HERE.parents[2]):
@@ -101,7 +102,7 @@ def main():
     if not exe or not shutil.which(exe):
         ap.error('Set NGSPICE to the console executable path.')
     import numpy
-    if args.full:
+    if args.full or args.cable:
         from PIL import ImageFont
         ImageFont.truetype('arial.ttf', 16)
     folder.mkdir(parents=True, exist_ok=True)
@@ -113,22 +114,27 @@ def main():
     def run(script, *flags):
         subprocess.run([sys.executable, '-u', str(HERE/script), *flags], env=env, check=True)
     run('check_models.py', *(['--mos'] if args.mos else []))
-    if args.full:
+    if args.full or args.cable:
         dest = Path(tempfile.mkdtemp(prefix='results-', dir=folder))
         print('Results:', dest, flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)/'rev-x'/'spice'
             work.mkdir(parents=True)
-            reference = Path(tmp)/'rev-v'/'spice'
-            reference.mkdir(parents=True)
-            shutil.copy(HERE.parent.parent/'rev-v'/'spice'/'shared.csv', reference)
+            scripts = []
+            if args.full:
+                reference = Path(tmp)/'rev-v'/'spice'
+                reference.mkdir(parents=True)
+                shutil.copy(HERE.parent.parent/'rev-v'/'spice'/'shared.csv', reference)
+                scripts.extend(('opt.py', 'corners.py', 'dual.py', 'alternates.py', 'audit.py', 'plot.py'))
+            if args.cable:
+                scripts.extend(('cable.py', 'cable_plot.py', 'delay_test.py'))
             for src in [HERE/'X.cir', *HERE.glob('*.py')]:
                 shutil.copy(src, work)
-            for script in ('opt.py', 'corners.py', 'dual.py', 'alternates.py', 'audit.py', 'plot.py'):
+            for script in scripts:
                 with (dest/(script+'.log')).open('w') as log:
                     print('Running', script, flush=True)
                     subprocess.run([sys.executable, '-u', str(work/script)], env=env, check=True, stdout=log)
-                for file in [*work.glob('*.csv'), *work.glob('*.png')]:
+                for file in [*work.glob('*.csv'), *work.glob('*.png'), *work.glob('*.npz')]:
                     shutil.copy(file, dest)
 
 

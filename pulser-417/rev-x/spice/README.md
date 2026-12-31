@@ -24,6 +24,7 @@ python -u spice/run_models.py
 |追加オプション|動作|
 |---|---|
 |`--full`|両版の公差解析、代替コイル、長時間応答、PNG描画まで実行。PillowとArial、同じリポジトリのrev-v/spice/shared.csvが必要。保存先はモデルフォルダ直下に毎回作る results-… ディレクトリ。処理別のログ、corners.csv、dual.csv、alternates.csv、波形CSV、rev-x.pngを出力。|
+|`--cable`|[同軸・終端・入力容量の72回の解析、遅延診断6回と比較図](cable.md)を別フォルダに出力。PillowとArialが必要。|
 |`--mos`|東芝SSM3K35AMFVでも1条件を比較。初回に公式の利用条件を表示する。内容を読んで同意する場合だけ `AGREE` と入力する。それ以外は東芝のモデルを要求せず終了。|
 |`--offline`|ネット接続なしで照合済みファイルのみ使用。不足時は停止。|
 |`--cache "D:\PP417-models"`|任意の保存先。指定がなければ環境変数X_MODELS、未設定ならホーム直下のPP417-models。Git管理外を使う。|

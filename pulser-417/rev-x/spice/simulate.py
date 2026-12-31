@@ -3,7 +3,7 @@ import numpy as np,os,csv,subprocess,tempfile,shutil,re
 from concurrent.futures import ThreadPoolExecutor
 here=Path(__file__).resolve().parent
 models=Path(os.environ['X_MODELS'])
-def run(item):
+def run(item, *, line=None):
     name,vals=item
     s=(here/'X.cir').read_text()
     for k,v in vals.items():
@@ -22,6 +22,13 @@ def run(item):
             s=re.sub(r'(?m)^(C(?:pcb|couple)\d+ \S+ \S+ )([0-9.]+)p',lambda m:m[1]+str(float(m[2])*v)+'p',s);continue
         s,n=re.subn('(?m)^('+k+r' \S+ \S+ )\S+',lambda m:m[1]+str(v),s)
         assert n==1,k
+    if line is not None:
+        length,z,cap=line
+        cable=f'Tcable jack vp front vp Z0={z} TD={length*5.054001442396243e-9}'
+        if cap:
+            cable+=f'\nCinstrument front vp {cap}p'
+        s,n=re.subn('(?m)^Tcable .*$',cable,s)
+        assert n==1
     with tempfile.TemporaryDirectory() as td:
         p=Path(td)
         for f in ('SN74LVC1G08.cir','SN74LVC1G132.cir'):shutil.copy(models/f,p)
@@ -47,6 +54,8 @@ def run(item):
             q=abs(ig)>0.008
             print(name,np.round(m,4),'U3 >8mA total ps',round(dt[q[:-1]].sum()*1000,2),'peak after 0.25ns',round(max(abs(ig[t>t[abs(ig).argmax()]+.25]))*1000,2),'mA; mV at ns',[(u,round(float(np.interp(u,t-t[j],-a)),4)) for u in (30,100,500,1000) if u<t[-1]-t[j]],flush=True)
         if name.startswith('save'):np.savetxt(here/(name+'.csv'),np.c_[t-t[j],-a,i*1000,ig*1000,g,d,ib*1000][::3],delimiter=',',header='ns,mV,Q1_mA,U3_mA,base_V,collector_V,R11_mA',comments='',fmt='%.7g')
+        if line is not None:
+            return m,t,-a
         return m
 def sweep(cases):
     with ThreadPoolExecutor(4) as pool:
