@@ -1,5 +1,7 @@
 # Rev M ｜ 設計資料
 
+**[Rev MG 基板と3.3 V LVCMOSの接続](pcb/ground.md)** ｜ LEMO間のGNDを強化した試作候補。
+
 | 項目 | 内容 |
 |---|---|
 | [回路図](schematics/) | 信号・電源の簡略図、全ピン接続表 |
