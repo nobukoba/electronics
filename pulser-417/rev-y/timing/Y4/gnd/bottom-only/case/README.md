@@ -2,6 +2,8 @@
 
 [組立STEPと造形データ](Y4G-SMA-CAD.zip) ・ [造形用STLのみ](Y4G-SMA-STL.zip)
 
+[片側0.20 mmの試作版](gap020/)も用意。標準は片側0.30 mm。
+
 ![SMA側](detail.png)
 
 基板、外形、SMA、4本の[TRUSCO Y826-0210](https://axel.as-1.co.jp/asone/d/69-9298-47/)（M2×10、ピッチ0.4、頭径4、高さ1.2 mm）とWILCO UNT-02相当の対辺4、厚さ1.6 mmナットを維持。モデルは公称包絡。ねじ山は簡略化。
