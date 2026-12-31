@@ -1,5 +1,7 @@
 # Rev M ｜ 電気設計と回路解析
 
+[USB-C電源のリップルとフィルターの比較](receiver/power_filter.md)
+
 [4チャネル同時動作・送端整合・電源収支](receiver/shared.md)
 
 [3.3 V LVCMOS入力の電圧余裕と送端抵抗](../pcb/ground.md)
