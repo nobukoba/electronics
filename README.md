@@ -2,7 +2,7 @@
 
 3.3 V LVCMOSからFast NIMへの変換器。USB-C給電、連続レベルと高速トリガーに対応する試作設計。
 
-[設計方針と解析結果](ttl2nim-4ch-type-c/) ｜ [次の改版と試作の確認事項](ttl2nim-4ch-type-c/CODEX_HANDOFF.md) ｜ [スリット比較図](ttl2nim-4ch-type-c/docs/M54F-vent-comparison.pdf)
+[設計方針と解析結果](ttl2nim-4ch-type-c/) ｜ [次の改版と試作の確認事項](ttl2nim-4ch-type-c/docs/CODEX_HANDOFF.md) ｜ [スリット比較図](ttl2nim-4ch-type-c/proposals/vents/M54F-vent-comparison.pdf)
 
 ## [携帯型パルサー 417 ・ Rev U](pulser-417/rev-u/)
 
