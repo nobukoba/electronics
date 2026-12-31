@@ -1,0 +1,46 @@
+(17.925, 40.9, 4.4, 28.325, 52.5, 14.3) (2.905, 45.35, 6.1, 11.845, 52.25, 10.36)
+shell False (-5.04, -5.5, 2.0, 48.79, 53.5, 12.2) 1 True
+shell True (-5.04, -5.5, 7.1, 48.79, 53.5, 18.0) 1 True
+lemo 8
+DC-lid 0.0 0.25
+DC-base 0.0 0.25
+USB-lid 0.0 0.33
+USB-base 0.0 0.33
+PCB-lid 0.0 0.0
+PCB-base 0.0 0.0
+LEMO-lid 0.0 0.1
+LEMO-base 0.0 0.12
+bolts-lid 0.0 0.0
+bolts-base 0.0 0.0
+USBboot-lid 0.0 0.3
+USBboot-base 0.0 0.3
+DCboot-lid 0.0 0.3
+DCboot-base 0.0 0.3
+boots 0.0 0.5
+DC-LEMO 0.0 3.8545
+USB-LEMO 0.0 6.35
+DC-screws 0.0 11.6157
+USB-screws 0.0 1.6281
+halves 0.0 0.0
+shield_pads-base 0.0 0.35
+shield_pads-lid 0.0 0.35
+shield_pads-metal 0.0 0.95
+shield_pads-lemo 0.0 6.0
+shell-lid--0.2--0.2 0.0 0.53
+grip-lid--0.2--0.2 0.0 0.3
+shell-base--0.2--0.2 0.0 0.13
+grip-base--0.2--0.2 0.0 0.1931
+shell-lid--0.2-0.2 0.0 0.13
+grip-lid--0.2-0.2 0.0 0.1507
+shell-base--0.2-0.2 0.0 0.13
+grip-base--0.2-0.2 0.0 0.3
+shell-lid-0.2--0.2 0.0 0.53
+grip-lid-0.2--0.2 0.0 0.3
+shell-base-0.2--0.2 0.0 0.13
+grip-base-0.2--0.2 0.0 0.1931
+shell-lid-0.2-0.2 0.0 0.13
+grip-lid-0.2-0.2 0.0 0.1507
+shell-base-0.2-0.2 0.0 0.13
+grip-base-0.2-0.2 0.0 0.3
+boot-USB 0.0 0.4
+boot-metal 0.0 7.24
