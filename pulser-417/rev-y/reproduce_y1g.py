@@ -122,13 +122,39 @@ def compare_traces(d):
         print('PASS', name, 'max deviation mV', error)
 
 
+def stability(d):
+    pulses = rows(d, 'thermal')
+    clocks = rows(d, 'clock')
+    require(len(pulses) == 21 and len(clocks) == 9, 'thermal coverage')
+    for r in pulses:
+        require(r['hits'] == r['drives'] == '1', r)
+        for name in ('out_mV','vbe_mV','pin_mV','ic_mA'):
+            a,b = (float(r[name+'_pp_'+window+'ns']) for window in ('60_110','110_160'))
+            require(0 <= b < a and b < (.001 if name=='ic_mA' else .1), r)
+    for r in clocks:
+        require(int(r['periods']) >= 3 and float(r['shortest_level_us']) > 20
+                and float(r['max_us'])/float(r['min_us']) < 1.02, r)
+    for name, result, fields, keys in [
+            ('thermal',pulses,['peak_mV','positive_mV'],['temp_C','Q1','Z0','method']),
+            ('clock',clocks,['kHz'],['temp_C','RC_sign','rail_V'])]:
+        def key(row):
+            return tuple(row[k] for k in keys)
+        ref = {key(r):r for r in rows(ROOT/D,name)}
+        require(len(ref) == len(result) == len(set(map(key,result))),name)
+        for r in result:
+            for col in fields:
+                require(abs(float(ref[key(r)][col])-float(r[col])) < (.01 if col=='kHz' else .5),r)
+    print('PASS 21 single-pulse and 9 isolated clock tests')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode', choices=['check','smoke','cad','full'])
+    p.add_argument('mode', choices=['check','smoke','cad','thermal','full'])
     p.add_argument('--fetch-ti', action='store_true')
     args = p.parse_args()
     reference = hardware(ROOT/D)
     check(ROOT/D)
+    stability(ROOT/D)
     if args.mode == 'check':
         return
     if args.mode != 'cad':
@@ -154,6 +180,12 @@ def main():
     else:
         (d/'Y1G').mkdir()
         shutil.copyfile(ROOT/D/'Y1G/Y1G.cir', d/'Y1G/Y1G.cir')
+    if args.mode in ('thermal','full'):
+        run('spice/clock_test.py')
+        run('spice/thermal.py')
+        stability(d)
+        if args.mode == 'thermal':
+            return
     run('spice/test_stable.py')
     run('timing/tests/test_measure.py')
     if args.mode == 'smoke':

@@ -17,7 +17,8 @@ python reproduce_y1g.py check
 |check|Python標準ライブラリのみ。ZIPのSHA-256とCRC、32点のBOMとCPL、Y1Sとの差分、保存済みCSVの公称値・再通過・雑音件数を検査|
 |cad|KiCadで回路図・基板・製造候補を再生成。ERC、DRC、配線、Gerber各層と穴、CPLを確認し、BOM・CPL・回路データを保存版と比較。日時を含むZIPは各生成時のハッシュで確認|
 |smoke|8単体試験、保存CSVからの再集計、保存済み7ポートの時間応答から2格子×3窓でSパラメータと受動近似を再計算。ngspiceで公称波形と両格子の不整合例mc03を再計算し比較図を生成|
-|full|cadの後に公差、負荷、候補探索、雑音、格子・時間窓の試験と集計を再実行。長時間を要する。FDTDの入力波形は保存したNPZを利用|
+|thermal|[温度と発振の検証](timing/short5/stability/THERMAL.md)。smokeと同じ環境で `python reproduce_y1g.py thermal` を実行。単発出力21条件と独立したクロック9条件を再計算|
+|full|cadとthermalの後に公差、負荷、候補探索、雑音、格子・時間窓の試験と集計を再実行。長時間を要する。FDTDの入力波形は保存したNPZを利用|
 
 ## Windows での準備
 

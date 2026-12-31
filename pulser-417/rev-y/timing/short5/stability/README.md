@@ -1,5 +1,7 @@
 # PP417 Y1G | しきい値通過と電磁界モデルの感度試験
 
+[温度・部品変更時の発振試験](THERMAL.md)を優先する。初回のしきい値通過時刻の差は参考値として扱う。
+
 [AI向け再現手順と検証コマンド](../../../REPRODUCE.md)を参照。以下の個別コマンドは生成物を上書きするため、別の作業コピーで実行する。
 
 [従来のY1S](../)からC9だけを3.9 pF → [2.2 pF（FH 0603CG2R2C500NT、C1651）](https://www.lcsc.com/product-detail/C1651.html)に変更した試作候補。基板、ケース、68 nHコイル1個、L2位置の22 Ω抵抗を維持。KiCadの配線・回路図チェック、Gerber各層・穴・CPLの一致、32実装点を確認した。[回路図](Y1G/circuit-Y1G.pdf)・[KiCad](Y1G/PP417-Y1G-KiCad.zip)・[BOM](Y1G/Y1G-BOM.csv)・[SMA試作用データ](Y1G/PP417-Y1G-shared-SMA-Standard-DRAFT.zip)。在庫・JLC実装審査・実測は未確認。旧版のBOMと混ぜない。

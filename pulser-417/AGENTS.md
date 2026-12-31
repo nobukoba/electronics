@@ -1,5 +1,7 @@
 # pulser-417 の開発を引き継ぐAIへ
 
+温度安定性、寄生発振と余分なパルスの抑制を優先する。初回のしきい値通過時刻のずれは最適化の対象外。部品変更前後に[安定性試験](rev-y/timing/short5/stability/THERMAL.md)を実施し、モデルで検証できない電源発振と連続動作を明示する。
+
 最初に[再現手順](rev-y/REPRODUCE.md)を読み、rev-y で `python reproduce_y1g.py check` を実行する。基準の再現と設計変更は別の作業コピーで行い、保存波形と比較する。
 
 1 m同軸・5 pFの最新試作候補は[Y1G](rev-y/timing/short5/stability/)。Y1SからC9だけ2.2 pFへ変更。design/timing_variant.py --guard5で生成する。しきい値−10 mVの再通過を公差と線路不整合の組合せで評価し、電磁界格子・時間窓による判定変化も明記する。
