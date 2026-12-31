@@ -1,0 +1,24 @@
+HV01 D2 | incremental estimate, passive Johnson noise, steady PI only
+.temp 27
+Vref set 0 DC 0 AC 1
+* Incremental control including feedback. No active device noise.
+Gerr 0 int set fb 0.035
+Cint int 0 1u
+Rint int 0 1000meg noisy=0
+Bcmd cmd 0 V=165*v(set)+70*(v(set)-v(fb))+v(int)
+Eplant th 0 cmd 0 6
+* Total DC source slope ~70k including filter. Artificial elements noiseless
+Req th raw 50k noisy=0
+Ceq raw 0 15n
+R7 raw mid 10k
+C7 mid 0 6.8n
+R8 mid hv 10k
+C8 hv 0 6.8n
+Rbleed hv 0 150meg
+Rload hv 0 1.5meg
+Ccable hv 0 100p
+Rhi hv fb 99.9meg
+Rlo fb 0 100k
+Cfb fb 0 1n
+.noise v(hv) Vref dec 80 10 20meg
+.end

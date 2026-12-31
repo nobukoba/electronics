@@ -1,0 +1,58 @@
+HV01 Rev D2 - simulation only, ideal control and secondary source
+.param dial=1 load=1.5meg cp=0.001p cf=6.8n cw=47n meter=10meg
+.param freq=100k rsec=150 leak=100u
+.options reltol=1e-4 abstol=1e-12 vntol=1e-8 method=gear maxord=2
+* 10-turn 10k ideal track, buffered and ramped reference
+Vref ref 0 1.5
+Rtop ref w {10k*(1-dial)+1m}
+Rbot w 0 {10k*dial+1m}
+Bset set 0 V=v(w)*(0.5-0.5*cos(3.141592654*min(time/0.02,1)))
+* Feedforward + integrating error control. 1 V of amp = 1 Vpeak
+Berr 0 int I=0.035*(time>0.02)*(v(set)-v(fb))
+Cint int 0 1u
+Rint int 0 1000meg
+Bamp amp 0 V=min(285,max(0,v(set)*165+70*(v(set)-v(fb))+v(int)))
+Bdrv src 0 V=(v(latch)<0.5)*v(amp)*sin(6.28318530718*freq*time)
+Rsec src lk {rsec}
+Llk lk acin {leak}
+Csec acin 0 20p
+* Three positive half-wave cells
+C1 acin a {cw}
+D1 0 a DH
+D2 a b DH
+C2 b 0 {cw}
+C3 a c {cw}
+D3 b c DH
+D4 c d DH
+C4 d b {cw}
+C5 c e {cw}
+D5 d e DH
+D6 e raw DH
+C6 raw d {cw}
+.model DH D(Is=5n N=1.8 Rs=3 Cjo=4p Vj=0.7 M=0.35 Tt=25n BV=1000 IBV=10u)
+* Post-filter, hypothetical direct bypass from secondary
+R7 raw mid 10k
+C7 mid 0 {cf}
+R8 mid hv 10k
+C8 hv 0 {cf}
+Cx acin hv {cp}
+Rbleed hv 0 150meg
+Bload hv 0 I=v(hv)/1.5meg*min(1,max(0,(0.05001-time)/10u))
+Ccable hv 0 100p
+* Feedback upper arm equivalent 10 x 9.99 Meg
+Rhi hv fb 99.9meg
+Rlo fb 0 100k
+Cfb fb 0 1n
+Ebuf buf 0 fb 0 1
+Rmon buf mon 100
+Rmeter mon 0 {meter}
+* Approximate comparator and latch; no reset in this run
+Rtrip hv trip 1meg
+Ctrip trip 0 10p
+Btrip 0 latch I=(v(trip)>1501)*(v(latch)<1)*1m
+Clatch latch 0 1n
+Rlatch latch 0 1t
+Bdump hv 0 I=(v(latch)>0.5)*v(hv)/0.33meg
+.save v(latch) v(hv) v(mon) v(amp) v(raw) v(fb) v(src) v(acin) i(Llk) v(mid)
+.tran 100n 80m 0 100n
+.end
