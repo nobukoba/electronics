@@ -2,7 +2,7 @@
 
 **[共通基板＋SMAの試作用セット](packages/PP417-W-shared-SMA-Standard-DRAFT.zip)** ｜ [BOM](jlcpcba/shared-SMA/shared-SMA-BOM.csv) ｜ [CPL](jlcpcba/shared-SMA/shared-SMA-CPL.csv) ｜ [回路図](docs/circuit.pdf) ｜ [KiCad](docs/PP417-W-KiCad.zip) ｜ [ngspice](spice/)
 
-CR2032、2.5 V、31.15 × 25.5 mm、M2皿ねじ4本、[測定パッド10点](docs/probes.csv)は維持。[Rev Vのケース](../rev-v/compact/)を流用。出力は共通基板＋1 m同軸、50 Ωで公称−799 mV。実測・JLCの実装承認前。ケースとの再照合は実装部品確定時に行う。
+CR2032、2.5 V、31.15 × 25.5 mm、M2皿ねじ4本、[測定パッド10点](docs/probes.csv)は維持。[SMA用SLAケース](compact/sma-case.zip)・[LEMO用SLAケース](compact/lemo-case.zip)を更新。出力は共通基板＋1 m同軸、50 Ωで公称−799 mV。実測・JLCの実装承認前。[製造確認と在庫](assembly/review.md)・[電界抽出と更新後の波形](em/README.md)を参照。U3の出力電流と実装条件は未承認。
 
 ### 同一基板の組み替え
 
