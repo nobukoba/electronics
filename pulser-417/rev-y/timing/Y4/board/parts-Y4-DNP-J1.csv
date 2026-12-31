@@ -1,0 +1,27 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+BT1,1,CR2032 / 3034TR,Keystone,3034TR,C5213768,https://jlcpcb.com/partdetail/C5213768
+C1,1,1n,YAGEO,CC0603JRNPO9BN102,C106246,https://jlcpcb.com/partdetail/C106246
+C2,1,10p,Samsung,CL10C100JB8NNNC,C1634,https://jlcpcb.com/partdetail/C1634
+"C3,C4,C5,C6,C15",5,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+C7,1,1n5,Murata,GRM1885C1H152JA01D,C162204,https://jlcpcb.com/partdetail/C162204
+"C8,C13",2,10u,Samsung,CL21A106KAYNNNE,C15850,https://jlcpcb.com/partdetail/C15850
+C10,1,91p,Walsin,0603N910J500CT,C3876712,https://jlcpcb.com/partdetail/C3876712
+C16,1,12p,Samsung,CL10C120JB8NNNC,C38523,https://jlcpcb.com/partdetail/C38523
+L1,1,18nH,Murata,LQW18AN18NG0ZD,C2043635,https://jlcpcb.com/partdetail/C2043635
+L2,1,27R,UNI-ROYAL,0603WAF270JT5E,C25190,https://jlcpcb.com/partdetail/C25190
+Q1,1,2SC3356,Guangdong Hottech,2SC3356,C193010,https://jlcpcb.com/partdetail/C193010
+"R1,R3,R4,R7",4,100k,UNI-ROYAL,0603WAF1003T5E,C25803,https://jlcpcb.com/partdetail/C25803
+R2,1,330,UNI-ROYAL,0603WAF3300T5E,C23138,https://jlcpcb.com/partdetail/C23138
+R6,1,2k2,UNI-ROYAL,0603WAF2201T5E,C4190,https://jlcpcb.com/partdetail/C4190
+R9,1,2R2,UNI-ROYAL,0603WAF220KT5E,C22939,https://jlcpcb.com/partdetail/C22939
+R10,1,100,UNI-ROYAL,0603WAF1000T5E,C22775,https://jlcpcb.com/partdetail/C22775
+R11,1,270,UNI-ROYAL,0603WAF2700T5E,C22966,https://jlcpcb.com/partdetail/C22966
+R12,1,3k9,UNI-ROYAL,0603WAF3901T5E,C23018,https://jlcpcb.com/partdetail/C23018
+R13,1,15R,UNI-ROYAL,0402WGF150JTCE,C25083,https://jlcpcb.com/partdetail/C25083
+R14,1,27,UNI-ROYAL,0603WAF270JT5E,C25190,https://jlcpcb.com/partdetail/C25190
+R15,1,47R,UNI-ROYAL,0402WGF470JTCE,C25118,https://jlcpcb.com/partdetail/C25118
+SW1,1,MSK12C02,SHOU HAN,MSK12C02,C431540,https://jlcpcb.com/partdetail/C431540
+"U1,U2",2,74LVC1G132,Texas Instruments,SN74LVC1G132DBVR,C403723,https://jlcpcb.com/partdetail/C403723
+U3,1,74LVC1G08,Texas Instruments,SN74LVC1G08DCKR,C7832,https://jlcpcb.com/partdetail/C7832
+U4,1,TPS7A0225,Texas Instruments,TPS7A0225PDBVR,C1693617,https://jlcpcb.com/partdetail/C1693617
+U5,1,TLV803S,Texas Instruments,TLV803SDBZR,C132016,https://jlcpcb.com/partdetail/C132016
