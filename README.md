@@ -1,3 +1,9 @@
+## [TTL2NIM 4ch ・ Rev M ＋ M54F](ttl2nim-4ch-type-c/)
+
+3.3 V LVCMOSからFast NIMへの変換器。USB-C給電、連続レベルと高速トリガーに対応する試作設計。
+
+[設計方針と解析結果](ttl2nim-4ch-type-c/) ｜ [次の改版と試作の確認事項](ttl2nim-4ch-type-c/CODEX_HANDOFF.md) ｜ [スリット比較図](ttl2nim-4ch-type-c/docs/M54F-vent-comparison.pdf)
+
 ## [携帯型パルサー 417 ・ Rev U](pulser-417/rev-u/)
 
 CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。PMT波形の再現にはRLC版を推奨。
