@@ -1,4 +1,7 @@
 # pulser-417 の開発を引き継ぐAIへ
+
+[裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
+
 ## Y4Gを変更したときの製造確認
 
 [製造判定](rev-y/timing/Y4/gnd/JLC.md)と[実装依頼案](rev-y/timing/Y4/gnd/DFM.md)を優先する。Y4Gは2層1 oz、両面Standard、SMA込み36点。旧版の点数・注文ファイルを流用しない。J1中心の長いOUTランドは表面。U5の実装回転と3Dモデル補正を区別する。

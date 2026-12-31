@@ -1,4 +1,4 @@
-"""Y4G only. Inspect KiCad 10 metric 4.6 Gerbers in the actual Standard PCBA draft ZIP.
+"""Y4G only. Inspect KiCad 10 metric 4.6 Gerbers in the actual Standard or bottom-only PCBA draft ZIP.
 Requires shapely 2. Fail on unsupported drawing primitives. Not a substitute for factory review.
 """
 from pathlib import Path
@@ -9,7 +9,12 @@ import re,sys,os,math
 from shapely.geometry import LineString,box,Point,Polygon
 from shapely.ops import unary_union
 from itertools import combinations
-z=ZipFile(dst/'Y4G-SMA-DFM-Gerber.zip')
+bottom=sys.argv[1:]==['--bottom']
+assert bottom or len(sys.argv)==1
+order=dst/'bottom-only' if bottom else dst
+prefix='Y4G-Bottom-' if bottom else 'Y4G-SMA-'
+z=ZipFile(order/(prefix+('Gerber.zip' if bottom else 'DFM-Gerber.zip')))
+assert any(n.endswith('.gtp') for n in z.namelist())== (not bottom)
 def read(ext):return z.read(next(n for n in z.namelist() if n.endswith(ext))).decode()
 def layer(ext):
  s=read(ext);aps={int(i):(a,list(map(float,v.split('X')))) for i,a,v in re.findall(r'%ADD(\d+)([RC]),([\d.X]+)\*%',s)}
@@ -62,11 +67,11 @@ texts=re.findall(r'^\t\(gr_text .*?^\t\)$',pcb,re.M|re.S)
 assert texts
 check('both','text_height',min(float(re.search(r'\(size [\d.]+ ([\d.]+)',t)[1]) for t in texts),1.)
 check('both','text_width',min(float(re.search(r'\(thickness ([\d.]+)',t)[1]) for t in texts),.15)
-with (dst/'Y4G-SMA-CPL.csv').open() as f:
+with (order/(prefix+'CPL.csv')).open() as f:
  cpl=list(csv.DictReader(f))
-with (dst/'Y4G-SMA-BOM.csv').open() as f:
+with (order/(prefix+'BOM.csv')).open() as f:
  refs=[ref for row in csv.DictReader(f) for ref in row['Designator'].split(',')]
-assert len(refs)==len(cpl)==len(set(refs))==36 and set(refs)=={r['Designator'] for r in cpl}
+assert len(refs)==len(cpl)==len(set(refs))==(34 if bottom else 36) and set(refs)=={r['Designator'] for r in cpl}
 for side in 'tb':
  cu=list(layer('g'+side+'l'))
  mask=unary_union([g for _,_,g,_ in layer('g'+side+'s')])
@@ -89,11 +94,11 @@ for side in 'tb':
   if r in (.15,.425):
    pad=[g for n,k,g,f in cu if k=='pad' and g.contains(pt) and abs(g.area-math.pi*(.3 if r==.15 else .8)**2)<.001]
    assert pad and pad[0].boundary.distance(pt)-r>(.12 if r==.15 else .25)
- paste=list(layer('g'+side+'p'))
+ paste=[] if bottom and side=='t' else list(layer('g'+side+'p'))
  # Paste Gerbers omit net attributes. Match each opening geometrically.
  expected={r['Designator'] for r in cpl if r['Layer']==('Top' if side=='t' else 'Bottom')}-{'J1'}
  got=set()
- assert len(paste)==(2 if side=='t' else 87)
+ assert len(paste)==((0 if bottom else 2) if side=='t' else 87)
  for _,_,pad,_ in paste:
   ref,=[f.split(',')[0] for n,k,g,f in cu if k=='pad' and f and g.equals(pad)]
   got.add(ref)
@@ -101,6 +106,6 @@ for side in 'tb':
  assert all(not g.intersects(h) for n,k,g,f in cu if f.startswith(('J1,','TP','C14,','C9,')) for _,_,h,_ in paste)
  assert any(f=='J1,5' and n=='OUT' and g.contains(Point(2.5,13.1)) for n,k,g,f in cu)==(side=='t')
  assert not any(pt.distance(g)<=r for r,pt in holes for n,k,g,f in paste)
-with (dst/'jlc-check.csv').open('w',newline='') as f:
+with (order/'jlc-check.csv').open('w',newline='') as f:
  csv.writer(f,lineterminator='\n').writerows([['side','metric','actual_mm','minimum_mm','result'],*rows])
 assert all(r[-1]=='PASS' for r in rows)

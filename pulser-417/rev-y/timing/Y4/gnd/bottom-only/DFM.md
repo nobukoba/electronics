@@ -1,0 +1,8 @@
+# PP417 Y4G / bottom SMT only - request for quotation
+
+Five finished single units. Please quote Economic PCBA, bottom side only, 34 placements per unit. No order release, substitutions, additional assembly or extra charges without approval.
+
+- Use the three Y4G-Bottom files together. Two-layer FR-4, 31.15 x 25.50 mm, 1.60 mm nominal, 1 oz, green mask, white legend, ENIG, vias tented. Route edges flush, do not V-score. Verify any tooling holes and tabs before fabrication. Use removable process rails or panel waste only for any additional holes or fiducials. No extra holes or changes on the product. Keep J1 left edge and SW1 lower edge clear. Confirm fixture clearance for the overhanging switch.
+- Populate Bottom only. The CPL is in board coordinates with origin at the lower left viewed from the top. Confirm bottom U5, pin 1 VEE (14.45,6.30), pin 2 EN (14.45,8.20), pin 3 VIN (16.45,7.25) mm. Verify U1-U4, SW1 and Q1 orientation in preview. L2 is a 27 ohm resistor. The same resistor code is used at R14 with a different land pattern.
+- Leave BT1 and J1 for customer soldering. Do not supply or fit either part. Retain all exposed pads and plated holes. There is no top paste layer. C9 and C14 remain unpopulated. No paste on the test points or on the bottom J1 pads. Keep the centre battery contact clean, bare and free of markings.
+- J1 is intended for a customer-fitted edge SMA with a nominal 1.70 mm slot. Please quote 1.55 to 1.65 mm local finished thickness including finish at that edge if available. Confirm tolerance and any fee. If unsupported, hold for review. If Economic is unavailable, report the reason and quote Standard bottom only separately.

@@ -1,5 +1,7 @@
 # Rev Y4G ｜ GND基準・裏面12測定点
 
+[裏面34点のみ実装する版](bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
+
 **設計確認用、製造保留。** [Y4](../board/)から回路と部品を変えず、同軸外皮のネット名をSHIELDからGNDに統一した。基板寸法は31.15 × 25.50 mm。出力はGNDに対する負パルス。
 
 [回路図](circuit.pdf) ・ [KiCad一式](Y4G-KiCad.zip) ・ [基板表](top.png) ・ [測定点の座標](probes.csv) ・ [検証条件](PLAN.md) ・ [ngspice結果](probe-load.csv)
