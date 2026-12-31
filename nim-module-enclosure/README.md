@@ -1,5 +1,9 @@
 # NIM 1幅モジュールケース
 
+[AI開発者向け再現手順](REPRODUCE.md) ｜ [開発指示](AGENTS.md) ｜ [依存バージョン一覧](requirements-cad.txt)
+
+Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-BとR0のCADを一時フォルダーに再生成して保存版と照合します。
+
 - [R1-B 側面着脱案・方式比較・検証](rev-r1/README.md) ｜ [組立STEP](rev-r1/R1.step) ｜ [断面](rev-r1/sections.svg) ｜ [見積資料](rev-r1/R1_RFQ.zip)
 - [R0 保存版の組立STEP](NIM_1W_R0_assembly.step) ｜ [R0 見積資料](NIM_1W_JLCCNC_RFQ_R0.zip) ｜ 詳細は以下
 

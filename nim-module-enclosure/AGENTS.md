@@ -1,5 +1,9 @@
 # nim-module-enclosure の開発指示
 
+## 最初に再現する
+
+設計変更前に [AI開発者向け再現手順](REPRODUCE.md) を読み、ここで `py -3.13 bootstrap.py` を実行する。構築済みの専用環境では `python reproduce.py` でもよい。R1-BとR0の両方のPASSを確認し、元のコミットと結果を記録する。旧版の生成コードを保存場所で直接実行すると上書きされる。改版は別ディレクトリで行い、再現手順と検査も更新する。
+
 ## GitHubを正本にする
 
 - 正本は [nobukoba/electronics の main ブランチ内の nim-module-enclosure](https://github.com/nobukoba/electronics/tree/main/nim-module-enclosure)。このディレクトリの開発に適用する。

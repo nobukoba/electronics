@@ -1,0 +1,49 @@
+# AI開発者向け再現手順
+
+過去のチャットは不要。最初に [AGENTS.md](AGENTS.md) と [設計判断・判定基準](DESIGN_POLICY.md)、[R1-Bの断面と公差](rev-r1/README.md) を読む。GitHubの main を起点にし、再現対象のコミットを記録する。
+
+## 初回実行
+
+Windows x64、CPython 3.13.17、Git、PyPIへの接続を使用。空の作業場所からPowerShellで以下を実行する。
+
+~~~powershell
+git clone --filter=blob:none --sparse https://github.com/nobukoba/electronics.git
+Set-Location electronics
+git sparse-checkout set nim-module-enclosure
+Set-Location nim-module-enclosure
+git rev-parse HEAD
+py -3.13 bootstrap.py
+git status --short
+~~~
+
+既に取得済みなら対象ディレクトリで最後の3行だけ実行する。特定の版を再現する場合は新規クローン内で対象コミットをチェックアウトする。この手順の追加前の版ではスクリプトも別途必要。
+
+[bootstrap.py](bootstrap.py) は毎回新しい一時フォルダーに仮想環境を作成し、[バージョン固定の依存一覧](requirements-cad.txt) をインストールする。pip check 後に [reproduce.py](reproduce.py) が入力だけをコピーして再生成する。最初に表示された Python のパスと result フォルダーは再利用できる。不要になったら今回作成した nim-dev- で始まる一時フォルダーを削除できる。リポジトリに環境やDLLを追加しない。
+
+同じ環境で再検証するときは表示された実行ファイルで reproduce.py を実行する。出力先は毎回新規。Pythonの最適化オプションはCAD内の検査を無効にするため使用しない。
+
+~~~powershell
+& "<表示されたPythonのパス>" reproduce.py
+~~~
+
+## 成功条件
+
+終了コード0、次の2行、作業ツリーに新しい差分なし。どちらかが欠けたら未完了として原因を記録する。
+
+~~~text
+PASS R1-B: validation, 5 STEP, 3 STL, RFQ ZIP
+PASS R0: validation, 5 STEP, 2 STL
+~~~
+
+- R1-Bは build.py と手動入力の BOM.csv、RFQ.txt、sections.svg から生成。R0は generate_nim.py の後に export_stl.py を実行。R0の旧見積ZIP、HTML、画像の再作成は対象外。
+- 各版の validation.json を数値を含めて比較。R1-Bの基準は4ソリッド、XYZ順34.2 × 245.7 × 221.3 mm、546.0 g。板金全6組、仮基板、背面窓、カバー着脱6位置の干渉値はゼロ。R0は549.0 g。R0の既知の窓裏の重なりは保存版の再現で解消しない。
+- STEPは再読込し、形状の妥当性、各ソリッドの体積（小数3桁）、各ソリッドと各面の面積・重心・外接範囲（小数4桁）を照合する。STLはバイナリ長、三角形数、外接範囲（小数3桁）を検査する。R1のZIPは保存版と再生成版それぞれで内部の9ファイルと対応する外部ファイルを改行差を除き照合。日時を含むSTEPやZIPのバイト一致、完全な形状同一性、製造適合性は保証しない。
+- WindowsでMSVCP140.dllが見つからない場合は、検証用に固定版NumPy付属のDLLを出力先にコピーしてそのプロセスでロードする。環境構築に失敗したらPythonの版、64ビット、配布ホイール、ネットワークを確認。差異が出たら保存版を上書きせず、入力・依存版・生成結果を比較する。
+
+## 設計を続けるとき
+
+1. 上の検証を通し、基準のコミットと結果を記録する。次の課題は曲げ工具と圧入の可否、上下ねじ穴の位置公差、実コネクタとフード、前面操作部の逃げ、背面下部とカバー中央の変形。R1-Bは加工相談用。
+2. R1-Bから派生する場合は新しい版のフォルダーへ build.py と手動入力3点をコピーする。生成コードは自分のあるフォルダーに直接書き出す。新しい版名と出力名、組立名、ZIP収録一覧も更新する。
+3. 座標はmm、前面Y=0、背面方向+Y、上+Z、カバー側+X。外形は W/H/D と FPW/FPH、板厚と内Rは T/R、背面窓中心は CY。受け面は seat、受け端は edge、カバー端は lid、ねじ位置は locks。数値直書きの穴列、タブ、仮PCB箱、着脱経路も連動を確認する。
+4. 新版の生成結果を旧版と比較し、意図した差と理由を記録する。手動入力3点、READMEと設計判断を同期する。新しい基準を確認してから reproduce.py に新版の検査を追加し、旧版も再実行する。保存版に合わせる目的で検査を緩めない。
+5. [運用指示](AGENTS.md) に従いGitHubに反映し、別の作業場所で再現する。実機確認や見積の結果はCAD検証と分けて報告する。
