@@ -2,9 +2,9 @@
 
 [Y1Kの受信端試験](tests/README.md)では、入力に2 pFを加えると、1 m・50 Ωで−10 mVを再通過した。追加容量なしの結果を実機へ適用する前に、0.5 mと1 mで比較する。
 
-**低しきい値での最初の試作にはY1Kを推奨する。** R2とC2だけを変更し、R7は元の22 kΩ。正側の裾を小さくするY1は比較用。2種類のBOMを混ぜない。
+**1 m同軸・−10 mVには[Y1M](match/)を推奨する。** 以下は比較元のY1K。 R2とC2だけを変更し、R7は元の22 kΩ。正側の裾を小さくするY1は比較用。2種類のBOMを混ぜない。
 
-- Y1K（推奨、R7＝22 kΩ）の[製造ZIP](keep-r7/PP417-Y1K-shared-SMA-Standard-DRAFT.zip)、[回路図](keep-r7/circuit-Y1K.pdf)、[KiCad](keep-r7/PP417-Y1K-KiCad.zip)、[BOM](keep-r7/Y1K-BOM.csv)、[ngspice](keep-r7/Y1K.cir)、[波形CSV](../spice/trace22000fine.csv)。
+- Y1K（比較、R7＝22 kΩ）の[製造ZIP](keep-r7/PP417-Y1K-shared-SMA-Standard-DRAFT.zip)、[回路図](keep-r7/circuit-Y1K.pdf)、[KiCad](keep-r7/PP417-Y1K-KiCad.zip)、[BOM](keep-r7/Y1K-BOM.csv)、[ngspice](keep-r7/Y1K.cir)、[波形CSV](../spice/trace22000fine.csv)。
 - Y1Kの2 ps指定で−794.36 mV、半値幅3.464 ns。ピーク後15〜50 nsは+1.57〜+5.12 mV。復帰中の再下降幅は0.72 mV。−5 mV以下の負しきい値の再通過抑制を優先した。正側の裾を小さくする場合はY1を比較する。
 
 試作前の設計案。目標は50 Ωで−800 mV、半値幅3.4 ns。主パルスの後に再び負方向へしきい値を横切る現象を減らす。機構と銅箔はRev Yと共通。電池はCR2032、2.5 V LDO、手動スイッチ、測定点10個、M2皿ねじ4本。

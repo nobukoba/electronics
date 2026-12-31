@@ -3,9 +3,10 @@ import numpy as np,os,csv,subprocess,tempfile,shutil,re
 from concurrent.futures import ThreadPoolExecutor
 here=Path(__file__).resolve().parent
 models=Path(os.environ['X_MODELS'])
-def run(item, *, line=None, netlist=None):
+def run(item, *, line=None, netlist=None, preview=False):
     name,vals=item
     s=(here/'Y.cir').read_text() if netlist is None else netlist
+    if preview:s=s.replace("10p 160n","10p 55n")
     for k,v in vals.items():
         if k=='temp':s=s.replace('temp=25',f'temp={v}');continue
         if k=='dual':
@@ -40,7 +41,7 @@ def run(item, *, line=None, netlist=None):
         raw=np.loadtxt(p/'samples.tsv').T
         t=raw[0];y,i,g,d,ig,ib=raw[1::2]
         t*=1e9
-        if t[-1]<(1499.99 if 'long' in vals else 159.99):print(name,'fail',t[-1]);return
+        if t[-1]<(1499.99 if 'long' in vals else (54.99 if preview else 159.99)):print(name,'fail',t[-1]);return
         a=(y[0]-y)*1000;j=a.argmax();pk=a[j]
         def cross(f,right=False):
             q=a[j:] if right else a[:j+1][::-1]

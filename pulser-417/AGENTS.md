@@ -1,6 +1,6 @@
 # pulser-417 の開発を引き継ぐAIへ
 
-このディレクトリの作業では、直近のユーザー指示を最優先し、日本語で結果と未確認事項を伝える。開始時に [概要](README.md)、対象版のREADME、git statusを確認する。共通SMA・1コイルの現行候補は[Rev Y1](rev-y/timing/README.md)。母体は [Rev Y](rev-y/README.md)。旧版は比較用に残し、別プロジェクトやユーザーの未コミット変更を巻き込まない。
+このディレクトリの作業では、直近のユーザー指示を最優先し、日本語で結果と未確認事項を伝える。開始時に [概要](README.md)、対象版のREADME、git statusを確認する。共通SMA・1コイルの現行候補は[Rev Y1M](rev-y/timing/match/)。design/timing_variant.py --matchで再生成し、1 m・50 Ω・2 pF、−10 mVの再通過と正側の極値を確認する。Y1Kは比較元。母体は [Rev Y](rev-y/README.md)。旧版は比較用に残し、別プロジェクトやユーザーの未コミット変更を巻き込まない。
 
 ## 設計と計測
 

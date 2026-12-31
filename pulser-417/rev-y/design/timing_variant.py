@@ -13,6 +13,21 @@ codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
 if keep:
     del opt['R7'],codes['R7']
     (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
+match='--match' in sys.argv
+if match:
+    assert not keep
+    version='Y1M'
+    dest=root/'timing/match/Y1M'
+    dest.mkdir(parents=True,exist_ok=True)
+    opt=dict(R2='560',C2='10p',R9='20',R6='130',C9='10p',C10='33p')
+    codes=dict(R2='C23204',C2='C1634',R9='C22950',R6='C22796',C9='C1634',C10='C1663')
+    additions={'20':('0603WAF200JT5E','C22950','UNI-ROYAL','R0603'),
+               '130':('0603WAF1300T5E','C22796','UNI-ROYAL','R0603')}
+    source=(root/'timing/keep-r7/Y1K.cir').read_text()
+    for a,b in [('Rev Y1K','Rev Y1M'),('pad9 post 47','pad9 post 20'),('match vp 3900','match vp 130'),('rC9 vp 6.8p','rC9 vp 10p'),('rC10 ac 27p','rC10 ac 33p')]:
+        assert source.count(a)==1
+        source=source.replace(a,b)
+    (dest/'Y1M.cir').write_text(source)
 def readbom(p):
     with p.open(encoding='utf-8-sig') as f:
         return {r:code for mpn,refs,pkg,code in list(csv.reader(f))[1:] for r in refs.split(',')}
@@ -29,6 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
     extra=('0603WAF4702T5E','C25819','UNI-ROYAL','R0603')
     with (work/'design/parts.py').open('a') as f:
         f.write(f"\ncatalog['47k']={extra!r}\n")
+        if match:f.write(f'catalog.update({additions!r})\n')
         f.write(f'\nfor ref,k in {opt!r}.items():parts[ref]=(k,*parts[ref][1:])\n')
     sch=work/'design/schematic.py'
     sch.write_text(sch.read_text().replace('REV Y     |',f'REV {version}    |').replace('(rev "Y")',f'(rev "{version}")'))
@@ -40,6 +56,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree(root/'pcb/PP417.pretty',work/'pcb/PP417.pretty',dirs_exist_ok=True)
     from parts import catalog,value
     catalog["47k"]=extra
+    if match:catalog.update(additions)
     board=(root/'pcb/pulser-417.kicad_pcb').read_text(encoding='utf8')
     for ref,key in opt.items():
         mpn,code,maker,_=catalog[key]
