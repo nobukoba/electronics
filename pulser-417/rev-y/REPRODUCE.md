@@ -1,6 +1,6 @@
 # PP417 Y1G と Y1F を再現する
 
-最新の製造公差試験は[末尾のY1F手順](#y1fと製造公差の再現)を使う。以下のY1Gは変更前の基準。
+[Y2の評価](timing/Y2/) は本ページ末尾。Y1Fの製造公差試験は[末尾のY1F手順](#y1fと製造公差の再現)を使う。以下のY1Gは変更前の基準。
 
 次のAIは [作業ルール](../AGENTS.md) と [設計判断・試験結果](timing/short5/stability/) を読み、まず以下を実行する。対象は共通基板に横付けSMAを1個実装する版。比較元はY1S。解析結果と製造候補の基準は [81c2055](https://github.com/nobukoba/electronics/commit/81c2055c08ff50fb772a80a547a521a0586a66f4)。再現用スクリプトを含む現在のコミットを使い、実行したSHAを残す。
 
@@ -86,3 +86,19 @@ zig cc -O3 -ffast-math -march=native -shared em/seven.c -o seven.dll
 [em/seven.py](em/seven.py) のfabは細線・厚板と太線・薄板の2条件を生成する。公称の0.20 mmと0.16 mmは前節で生成する。[spice/fab.py](spice/fab.py) が各NPZからS行列と受動近似を再抽出する。保存される.incは基板の受動回路だけを含む。メーカーのモデルとコイルのフィット値は外に出さない。
 
 個別再実行では出力が上書きされる。Y1Fの製造候補だけなら `& $py design/timing_variant.py --fab`。保存済みY1Gを残し、R7だけがC23189に変わることを[照合スクリプト](spice/fab_report.py)で検査する。検査の成功は保存値の整合性を示す。しきい値再通過、内部の揺れ、雑音試験はsummary.csvとmesh-noise.csvを読み、発注判断とは分けて扱う。
+
+## Y2 の再現
+
+上記Y1Fの環境、TIの2モデル、68、82 nHと製造公差用の保存データを使用する。村田の同じ配布元から LQW18AN56NG00.s2p を X_MODELS に追加する。使用ファイルのSHA256は BB224C2269A30B8B00413DFE49E160D698F939AFE18D25F0033528DD5FFC7306。提供元モデルとフィット係数はコミットしない。作業コピーで rev-y をカレントにして実行する。生成物は timing/Y2 に上書きする。Python 3.12、NumPy、Pillow、ngspice 41、KiCad 10.0.9 を使用。フォントはArial。
+
+```powershell
+python design/y2.py
+python spice/y2_controls.py
+python spice/y2_validate.py
+python spice/y2_stress.py
+python spice/y2_plot.py
+```
+
+y2_validate は公称、ばらつき、感度を合わせて206行。y2_stress はその行番号を参照するため順序を変えない。Y2.cirは確認用で、上記スクリプトは実行時にコイルをメモリ上で組み込む。直接使う場合は一時フォルダで coil_fit.model(56)[0] を coil56.inc に保存し、TIモデルと .spiceinit を thermal.probe と同様に用意する。設計ファイルをまとめて開く際は pcb/J1.step を同じ作業フォルダにコピーする。ライブラリを含める場合は design/y2.py の一時生成先から取得する。
+
+探索を再実行する場合のみ 33、39、47、62、75 nH も同じ命名規則で用意し、spice/ の y2.py、y2_parts.py、y2_full.py、y2_parallel.py、y2_react.py、y2_search.py、y2_trim.py、y2_finalists.py を実行する。探索の一部は省略容量を0.001 pFで近似しており、判定には使用しない。最終試験はC9とC12の素子と直列寄生を除去する。

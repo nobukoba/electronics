@@ -38,7 +38,8 @@ def probe(job, step=10, circuit=None, quick=False, inspect_edges=False):
             raise RuntimeError((p/'run.log').read_text(errors='ignore')[-800:])
         data = np.loadtxt(p/'samples.tsv').T
     t = data[0]*1e9
-    if t[-1] < (54.99 if quick else 159.99) or not np.isfinite(data).all():
+    stop = float(re.search(r'(?m)^\.tran \S+ ([0-9.]+)n',s)[1])
+    if t[-1] < stop-.01 or not np.isfinite(data).all():
         if step == 1:
             raise RuntimeError((job,t[-1]))
         return probe(job,{10:5,5:2,2:1}[step],circuit,quick,inspect_edges)

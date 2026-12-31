@@ -1,0 +1,22 @@
+Refs,Qty,Value,Manufacturer,MPN,LCSC,JLCPCB
+BT1,1,CR2032 / 3034TR,Keystone,3034TR,C5213768,https://jlcpcb.com/partdetail/C5213768
+"C1,C6",2,1n,YAGEO,CC0603JRNPO9BN102,C106246,https://jlcpcb.com/partdetail/C106246
+C2,1,10p,Samsung,CL10C100JB8NNNC,C1634,https://jlcpcb.com/partdetail/C1634
+"C3,C4,C5,C15",4,100n,YAGEO,CC0603KRX7R9BB104,C14663,https://jlcpcb.com/partdetail/C14663
+C7,1,680p,FH,0603CG681J500NT,C327426,https://jlcpcb.com/partdetail/C327426
+"C8,C13",2,10u,Samsung,CL21A106KAYNNNE,C15850,https://jlcpcb.com/partdetail/C15850
+C10,1,56p,FH,0603CG560J500NT,C1676,https://jlcpcb.com/partdetail/C1676
+L1,1,56nH,Murata,LQW18AN56NG00D,C98079,https://jlcpcb.com/partdetail/C98079
+L2,1,20,UNI-ROYAL,0603WAF200JT5E,C22950,https://jlcpcb.com/partdetail/C22950
+Q1,1,2SC3356,Guangdong Hottech,2SC3356,C193010,https://jlcpcb.com/partdetail/C193010
+"R1,R3,R4,R7",4,100k,UNI-ROYAL,0603WAF1003T5E,C25803,https://jlcpcb.com/partdetail/C25803
+R2,1,330,UNI-ROYAL,0603WAF3300T5E,C23138,https://jlcpcb.com/partdetail/C23138
+R6,1,51,UNI-ROYAL,0603WAF510JT5E,C23197,https://jlcpcb.com/partdetail/C23197
+R9,1,1R5,UNI-ROYAL,0603WAF150KT5E,C22769,https://jlcpcb.com/partdetail/C22769
+R11,1,560,UNI-ROYAL,0603WAF5600T5E,C23204,https://jlcpcb.com/partdetail/C23204
+R12,1,3k9,UNI-ROYAL,0603WAF3901T5E,C23018,https://jlcpcb.com/partdetail/C23018
+R13,1,8R2,UNI-ROYAL,NQ02WGF820KTCE,C2779893,https://jlcpcb.com/partdetail/C2779893
+SW1,1,MSK12C02,SHOU HAN,MSK12C02,C431540,https://jlcpcb.com/partdetail/C431540
+"U1,U2",2,74LVC1G132,Texas Instruments,SN74LVC1G132DBVR,C403723,https://jlcpcb.com/partdetail/C403723
+U3,1,74LVC1G08,Texas Instruments,SN74LVC1G08DCKR,C7832,https://jlcpcb.com/partdetail/C7832
+U4,1,TPS7A0225,Texas Instruments,TPS7A0225PDBVR,C1693617,https://jlcpcb.com/partdetail/C1693617
