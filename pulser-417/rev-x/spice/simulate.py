@@ -8,7 +8,7 @@ def run(item):
     s=(here/'X.cir').read_text()
     for k,v in vals.items():
         if k=='dual':
-            s=s.replace('R_L2 pad5 match 10','L2 pad5 los 27n\nRcoil2 los match 1\nCcoil2 pad5 match .15p\nR10 ac mid 1k\nC14 post vp 10p').replace('match vp 3900','match vp 22000').replace('c12 vp 1p','c12 vp 10p').replace('vp 6.8p','vp 10p')
+            s=s.replace('R_L2 pad5 match 10','L2 pad5 los 27n\nRcoil2 los match 1.0603\nCcoil2 pad5 match .06853p\nR10 ac mid 1k\nC14 post vp 10p').replace('match vp 3900','match vp 22000').replace('c12 vp 1p','c12 vp 10p').replace('vp 6.8p','vp 10p')
             continue
         if k=='long':
             s=s.replace('10p 160n','15p 1500n');continue

@@ -14,8 +14,8 @@ def bundle(base,variant):
         std=variant=='Standard'
         assert len(codes)==(31 if std else 33)
         assert [codes.get(k) for k in ('L1','L2','R9','R6','C9','C12','R10','C14')]==(
-            ['C40536204','C22859','C23182','C23018','C1679','C37117',None,None] if std else
-            ['C40536204','C5469180','C23182','C31850','C1634','C1634','C21190','C1634'])
+            ['C98085','C22859','C23182','C23018','C1679','C37117',None,None] if std else
+            ['C98085','C98072','C23182','C31850','C1634','C1634','C21190','C1634'])
         if not std:
             # Reuse the exact Standard fabrication files, changing only the solder stencil.
             merged=base/(name+'-merged.zip')

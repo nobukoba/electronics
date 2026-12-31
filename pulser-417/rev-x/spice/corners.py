@@ -16,7 +16,7 @@ def cases():
         def t(x,e):return u(x-e,x+e)
         v={k:t(x,x*.01) for k,x in dict(R11=390,R9=47,R_L2=10,R6=3900,R7=22000,R2=1000).items()}
         for k,x,e in [('C10',27,1.35),('C12',1,.25),('C9',6.8,.25),('C2',22,1.1)]:v[k]=str(t(x,e))+'p'
-        v.update(L1=str(t(82,1.64))+'n',C7=str(t(4.7,.47))+'n',Cpar=str(u(.05,.095))+'p',Rloss=u(2,3.8),board=u(.8,1.2))
+        v.update(L1=str(t(82,1.64))+'n',C7=str(t(4.7,.47))+'n',Cpar=str(u(.05,.095))+'p',Rloss=u(1.4,3.8),board=u(.8,1.2))
         for k in ['LC9','LC10','LC12','LC7','Ls','Lpkg','Lu']:
             v[k]=str(u(.35,.85) if k.startswith('LC') or k=='Ls' else u(.5,1.6))+'n'
         if j>=12:v.update(Bf=u(50,300),Tf=str(u(15,35))+'p',Tr=str(u(1,5))+'n',Cje=str(u(1.5,3))+'p',Cjc=str(u(.85,1.9))+'p',Rb=u(6,15),vreg=t(2.5,.0375),Rscope=t(50,1))

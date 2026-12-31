@@ -26,6 +26,7 @@ def fptext(r,lib=False):
         model={
                'SOT23_RF':'Package_TO_SOT_SMD.3dshapes/SOT-23.step',
                'L0603':'Inductor_SMD.3dshapes/L_0603_1608Metric.step',
+               'R0603_RF':'Resistor_SMD.3dshapes/R_0603_1608Metric.step',
                'R0603':'Resistor_SMD.3dshapes/R_0603_1608Metric.step',
                'C0603':'Capacitor_SMD.3dshapes/C_0603_1608Metric.step',
                'C0805':'Capacitor_SMD.3dshapes/C_0805_2012Metric.step',

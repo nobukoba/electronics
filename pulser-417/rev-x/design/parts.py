@@ -13,15 +13,15 @@ catalog={
 'npn':('2SC3356','C193010','Guangdong Hottech','SOT23_RF'),
 '47':('0603WAF470JT5E','C23182','UNI-ROYAL','R0603'),
 '390':('0603WAF3900T5E','C23151','UNI-ROYAL','R0603'),
-'27nH':('0603DC-27NXJRW','C5469180','Coilcraft','L0603'),
+'27nH':('LQW18AN27NJ00D','C98072','Murata','L0603'),
 '1R':('0603WAF100KT5E','C22936','UNI-ROYAL','R0603'),
 '18':('0603WAF180JT5E','C22830','UNI-ROYAL','R0603'),
 '6p8':('0603CG6R8C500NT','C1679','FH','C0603'),
 '5R1':('0603WAF510KT5E','C25197','UNI-ROYAL','R0603'),
 '3k9':('0603WAF3901T5E','C23018','UNI-ROYAL','R0603'),
 '27p':('0603CG270J500NT','C92670','FH','C0603'),
-'82nH':('0603HP-82NXGRW','C40536204','Coilcraft','L0603'),
-'10':('0603WAF100JT5E','C22859','UNI-ROYAL','R0603'),
+'82nH':('LQW18AN82NG00D','C98085','Murata','L0603'),
+'10':('0603WAF100JT5E','C22859','UNI-ROYAL','R0603_RF'),
 '1500':('0603WAF1501T5E','C22843','UNI-ROYAL','R0603'),
 '15':('0603WAF150JT5E','C22810','UNI-ROYAL','R0603'),
 '22':('0603WAF220JT5E','C23345','UNI-ROYAL','R0603'),
@@ -116,6 +116,9 @@ def padlist(fp):
     if fp=='BWSMA_KE_P001':return []
     if fp=='J1_EDGE_EPL':
         return [(x,y,1.6,1.6,'F',False) for x,y in [(-2.54,2.54),(-2.54,-2.54),(2.54,-2.54),(2.54,2.54),(0,0)]]
+    # Murata JELF243A-0024Y-01 sec 11.1: gap .70, overall 2.00, width .90 mm
+    if fp in ('R0603_RF','L0603'):
+        return [(x,0,.65,.90,'B',True) for x in (-.675,.675)]
     a,w,h=(1,1,1.35) if fp=='C0805' else (.85,.9,.95)
     return [(x,0,w,h,'B',True) for x in (-a,a)]
 

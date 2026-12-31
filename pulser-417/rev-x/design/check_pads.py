@@ -27,5 +27,5 @@ for k in ['shared-SMA','shared-LEMO','SMA-only']:
         if typ=='BOM':
             assert 'TPS7A0225PDBVR,U4,SOT23_5,C1693617' in data
             codes={r:row['LCSC Part #'] for row in csv.DictReader(data.splitlines()) for r in row['Designator'].split(',')}
-            assert dict(L2='C22859',R6='C23018',L1='C40536204',C9='C1679',C10='C92670',R9='C23182',Q1='C193010',U3='C7832',R11='C23151',C12='C37117',C13='C15850',C8='C15850').items() <= codes.items()
+            assert dict(L2='C22859',R6='C23018',L1='C98085',C9='C1679',C10='C92670',R9='C23182',Q1='C193010',U3='C7832',R11='C23151',C12='C37117',C13='C15850',C8='C15850').items() <= codes.items()
     print(k,'10 pads verified, LDO fitted')

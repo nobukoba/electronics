@@ -12,7 +12,7 @@ def dual():
             d['L2']=str(rng.uniform(25.65,28.35))+'n'
             d['R10']=rng.uniform(990,1010)
             d['Rcoil2']=rng.uniform(.4,1.8)
-            d['Ccoil2']=str(rng.uniform(.1,.22))+'p'
+            d['Ccoil2']=str(rng.uniform(.045,.09))+'p'
         yield name,d
 
 if __name__=='__main__':

@@ -23,25 +23,27 @@ Rev Wのオープンドレイン直駆動を分離。U3 [SN74LVC1G08DCKR](https:
 
 |指標|[Standard](spice/corners.csv)|[Dual](spice/dual.csv)|
 |---|---:|---:|
-|公称波高 / 半値幅（2 ps刻み指定）|−803.4 mV / 3.434 ns|−819.1 mV / 3.458 ns|
-|公称の逆振れ / Q1電流ピーク|10.35 mV / 17.29 mA|3.57 mV / 25.92 mA|
-|ランダム36条件の波高|−818.7 ～ −775.6 mV|−834.5 ～ −781.7 mV|
-|同 半値幅|3.340 ～ 3.554 ns|3.367 ～ 3.577 ns|
-|同 逆振れ最大|21.08 mV|5.94 mV|
-|別枠の低速Q1仮定での逆振れ|33.30 mV|7.74 mV|
+|公称波高 / 半値幅（2 ps刻み指定）|−806.5 mV / 3.427 ns|−820.3 mV / 3.457 ns|
+|公称の逆振れ / Q1電流ピーク|10.18 mV / 17.35 mA|2.73 mV / 25.90 mA|
+|ランダム36条件の波高|−820.6 ～ −776.6 mV|−835.4 ～ −781.5 mV|
+|同 半値幅|3.335 ～ 3.554 ns|3.374 ～ 3.574 ns|
+|同 逆振れ最大|21.53 mV|4.56 mV|
+|別枠の低速Q1仮定での逆振れ|33.16 mV|7.77 mV|
 
-各46条件。CSVのpeak_mVは絶対値、reverse_mVは主ピークまでの負方向の進行が一時的に戻った最大幅、positive_mVは全区間の正側最大。標準のピーク後残留は100 nsで+4.83 mV、500 nsで+2.62 mV、1 µsで+1.20 mV。標準では逆振れ10 mV以下を保証できない。
+各46条件。CSVのpeak_mVは絶対値、reverse_mVは主ピークまでの負方向の進行が一時的に戻った最大幅、positive_mVは全区間の正側最大。標準のピーク後残留は100 nsで+4.82 mV、500 nsで+2.62 mV、1 µsで+1.20 mV。標準では逆振れ10 mV以下を保証できない。
 
 - 固定10条件は公称、時間刻み変更、Q1低速・高速、寄生小・大、48 / 52 Ω、電源上下。ランダム先頭12点は抵抗±1%、C10±5%、L1±2%、基板容量±20%、ESL、コイル損失等。残り24点はさらにQ1の電流増幅率50～300、接合容量・遷移時間、電源±1.5%、終端49～51 Ωを変動。[標準条件](spice/corners.py)と[Dual差分](spice/dual.py)に範囲を記載。歩留まりや全組合せの保証値ではない。
 - Q1のコレクタ電流絶対最大100 mAに対し公称17.3 mA。ただしQ1は仮定したGummel–Poonモデル。低電圧飽和時の蓄積電荷と接合容量は要実測。公称計算でコレクタがVEEを約94 mV下回る。Dualではコイル間結合を無視しC14は理想化した。
-- R11は公称最大6.58 mA、標準ランダム最大7.11 mA。[TI仕様](https://www.ti.com/lit/gpn/sn74lvc1g08)の2.3 V時の出力電流条件8 mAと比較した。R11手前の配線等の充放電を含むU3端子電流は公称29.39 mA、8 mA超の合計は約111 ps、標準ランダム最大35.89 mA。直流の定格だけで過渡動作の余裕は判定できない。試作時はU3出力のオーバーシュートと電源変動も確認する。
+- R11は公称最大6.57 mA、標準ランダム最大7.10 mA。[TI仕様](https://www.ti.com/lit/gpn/sn74lvc1g08)の2.3 V時の出力電流条件8 mAと比較した。R11手前の配線等の充放電を含むU3端子電流は公称29.40 mA、8 mA超の合計は約111 ps、標準ランダム最大35.95 mA。直流の定格だけで過渡動作の余裕は判定できない。試作時はU3出力のオーバーシュートと電源変動も確認する。
 - [基板容量](em/jlc-matrix.csv)はGerberからの静電界近似。出力部は[断面解析](em/shared.csv)から48.61 Ω、23.74 psの線路を使用。コネクタは集中定数近似。3D全波解析、温度全域、LEMO固有の反射は未検証。LDOは簡易モデル、発振入力は強制エッジであり起動・繰返し・電池寿命は対象外。
 
 ## 試作前チェック
 
 KiCadの共通版・SMA専用版でERC、DRC、未配線、回路図との整合性を確認。各構成の[製造セット](packages/)ごとにGerber、BOM、CPLを揃える。Dualはペースト開口が違う。J1は片方のみ。SMA専用版にはLEMOを実装できない。[SMAケース](compact/sma-case.zip)と[LEMOケース](compact/lemo-case.zip)は標準構成用。SMAの[ナット隙間](compact/nut-check.csv)とLEMOの[部品隙間](compact/lemo-gaps.csv)は公称モデルでの確認。Dualは再確認が必要。
 
-[JLC取得時の表示](assembly/availability.csv)でQ1 51,226、U3 92,819、[L1](https://jlcpcb.com/partdetail/C40536204)は16、LEMOは0。予約なし。両面Standard PCBAで[実装指示](jlcpcba/assembly-notes.txt)に従い、U3・Q1の裏面回転、J1後付け手はんだ、共通ランドの吸い込み、板厚、面付けと部品引当をJLCに確認してから発注する。
+**[調達メモと代替候補](assembly/sourcing.md)**　L1、DualのL2とも村田LQW18ANに変更。パッド外幅を2.00 mmに縮小。旧Gerberとは混用しない。
+
+[JLC取得時の表示](assembly/availability.csv)でQ1 51,226、U3 92,819、[L1](https://jlcpcb.com/partdetail/C98085)は25,532、[Dual用L2](https://jlcpcb.com/partdetail/C98072)は8,485、LEMOは0。予約なし。両面Standard PCBAで[実装指示](jlcpcba/assembly-notes.txt)に従い、U3・Q1の裏面回転、J1後付け手はんだ、共通ランドの吸い込み、板厚、面付けと部品引当をJLCに確認してから発注する。
 
 電池を入れたらTP3/TP10（SHIELD）を基準にTP2が約−2.5 Vか確認。**同軸接続中に接地クリップをTP2へつながない。** TP6→TP7→TP8→TP9の順に低容量プローブで追う。最終波形はプローブを外し同軸と50 Ω終端で記録する。
 
@@ -54,6 +56,7 @@ python spice/opt.py
 python spice/corners.py
 python spice/dual.py
 python spice/audit.py
+python spice/alternates.py
 python spice/plot.py
 ```
 
