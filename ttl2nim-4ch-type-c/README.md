@@ -1,8 +1,10 @@
 # TTL2NIM 4ch ｜ 3.3 V LVCMOS → Fast NIM
 
-USB-C給電の4チャンネル変換器。連続した論理レベルと高速トリガーの両方を扱う。**試作候補は基板 Rev MG とケース MG57**。実測・発注前。ここでは設計判断、図面、検査結果を共有する。
+**[Rev MGP 電源改版・基板・専用BOMとCPL・突入電流解析](rev-m/MGP/)** ｜ 以下のMG組立図・解析と旧実装表は改版前の資料。
 
-[MG57の補強と検査](rev-m/case/MG57/) ・ [MG56の電気・機械レビュー](rev-m/MG56-review/README.md) ・ [3Dビューア](rev-m/case/MG57/MG57.html) ・ [組立STEP一式](rev-m/case/MG57/MG57-STEP.zip) ・ [断面図](rev-m/case/MG57/MG57-section.pdf) ・ [基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
+USB-C給電の4チャンネル変換器。連続した論理レベルと高速トリガーの両方を扱う。**試作候補は基板 Rev MGP とケース MG57**。実測・発注前。ここでは設計判断、図面、検査結果を共有する。
+
+[MG57の補強と検査](rev-m/case/MG57/) ・ [MG56の電気・機械レビュー](rev-m/MG56-review/README.md) ・ [3Dビューア](rev-m/case/MG57/MG57.html) ・ [組立STEP一式](rev-m/case/MG57/MG57-STEP.zip) ・ [断面図](rev-m/case/MG57/MG57-section.pdf) ・ [旧MG基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
 
 ## [Rev M 系の設計資料](rev-m/)
 

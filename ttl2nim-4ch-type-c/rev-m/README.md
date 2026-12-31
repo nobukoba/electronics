@@ -1,5 +1,7 @@
 # Rev M ｜ 設計資料
 
+**[Rev MGP 電源改版・基板・専用BOMとCPL・突入電流解析](MGP/)** ｜ 以下のMG組立図・解析と旧実装表は改版前の資料。
+
 [MG56の検査結果](MG56-review/) ・ [MG57の組立図・分解ビューア・STEP・STL](case/MG57/) ｜ 旧版M54Fは比較用。
 
 **[Rev MG 基板と3.3 V LVCMOSの接続](pcb/ground.md)** ｜ LEMO間のGNDを強化した試作候補。
