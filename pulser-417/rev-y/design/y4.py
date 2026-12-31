@@ -83,8 +83,8 @@ silk('11 VIN  B BASE',8.9,2.85)"""),
         sch=work/'design/schematic.py'
         src=sch.read_text(encoding='utf8')
         layout=(root/'design/y4g_layout.inc').read_text(encoding='utf8')
-        src=src[:src.index('def place(')]+layout+src[src.index("lib='"):].replace('(paper "A4")','(paper "A3")')
-        src=src.replace('font(1.12,hide)','font(1.53,hide)').replace('size 1.06 1.06','size 1.35 1.35').replace('stroke(width 0)(type default)','stroke(width .35)(type default)').replace('font(1.02)','font(1.16)')
+        src=src[:src.index('def place(')]+layout+src[src.index("lib='"):]
+        src=src.replace('font(1.12,hide)','font(1.25,hide)').replace('size 1.06 1.06','size 1.1 1.1').replace('stroke(width 0)(type default)','stroke(width .26)(type default)')
         sch.write_text(src,encoding='utf8')
     def run(*args):
         try:subprocess.run(args,cwd=work,check=True)
