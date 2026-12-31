@@ -1,8 +1,10 @@
 # 携帯型パルサー 417
 
-CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。**最新試作は [Rev X](rev-x/)。** 高周波NPNで出力を駆動し、標準版と2コイル版を各46条件で比較。実装前の確認事項はRev Xを参照。
+CR2032駆動、50 Ω終端で−800 mVを目標とした試作設計。実測前。**最新試作は [Rev Y](rev-y/)。** [3D組立図](rev-y/compact/assembly.jpg)と[計算波形](rev-y/spice/rev-y.png)を参照。
 
-前版 [Rev W](rev-w/) は比較用に保存。 コイル1個、共通基板＋SMA。2コイルへの組み替えにも対応。
+[Rev X](rev-x/) は前版。 高周波NPNで出力を駆動し、標準版と2コイル版を各46条件で比較。実装前の確認事項はRev Xを参照。
+
+[Rev W](rev-w/) は比較用に保存。 コイル1個、共通基板＋SMA。2コイルへの組み替えにも対応。
 
 [旧Rev W製造セット](rev-w/packages/PP417-W-shared-SMA-Standard-DRAFT.zip) ｜ [公差と長時間波形](rev-w/spice/) ｜ [実装選択](rev-w/packages/)
 
