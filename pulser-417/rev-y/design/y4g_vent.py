@@ -31,11 +31,11 @@ def generate(vent,legacy=False):
     subprocess.run([sys.executable,'-c',"from build import make; make('sma')"],cwd=p.parent,check=True)
 
 def close_fit(s):
-    # SMA envelope y=11.45..17.95, z=2.33..8.83. Gaps 0.40 all round.
+    # SMA envelope y=11.45..17.95, z=2.33..8.83. Gaps 0.30 all round.
     changes=[
-        ('bottom=1.65','bottom=1.93'),
-        ('-1,10.4,bottom,4,8.6','-1,11.05,bottom,4,7.30'),
-        ('0,10.7,9.45,1.1,8,H-9.4','0,11.35,9.23,1.1,6.70,H-9.18'),
+        ('bottom=1.65','bottom=2.03'),
+        ('-1,10.4,bottom,4,8.6','-1,11.15,bottom,4,7.10'),
+        ('0,10.7,9.45,1.1,8,H-9.4','0,11.45,9.13,1.1,6.50,H-9.08'),
         ('top=length+(.60','top=length+(1.55'),
         ('seat=2.50','seat=2.65'),
         ('assert 0 < tip < seat-1.6 and zb-seat>=1','assert tip>0 and seat-tip>=1.1-1e-6 and zb-seat>=.85-1e-6'),

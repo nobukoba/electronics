@@ -15,7 +15,7 @@ def test(case,h):
     gmsh.clear()
     o=gmsh.model.occ
     solid=o.importShapes(str(src/('base-sma.step' if isbase else 'lid-sma.step')))
-    box=o.addBox(-.1,11.1,9,1.4,7.2,3) if lip else o.addBox(x-3.5,y-3.5,-.1,7,7,13)
+    box=o.addBox(-.1,11.2,9,1.4,7.0,3) if lip else o.addBox(x-3.5,y-3.5,-.1,7,7,13)
     o.intersect(solid,[(3,box)])
     o.synchronize()
     gmsh.option.setNumber('Mesh.MeshSizeMax',h)
