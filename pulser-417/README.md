@@ -1,5 +1,7 @@
 # 携帯型パルサー 417
 
+[最新のY2追加検証](rev-y/timing/Y2/audit/)　製造保留。Y2電磁界の格子によって再通過判定が変化。旧版の結果を製造判断に使わない。
+
 [Rev Y2 の評価と判定](rev-y/timing/Y2/)　1 m公称は−799.2 mV、裾1.56 mV。長尺の反射と雑音による再通過が残るため製造保留。基板と部品表をY1Fと混ぜない。
 
 [Rev Y1Fの試作データとPCB製造公差試験](rev-y/timing/short5/stability/fab/) ・ [低温での反射波形](rev-y/timing/short5/stability/fab/cold.png)

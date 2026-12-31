@@ -41,6 +41,11 @@ track('MATCH',(7.7,12.4),(7.37,11.25),w=.32)
          ('L2 = 10 ohm. Omit C14 and R10.','L2 = 20 ohm. DNP C9, C12, C14, R10.'),
          ('3.5 ns','4.0 ns'))
     def run(*args):subprocess.run(args,cwd=work,check=True)
-    for script in ['board','schematic','verify']:run(sys.executable,'design/'+script+'.py')
+    for script in ['board','schematic']:run(sys.executable,'design/'+script+'.py')
+    run(os.getenv('KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones','--save-board','--exit-code-violations','-o','zones.rpt','pcb/pulser-417.kicad_pcb')
+    assert '(filled_polygon' in (work/'pcb/pulser-417.kicad_pcb').read_text(encoding='utf8')
+    run(sys.executable,'design/verify.py')
+    if os.getenv('Y2_WORK'):
+        shutil.copytree(work,os.environ['Y2_WORK'],dirs_exist_ok=True)
     for src in ['docs/circuit.pdf','docs/bottom.png','pcb/pulser-417.kicad_pcb','schematics/pulser-417.kicad_sch','pcb/pulser-417.kicad_pro','assembly/parts-Y.csv']:
         shutil.copy(work/src,dest/Path(src).name.replace('parts-Y','parts-Y2-DNP-J1'))
