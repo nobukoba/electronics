@@ -2,6 +2,7 @@
 from math import pi, log10, isclose
 from pathlib import Path
 import csv
+limit_vpp = 0.005
 V, load, bleed = 1500, 1e-3, 150e6
 current = load + V / bleed
 assert isclose(current, 1.01e-3)
@@ -13,7 +14,7 @@ for n in (2, 3, 4):
             step = current / (f*c*1e-9)
             pp = step*n*(n+1)/2
             sag = step*n*(4*n*n+3*n-1)/6
-            rows.append([n,f,c,V/(2*n),pp,sag,20*log10(pp/.010)])
+            rows.append([n,f,c,V/(2*n),pp,sag,20*log10(pp/limit_vpp)])
 assert len(rows)==18 and isclose(rows[10][4],1.2893617021276595)
 with Path(__file__).with_name("cw.csv").open("w",newline="") as fp:
     w = csv.writer(fp,lineterminator="\n")
