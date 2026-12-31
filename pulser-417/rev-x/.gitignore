@@ -9,3 +9,9 @@ spice/save*.csv
 !spice/saveX390.csv
 !spice/saveDual.csv
 spice/audit.txt
+
+# Vendor models stay local
+SN74LVC1G*.cir
+SSM3K35AMFV.*
+scem*.zip
+SCEM*.zip
