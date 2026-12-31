@@ -1,6 +1,10 @@
 # NIM 1幅モジュールケース
 
-**[最新 R1-C｜前面支持タブの分割・上下各27穴](rev-r1c/README.md)** ｜ [A3全6枚](rev-r1c/drawings/NIM_R1C_A3.pdf) ｜ [前面取付断面](rev-r1c/drawings/05_front_joint.svg) ｜ [金具付STEP](rev-r1c/R1C_fit.step) ｜ [板金見積ZIP](rev-r1c/R1C_RFQ.zip)
+**[最新 R1-D｜前面パネル裏とケース前端を密着](rev-r1d/README.md)** ｜ [固定部断面](rev-r1d/drawings/05_front_joint.svg) ｜ [A3全6枚](rev-r1d/drawings/NIM_R1D_A3.pdf) ｜ [金具付STEP](rev-r1d/R1D_fit.step)
+
+前後の公称隙間は0 mm。NIM前面の張り出しを維持。板金と別に取付ブロック2個が必要。実機の隙間と製造可否は未確認。
+
+**[R1-C｜前面支持タブの分割・上下各27穴](rev-r1c/README.md)** ｜ [A3全6枚](rev-r1c/drawings/NIM_R1C_A3.pdf) ｜ [前面取付断面](rev-r1c/drawings/05_front_joint.svg) ｜ [金具付STEP](rev-r1c/R1C_fit.step) ｜ [板金見積ZIP](rev-r1c/R1C_RFQ.zip)
 
 前面裏の空きは高さ128 mm。仮PCBとの距離は前面裏から15 mm。実部品の奥行と配線を要確認。金具は仮寸法で、製造承認前。
 
@@ -8,7 +12,7 @@
 
 [AI開発者向け再現手順](REPRODUCE.md) ｜ [開発指示](AGENTS.md) ｜ [依存バージョン一覧](requirements-cad.txt)
 
-Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
+Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 bootstrap.py` を実行すると、専用環境を作成し、R1-D、R1-C、R1-B、R0のCADを一時フォルダーに再生成して保存版と照合します。
 
 - [R1-B 側面着脱案・方式比較・検証](rev-r1/README.md) ｜ [組立STEP](rev-r1/R1.step) ｜ [断面](rev-r1/sections.svg) ｜ [見積資料](rev-r1/R1_RFQ.zip)
 - [R0 保存版の組立STEP](NIM_1W_R0_assembly.step) ｜ [R0 見積資料](NIM_1W_JLCCNC_RFQ_R0.zip) ｜ 詳細は以下
@@ -17,10 +21,11 @@ Windows x64 の Python 3.13 環境でこのフォルダーから `py -3.13 boots
 
 ## CAD作成ソフトとバージョン
 
-R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
+R1-Dの図面は [draw.py](rev-r1d/draw.py)、R1-Cの図面は [draw.py](rev-r1c/draw.py)、R1-Bの図面は [draw.py](rev-r1/draw.py) で生成。ReportLab 5.2.0、pypdf 7.4.2を使用。
 
 | 設計版 | Python | CadQuery | STEP出力 | 生成スクリプトの版（Git） |
 |---|---|---|---|---|
+| R1-D | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1d/build.py) ファイルID 771fd5a |
 | R1-C | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1c/build.py) ファイルID 1f2320d |
 | R1-B | 3.13.17 | 2.7.0 | Open CASCADE 7.8 | [build.py](rev-r1/build.py) `2de0b97` |
 | R0 | 3（詳細版不明） | 2.7.0 | Open CASCADE 7.8 | [generate_nim.py](generate_nim.py) `b29ca38`、[export_stl.py](export_stl.py) `757ba7b` |

@@ -1,0 +1,16 @@
+NIM 1W R1-D | feasibility and quotation ONLY | mm
+Quote 1 and 10 sets separately. Use sheet parts 01-04 once each. R1D.step is a reference.
+No release for production. Keep the outer dimensions, vent pattern and rear interface.
+01 and 02 front edges must seat on the rear face of 03 (Y=3) with zero nominal gap.
+No front tabs. Square and deburr the edges. Check edge bow, flatness, coating and
+assembled flush fit without forcing. Report achievable maximum gap before production.
+Locate holes from the front contact plane. Confirm fixture or matched drilling for
+all countersinks, including the four new side screws in 01. Do not alter holes silently.
+Verify inside bend radius 1.5, springback, reliefs, tool access, 27 slots per face,
+2.5 minimum web, 3.45 clearance to bend tangent. Confirm 10 M3 nut pilots and insertion.
+Check 90 degree OD5.8 / ID3.3 countersinks and 0.25 residual in thin sheet.
+Quote finish, setup, hardware, shipping and tax separately.
+05 bars (2 per unit) are separate CNC parts excluded from the sheet ZIP.
+Use sheet 6 and 05_bar.step for a separate quote. Four M3x0.5 tapped through holes
+per bar. CAD clearance cylinders OD3.1 are thread envelopes only, NOT drill sizes.
+R1D_fit.step is reference only. Hardware is provisional.

@@ -85,8 +85,8 @@ def rebuild(work, revision, source, scripts, inputs, steps, stls):
         require(mesh(source / name) == mesh(out / name), f"STL count or bounds differ: {name}")
     if inputs:
         for folder in (source, out):
-            archive_name = 'R1C_RFQ.zip' if revision == 'R1-C' else 'R1_RFQ.zip'
-            quoted = [name for name in steps if name != 'R1C_fit.step']
+            archive_name = {'R1-B':'R1_RFQ.zip','R1-C':'R1C_RFQ.zip','R1-D':'R1D_RFQ.zip'}[revision]
+            quoted = [name for name in steps if not name.endswith('_fit.step') and name != '05_bar.step']
             check_zip(folder, quoted + inputs + [report], archive_name)
     print(f"PASS {revision}: validation, {len(steps)} STEP, {len(stls)} STL"
           + (", RFQ ZIP" if inputs else ""), flush=True)
@@ -102,6 +102,10 @@ if __name__ == "__main__":
         work.mkdir(parents=True, exist_ok=False)
     print(f"Output: {work}", flush=True)
     runtime = windows_runtime(work)
+    rebuild(work, "R1-D", ROOT / "rev-r1d", ["build.py"],
+            ["RFQ.txt", "BOM.csv"],
+            ["01_frame.step", "02_cover.step", "03_front.step", "04_rear.step", "05_bar.step",
+             "R1D.step", "R1D_fit.step"], ["assembled.stl", "insertion.stl", "exploded.stl"])
     rebuild(work, "R1-C", ROOT / "rev-r1c", ["build.py"],
             ["RFQ.txt", "BOM.csv"],
             ["01_frame.step", "02_cover.step", "03_front.step", "04_rear.step", "R1C.step", "R1C_fit.step"],
@@ -117,7 +121,7 @@ if __name__ == "__main__":
 
     # Check the released CAD inputs before comparing the separate drawing set.
     import subprocess
-    for revision, count in [('rev-r1c', 6), ('rev-r1', 5)]:
+    for revision, count in [('rev-r1d', 6), ('rev-r1c', 6), ('rev-r1', 5)]:
         drawings = work / (revision + '-drawings')
         subprocess.run([sys.executable, ROOT/revision/'draw.py', '--out', drawings], check=True)
         require(len(list(drawings.glob('*.svg'))) == count, 'SVG count')
