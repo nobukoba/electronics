@@ -1,0 +1,2 @@
+case,dial,load_ohm,Cx_F,Cfilter_F,maxstep_s,reltol,meter_ohm,points,hv_V,peak_V,mon_V,drive_Vpk,raw_mVpp,mid_mVpp,hv100us_mVpp,hv2ms_mVpp,source_W,peak_A
+open,1,1t,0.001p,6.8n,100n,1e-4,10meg,2003637,1547.4163571,1571.6648606,1.5474886,98.6929648,103.123508,87.764374,87.7538893,1757.4827431,0.0001551,0.0978422

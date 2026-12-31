@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100"><rect width="1600" height="1100" fill="#f5f8fa"/>
+<rect x="0" y="0" width="1600" height="78" rx="6" fill="#16324b"/>
+<text x="40" y="49" fill="white" text-anchor="start" font-size="27" font-weight="600" font-family="Arial,sans-serif">HV 01    /    USB PD · SINE BRIDGE · INDEPENDENT TRIP</text>
+<text x="1550" y="48" fill="#ffda92" text-anchor="end" font-size="18" font-weight="600" font-family="Arial,sans-serif">REV E2   /   DESIGN STUDY</text>
+<text x="42" y="116" fill="#006f65" text-anchor="start" font-size="20" font-weight="600" font-family="Arial,sans-serif">01    USB-C POWER PATH    /    PD SINK</text>
+<rect x="42" y="150" width="146" height="68" rx="6" fill="#dceeea"/>
+<text x="115.0" y="176" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">J1</text>
+<text x="115.0" y="200" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">USB-C</text>
+<path d="M188 169H815" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="323" y="156" fill="#16324b" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">VBUS   /   5 → 15 V</text>
+<path d="M188 201H220V255H300" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="250" y="241" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">CC1 / 2</text>
+<rect x="300" y="220" width="225" height="68" rx="6" fill="#dceeea"/>
+<text x="412.5" y="246" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">U1  STUSB4500</text>
+<text x="412.5" y="270" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">PDO2  15 V  /  1.5 A</text>
+<path d="M400 169V220" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="400" cy="169" r="4" fill="#16324b"/>
+<path d="M525 255H580V211H815" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="698" y="201" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">POWER_OK2 → EN gate</text>
+<rect x="815" y="143" width="245" height="94" rx="6" fill="#dceeea"/>
+<text x="937.5" y="169" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">U2  TPS259470L</text>
+<text x="937.5" y="193" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">UV / OV    •    reverse block</text>
+<path d="M1060 169H1520" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1450" y="156" fill="#a54021" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">VPA  +15 V</text>
+<circle cx="1160" cy="169" r="4" fill="#16324b"/>
+<path d="M1160 169v25v14m-16 0h32m0 10h-32m16 0v14v20" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M1160 252v10m-14 0h28m-23 6h18m-13 6h8" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1182" y="219" fill="#006f65" text-anchor="start" font-size="15" font-weight="600" font-family="Arial,sans-serif">220 µF</text>
+<circle cx="1340" cy="169" r="4" fill="#16324b"/>
+<path d="M1340 169v25m-8 0h16v38h-16v-38m8 38v20" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M1340 252v10m-14 0h28m-23 6h18m-13 6h8" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1362" y="219" fill="#006f65" text-anchor="start" font-size="15" font-weight="600" font-family="Arial,sans-serif">4.7k</text>
+<text x="925" y="264" fill="#16324b" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">ILM  2.80k     •     dVdt  2 nF</text>
+<text x="925" y="289" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">EN  102k / 10k     •     OV  127k / 10k</text>
+<path d="M42 318H1558" stroke="#bbced5" fill="none" stroke-width="2.1"/>
+<text x="42" y="355" fill="#006f65" text-anchor="start" font-size="20" font-weight="600" font-family="Arial,sans-serif">02    DIFFERENTIAL DRIVE    /    100 kHz  /  BTL</text>
+<rect x="40" y="486" width="190" height="68" rx="6" fill="#dceeea"/>
+<text x="135.0" y="512" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">U3  AD835</text>
+<text x="135.0" y="536" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">100 kHz × PI</text>
+<path d="M230 520H243m0 -13v26m8 0v-26m0 13H268V490m0 -18V426H355M268 490a9 9 0 0 0 0 -18M268 520V598H242V628H250" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="268" cy="520" r="4" fill="#16324b"/>
+<path d="M250 628h23.0m0 -8h50v16h-50v-16m50 8h23.0" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="298.0" y="612" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif"></text>
+<text x="302" y="658" fill="#006f65" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">10k</text>
+<path d="M355 600H324" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="304" y="605" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">VM</text>
+<path d="M315 454H303" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="315" cy="454" r="4" fill="#16324b"/>
+<path d="M303 454H288V481H282" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M137 481h47.5m0 -8h50v16h-50v-16m50 8h47.5" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="209.5" y="465" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">10k</text>
+<text x="118" y="486" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">VM</text>
+<path d="M268 426V395" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="268" cy="426" r="4" fill="#16324b"/>
+<path d="M167 395h25.5m0 -8h50v16h-50v-16m50 8h25.5" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="217.5" y="379" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">47k</text>
+<text x="144" y="400" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">VM</text>
+<text x="244" y="561" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">1 µF</text>
+<path d="M355 392v96l105 -48Z" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="372" y="431" fill="#16324b" text-anchor="middle" font-size="20" font-weight="600" font-family="Arial,sans-serif">+</text>
+<text x="373" y="459" fill="#16324b" text-anchor="middle" font-size="20" font-weight="600" font-family="Arial,sans-serif">−</text>
+<text x="405" y="445" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">U4</text>
+<text x="488" y="423" fill="#006f65" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">+6.25</text>
+<path d="M460 440H545" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M545 440h45.0m0 -8h50v16h-50v-16m50 8h45.0" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="615.0" y="424" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">0.47 Ω</text>
+<path d="M355 566v96l105 -48Z" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="372" y="633" fill="#16324b" text-anchor="middle" font-size="20" font-weight="600" font-family="Arial,sans-serif">−</text>
+<text x="373" y="605" fill="#16324b" text-anchor="middle" font-size="20" font-weight="600" font-family="Arial,sans-serif">+</text>
+<text x="405" y="619" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">U5</text>
+<text x="488" y="597" fill="#006f65" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">−6.25</text>
+<path d="M460 614H545" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M545 614h45.0m0 -8h50v16h-50v-16m50 8h45.0" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="615.0" y="598" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">0.47 Ω</text>
+<path d="M355 454H315V504M505 504V440" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="505" cy="440" r="4" fill="#16324b"/>
+<path d="M315 504h70.0m0 -8h50v16h-50v-16m50 8h70.0" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="410.0" y="488" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">52.5k</text>
+<path d="M346 628V675M505 675V614" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="505" cy="614" r="4" fill="#16324b"/>
+<circle cx="346" cy="628" r="4" fill="#16324b"/>
+<path d="M346 675h54.5m0 -8h50v16h-50v-16m50 8h54.5" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="425.5" y="659" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif"></text>
+<text x="548" y="680" fill="#006f65" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">62.5k</text>
+<text x="420" y="704" fill="#16324b" text-anchor="middle" font-size="17" font-weight="600" font-family="Arial,sans-serif">OPA564 × 2     /     ISET 15k each</text>
+<path d="M685 440H735m0 -18v36m12 0v-36m0 18H845V462" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="739" y="408" fill="#006f65" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">10 µF DC block</text>
+<path d="M685 614H845V592" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M845 462a13 13 0 0 1 0 26a13 13 0 0 1 0 26a13 13 0 0 1 0 26a13 13 0 0 1 0 26a13 13 0 0 1 0 26" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="845" cy="453" r="4" fill="#16324b"/>
+<path d="M942 462a13 13 0 0 0 0 26a13 13 0 0 0 0 26a13 13 0 0 0 0 26a13 13 0 0 0 0 26a13 13 0 0 0 0 26" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="942" cy="453" r="4" fill="#16324b"/>
+<path d="M888 455V599M899 455V599M942 462V440H1110M942 592V614" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M942 614v10m-14 0h28m-23 6h18m-13 6h8" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="895" y="408" fill="#16324b" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">T1    14 : 420</text>
+<text x="895" y="679" fill="#16324b" text-anchor="middle" font-size="17" font-weight="600" font-family="Arial,sans-serif">E20/10/6    •    N87</text>
+<rect x="1110" y="406" width="175" height="68" rx="6" fill="#dceeea"/>
+<text x="1197.5" y="432" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">D1–D6</text>
+<text x="1197.5" y="456" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">CW  × 3</text>
+<path d="M1285 440H1320" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<rect x="1320" y="406" width="142" height="68" rx="6" fill="#dceeea"/>
+<text x="1391.0" y="432" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">R7 / R8</text>
+<text x="1391.0" y="456" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">2 × RC</text>
+<path d="M1462 440H1550" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1511" y="419" fill="#a54021" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">HV OUT</text>
+<path d="M1510 440V550H1370" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="1510" cy="440" r="4" fill="#16324b"/>
+<rect x="1145" y="516" width="225" height="68" rx="6" fill="#dceeea"/>
+<text x="1257.5" y="542" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">FB  /  MON</text>
+<text x="1257.5" y="566" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">99.9 MΩ + 100k</text>
+<text x="1260" y="618" fill="#16324b" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">VPA / 2 = VM     •     RUN → E/S</text>
+<text x="1260" y="645" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">See input networks in README</text>
+<path d="M42 722H1558" stroke="#bbced5" fill="none" stroke-width="2.1"/>
+<text x="42" y="754" fill="#006f65" text-anchor="start" font-size="20" font-weight="600" font-family="Arial,sans-serif">03    INDEPENDENT OVERVOLTAGE CHANNEL    /    ASYNCHRONOUS CLEAR</text>
+<text x="78" y="850" fill="#a54021" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">HV OUT</text>
+<path d="M130 845h103.0m0 -8h50v16h-50v-16m50 8h103.0" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="258.0" y="829" fill="#006f65" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">10 × 10.09 MΩ</text>
+<path d="M386 845H656" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<circle cx="402" cy="845" r="4" fill="#16324b"/>
+<path d="M402 845v25m-8 0h16v38h-16v-38m8 38v20" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M402 928v10m-14 0h28m-23 6h18m-13 6h8" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="424" y="895" fill="#006f65" text-anchor="start" font-size="15" font-weight="600" font-family="Arial,sans-serif">100k</text>
+<circle cx="526" cy="845" r="4" fill="#16324b"/>
+<path d="M526 845v25v14m-16 0h32m0 10h-32m16 0v14v20" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<path d="M526 928v10m-14 0h28m-23 6h18m-13 6h8" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="548" y="895" fill="#006f65" text-anchor="start" font-size="15" font-weight="600" font-family="Arial,sans-serif">22 pF</text>
+<rect x="656" y="812" width="187" height="68" rx="6" fill="#dceeea"/>
+<text x="749.5" y="838" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">TLV3201</text>
+<text x="749.5" y="862" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">OV → HIGH</text>
+<path d="M750 880V941" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="745" y="974" fill="#16324b" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">1.500 V   /   REF2030 #2</text>
+<path d="M843 845H935" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<rect x="935" y="812" width="218" height="68" rx="6" fill="#dceeea"/>
+<text x="1044.0" y="838" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">FAULT logic</text>
+<text x="1044.0" y="862" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">OV / PD loss / STOP</text>
+<path d="M1153 845H1240" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1196" y="832" fill="#16324b" text-anchor="middle" font-size="14" font-weight="600" font-family="Arial,sans-serif">/CLR</text>
+<rect x="1240" y="812" width="178" height="68" rx="6" fill="#dceeea"/>
+<text x="1329.0" y="838" fill="#006f65" text-anchor="middle" font-size="18" font-weight="600" font-family="Arial,sans-serif">1G74</text>
+<text x="1329.0" y="862" fill="#16324b" text-anchor="middle" font-size="15" font-weight="600" font-family="Arial,sans-serif">D = 1   •   /PRE = 1</text>
+<path d="M1329 880V949H1245M1418 845H1535" stroke="#16324b" fill="none" stroke-width="2.1"/>
+<text x="1292" y="977" fill="#16324b" text-anchor="middle" font-size="17" font-weight="600" font-family="Arial,sans-serif">ARM ↑</text>
+<text x="1481" y="831" fill="#006f65" text-anchor="middle" font-size="17" font-weight="600" font-family="Arial,sans-serif">RUN</text>
+<text x="1508" y="901" fill="#16324b" text-anchor="middle" font-size="16" font-weight="600" font-family="Arial,sans-serif">E/S × 2</text>
+<rect x="38" y="1010" width="1524" height="62" rx="6" fill="#fbe9de"/>
+<text x="800" y="1048" fill="#a54021" text-anchor="middle" font-size="17" font-weight="600" font-family="Arial,sans-serif">SIMULATION ONLY    /    Functional schematic  •  Auxiliary rails and fault clamps are not shown.    /    NO BUILD</text>
+</svg>

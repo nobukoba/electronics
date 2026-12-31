@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 445">
+<rect width="1000" height="445" fill="#eff3f6"/>
+<g font-family="Arial,sans-serif" font-weight="bold">
+<text x="60" y="51" font-size="24" fill="#123248">HV 01  /  1.5 kV</text><text x="940" y="51" text-anchor="end" fill="#536d80">REV A   •   PANEL STUDY   /   mm</text>
+<g transform="translate(60 80) scale(5.5)">
+<rect width="160" height="55" rx="2" fill="#17364a"/>
+<rect x="105" y="3" width="52" height="49" rx="1" fill="#ffcd67"/>
+<g font-size="3.4" fill="white" text-anchor="middle">
+<text x="24" y="8">VOLTAGE</text><text x="53" y="8">ENABLE</text><text x="82" y="8">MONITOR</text>
+<text x="132" y="10" fill="#231f17">⚠ HV OUT</text>
+<text x="24" y="50">MIN     •     MAX</text><text x="53" y="44">PUSH</text><text x="82" y="44">|V| / 1000</text><text x="82" y="49">HIGH Z</text><text x="132" y="48" fill="#231f17">1 500 V DC</text></g>
+<g stroke="#b4c6cf" stroke-width=".7" fill="#101f2c">
+<circle cx="24" cy="29" r="16"/><circle cx="24" cy="29" r="13" stroke="#466171"/><path d="M14 39l4 -4" stroke="white" stroke-width="1.5"/>
+<circle cx="53" cy="29" r="5" fill="#eb854f"/><circle cx="82" cy="29" r="7" stroke-width="2"/><circle cx="132" cy="29" r="11" stroke-width="2.5"/></g>
+<circle cx="82" cy="29" r="1.2" fill="#f9d16f"/><circle cx="132" cy="29" r="5" fill="#e6e3d7"/><circle cx="132" cy="29" r="2" fill="#141b20"/>
+</g><text x="60" y="420" fill="#52697b">160 × 55   /   DEPTH 120</text><text x="940" y="420" fill="#52697b" text-anchor="end">CONCEPT ONLY   •   DO NOT ENERGIZE</text></g></svg>

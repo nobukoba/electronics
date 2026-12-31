@@ -1,0 +1,2 @@
+case,ms,hv,maxhv,minhv,raw,mon,pp100us_mV,pp2ms_mV,trip_ms,pkA,endpkA,rmsA,sec_Vpk,BTL_out_W,abs_Iavg,cmdpk,int_end,points
+cold,100,677.5276893,1515.0472747,-0.0,684.78657438,0.67855577,1033.73180954,20988.84605381,51.25328339,1.20630404,4e-08,4e-08,0.01082525,-0.0,4e-08,10.99998053,58.63218348,2558044

@@ -1,0 +1,23 @@
+HV01 Rev E - prescribed PD contract + eFuse and manual re-arm model
+.param level=15 contract=1 cap=220u
+Vport port 0 PWL(0 5 1m 5 2m {level} 29.99m {level} 30m 5 39m 5 40m {level})
+Vpdo ok 0 PWL(0 0 2.1m 0 2.101m {contract} 29.9m {contract} 29.901m 0 40.1m 0 40.101m {contract})
+* two independent button edges after qualification, one early invalid pulse
+Vbtn btn 0 PWL(0 0 0.5m 0 0.501m 1 0.6m 1 0.601m 0 20m 0 20.001m 1 20.1m 1 20.101m 0 60m 0 60.001m 1 60.1m 1 60.101m 0)
+Bvalid valid 0 V=(v(ok)>0.5)*(v(port)>13.5)*(v(port)<16.5)
+* 1 V/ms ramp for 2nF, 28 mohm, 1.2 A cap; reverse blocking
+Bramp 0 ramp I=(v(valid)>0.5)*min(1m,max(0,(v(port)-v(ramp))*0.1))-(v(valid)<0.5)*v(ramp)/2
+Cramp ramp 0 1u
+Rramp ramp 0 1g
+Bpass port bus I=v(valid)*min(1.2,max(0,(v(ramp)-v(bus))/0.028))
+Cbulk bus 0 {cap}
+Rbleed bus 0 4.7k
+Bgood good 0 V=v(valid)*(v(bus)>13.5)
+Barm 0 arm I=v(good)*v(btn)*(1-v(arm))/100-(1-v(good))*v(arm)/100
+Carm arm 0 10n
+Rarm arm 0 1g
+Ben en 0 V=v(good)*(v(arm)>0.5)
+Bload bus 0 I=(0.04+0.27*v(en))*min(1,v(bus)/3)
+.options method=gear reltol=1e-5
+.tran 2u 65m 0 2u
+.end
