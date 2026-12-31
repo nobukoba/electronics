@@ -28,7 +28,7 @@ def resin(x,y,z,mode='sma'):
         solid|=mask
     return solid
 
-def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False):
+def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False,board=1.6,dk=4.3,width_scale=1.):
     ix=lambda a:round(a/h)
     x=np.arange(-ix(9.5+margin if ports else 13),ix(32.75+margin)+1)*h
     y=np.arange(-ix(14.7+margin),ix(14+margin)+1)*h+13.1
@@ -40,16 +40,16 @@ def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False):
         case=resin(x,y,z,'lemo' if lemo else 'sma')
         print('resin mm3',case.sum()*h**3,flush=True)
         er[case]=plastic
-    er[(X>=0)&(X<=31.15)&(Y>=0)&(Y<=25.5)&(Z>=-1.6)&(Z<=0)]=4.3
+    er[(X>=0)&(X<=31.15)&(Y>=0)&(Y<=25.5)&(Z>=-board-1e-8)&(Z<=0)]=dk
     idx=lambda arr,p:int(np.argmin(abs(arr-p)))
-    top=idx(z,0);bot=idx(z,-1.6);axis=idx(y,13.1)
+    top=idx(z,0);bot=idx(z,-board);axis=idx(y,13.1)
     with ZipFile(here.parent/'gerber/PP417-Y-single-DRAFT.zip') as f:
         data=f.read(next(n for n in f.namelist() if n.endswith('gbl'))).decode()
         drill=f.read(next(n for n in f.namelist() if n.endswith('-PTH.drl'))).decode()
     names={'OUT':2,'SHIELD':3}
     for n in sorted(set(re.findall(r'%TO.N,([^*]+)',data))):names.setdefault(n,len(names)+4)
     for ext,k in [('gtl',top),('gbl',bot)]:
-        a=copper(ext,h/4,2001,names,(12,13.1))
+        a=copper(ext,h/4,2001,names,(12,13.1),width_scale)
         metal[:,:,k]=a[np.ix_(1000+np.rint((y-13.1)*4/h).astype(int),1000+np.rint((x-12)*4/h).astype(int))].T
     if stubs:
         # Preserve 6-neighbour continuity along the actual 0.20 mm OUT
@@ -73,13 +73,13 @@ def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False):
         net=metal[i,j,top]
         assert net==metal[i,j,bot] and net>0,(a,b,net,metal[i,j,bot])
         rad=.425 if abs(v-13.1)<.01 or abs(abs(v-13.1)-2.54)<.01 else .15
-        metal[((X-u)**2+(Y-v)**2<rad**2)&(Z>=-1.6)&(Z<=0)]=net
+        metal[((X-u)**2+(Y-v)**2<rad**2)&(Z>=-board-1e-8)&(Z<=0)]=net
         metal[i,j,bot:top+1]=net
     # PEC hardware and separated battery terminals
     for u in (2.4,28.75):
         for v in (2.4,23.1):
             r2=(X-u)**2+(Y-v)**2
-            er[(r2<1.15**2)&(Z>=-1.6)&(Z<=0)]=1
+            er[(r2<1.15**2)&(Z>=-board-1e-8)&(Z<=0)]=1
             metal[(r2<1)&(Z>=-4.5)&(Z<=5.5)]=32
             metal[(r2<4)&(((Z>4.6)&(Z<=5.5))|((Z>=-4.6)&(Z<-3)))]=32
     r2=(X-18.5)**2+(Y-13.25)**2
@@ -107,7 +107,7 @@ def solve(h,plastic,margin=5,ports=False,stubs=False,lemo=False):
         er[(X<0)&(R<1.6)]=2.1
         metal[(X<0)&(R>=1.6)&((R<=2.72)|((X>=-1.5)&(abs(Y-13.1)<3.25)&(abs(Z-.48)<3.25)))]=3
         metal[(X<=2.8)&(R<=.48001)]=2
-        for k in (0,-1.6):
+        for k in (0,-board):
             metal[(X>=-.6)&(X<=4)&(abs(abs(Y-13.1)-2.55)<.45)&(abs(Z-k-(.45 if k==0 else -.45))<.45001)]=3
     if ports:
         face=idx(x,-9.5)

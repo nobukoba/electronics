@@ -1,18 +1,19 @@
 from whole import solve,here,ct,np,sys
-def run(h):
-    c,metal,x,y,z,bot,axis,face=solve(h,3.2,ports=True,stubs=True)
-    # Join diagonal DRV pixels where the Gerber centreline crosses corners.
+def run(h,tag=None,**params):
+    c,metal,x,y,z,bot,axis,face=solve(h,3.2,ports=True,stubs=True,**params)
+    # Preserve six-neighbor paths on the Yee grid. Include PIN and the other
+    # local signal nets when etching has changed the trace raster.
     layer=metal[:,:,bot]
-    for i,j in np.argwhere(layer==11):
-        for dy in (-1,1):
-            if layer[i+1,j+dy]!=11 or 11 in (layer[i+1,j],layer[i,j+dy]):continue
-            if layer[i+1,j]==0:layer[i+1,j]=11
-            else:
-                assert layer[i,j+dy]==0
-                layer[i,j+dy]=11
-    for d in [0,1]:
-        layer=metal[:,:,bot]
-        c[d,:,:,bot][(layer==11)&(np.roll(layer,-1,d)==11)]=0
+    for code in ((11,17,15,16,6) if tag else (11,)):
+        for i,j in np.argwhere(layer==code):
+            for dy in (-1,1):
+                if layer[i+1,j+dy]!=code or code in (layer[i+1,j],layer[i,j+dy]):continue
+                if layer[i+1,j]==0:layer[i+1,j]=code
+                else:
+                    assert layer[i,j+dy]==0
+                    layer[i,j+dy]=code
+        for d in [0,1]:
+            c[d,:,:,bot][(layer==code)&(np.roll(layer,-1,d)==code)]=0
     m=metal.shape
     paths=[]
     offsets=[0]
@@ -67,5 +68,9 @@ def run(h):
         assert np.isfinite(a).all() and abs(a).max()<10
         allv.extend(out.T)
         print('end',out.max(0),out.sum(0)/wave.sum(),abs(out[-200:]).max(),flush=True)
-        np.savez(here/f'seven{h}.npz',raw=np.column_stack(allv))
-if __name__=='__main__':run(float(sys.argv[2]))
+        np.savez(here/(f'seven{h}.npz' if not tag else f'{tag}.npz'),raw=np.column_stack(allv))
+if __name__=='__main__':
+    if sys.argv[2]=='fab':
+        for name,b,dk,w in [('fabHighZ',1.8,4.,.8),('fabLowZ',1.4,4.6,1.2)]:
+            run(.2,name,board=b,dk=dk,width_scale=w)
+    else:run(float(sys.argv[2]))

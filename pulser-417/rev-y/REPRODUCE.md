@@ -1,4 +1,6 @@
-# PP417 Y1G を再現する
+# PP417 Y1G と Y1F を再現する
+
+最新の製造公差試験は[末尾のY1F手順](#y1fと製造公差の再現)を使う。以下のY1Gは変更前の基準。
 
 次のAIは [作業ルール](../AGENTS.md) と [設計判断・試験結果](timing/short5/stability/) を読み、まず以下を実行する。対象は共通基板に横付けSMAを1個実装する版。比較元はY1S。解析結果と製造候補の基準は [81c2055](https://github.com/nobukoba/electronics/commit/81c2055c08ff50fb772a80a547a521a0586a66f4)。再現用スクリプトを含む現在のコミットを使い、実行したSHAを残す。
 
@@ -59,3 +61,28 @@ New-Item -ItemType Directory -Force $env:X_MODELS | Out-Null
 別の作業コピーで [詳細手順](timing/short5/stability/#電磁界解析と再現) を使う。Zig 0.13.0 で em/seven.c をビルドし、ケースSTLとGerberから両格子を解き直す。各NPZは7励振の完了を確認する。途中ファイルは使わない。multi_fit.py で基準の回路も更新する。lemo は保存済みの em/lemoports0.2.csv を使う2ポート比較。形状変更時は旧ケースや旧Gerberの流用を避け、基準版との比較は別フォルダで行う。
 
 引き継ぎ時にはコミット、変更点、実行コマンド、再利用したデータ、失敗した条件、波形とCSVの場所、未確認事項を記録する。製造候補はDRAFT。JLCの在庫、実装審査と実測は別途確認する。
+
+## Y1Fと製造公差の再現
+
+[PCB製造公差と低温試験](timing/short5/stability/fab/) が今回の入口。Y1Gの再現環境を使う。設計変更前に保存データを検査する。
+
+```powershell
+python reproduce_y1g.py fab-check
+```
+
+全回路試験を新しい一時フォルダで再実行するには、前述のモデルとKiCadを用意し、`& $py reproduce_y1g.py fab` を使う。Y1GとY1Fの再生成、線幅変更DRC、R7候補探索、異なる基板の比較、内部信号、雑音、作図と集計までを行う。CPU負荷を抑えるには `$env:STABLE_WORKERS = '3'` を設定する。fabは保存済みの電磁界データと局所解析CSVを使う。旧fullの対象はY1Gまで。
+
+電磁界解析から再現する場合は、別のクリーンな作業コピーで以下を実行する。FDTD中のNPZは励振ごとに更新される。7励振がすべて終了し、51列が揃ってから次の処理へ進む。局所計算の完了時はfab-local.csvがヘッダを含め27行になる。
+
+```powershell
+Expand-Archive compact/sma-case.zip compact/fit -Force
+zig cc -O3 -ffast-math -march=native -shared em/seven.c -o seven.dll
+& $py em/seven.py ./seven.dll fab
+& $py em/fab_local.py
+& $py em/fab_section.py
+& $py reproduce_y1g.py fab
+```
+
+[em/seven.py](em/seven.py) のfabは細線・厚板と太線・薄板の2条件を生成する。公称の0.20 mmと0.16 mmは前節で生成する。[spice/fab.py](spice/fab.py) が各NPZからS行列と受動近似を再抽出する。保存される.incは基板の受動回路だけを含む。メーカーのモデルとコイルのフィット値は外に出さない。
+
+個別再実行では出力が上書きされる。Y1Fの製造候補だけなら `& $py design/timing_variant.py --fab`。保存済みY1Gを残し、R7だけがC23189に変わることを[照合スクリプト](spice/fab_report.py)で検査する。検査の成功は保存値の整合性を示す。しきい値再通過、内部の揺れ、雑音試験はsummary.csvとmesh-noise.csvを読み、発注判断とは分けて扱う。

@@ -13,7 +13,8 @@ codes={'R2':'C23204','C2':'C1634','R7':'C25819'}
 if keep:
     del opt['R7'],codes['R7']
     (dest/'Y1K.cir').write_text((root/'timing/Y1.cir').read_text().replace('Rev Y1,','Rev Y1K,').replace('R7 pin vp 47000','R7 pin vp 22000'))
-guard='--guard5' in sys.argv
+fab='--fab' in sys.argv
+guard=fab or '--guard5' in sys.argv
 short5=guard or '--short5' in sys.argv
 heavy=short5 or '--load5' in sys.argv
 match=heavy or '--match' in sys.argv
@@ -67,6 +68,15 @@ if match:
         codes['C9']='C1651'
         assert source.count('rC9 vp 3.9p')==1
         source=source.replace('Rev Y1S','Rev Y1G').replace('rC9 vp 3.9p','rC9 vp 2.2p')
+    if fab:
+        version='Y1F'
+        dest=root/'timing/short5/stability/fab/Y1F'
+        dest.mkdir(parents=True,exist_ok=True)
+        opt['R7']='5k6'
+        additions['5k6']=('0603WAF5601T5E','C23189','UNI-ROYAL','R0603')
+        codes['R7']='C23189'
+        assert source.count('R7 pin vp 10000')==1
+        source=source.replace('Rev Y1G','Rev Y1F').replace('R7 pin vp 10000','R7 pin vp 5600')
     (dest/(version+'.cir')).write_text(source)
 def readbom(p):
     with p.open(encoding='utf-8-sig') as f:

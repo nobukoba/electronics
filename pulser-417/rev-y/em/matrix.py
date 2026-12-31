@@ -24,6 +24,13 @@ def extract(spec):
         e[a][(mask==0)&(cu==0)]=1+(mask_er-1)*lam/35
         e[a+step][(mask==0)&(cu>0)]=mask_er
     metal[:,[0,-1]]=1;metal[:,:,[0,-1]]=1
+    mat=charges(metal,e,h,dz,list(labels.values()))
+    m=np.array(mat)
+    err=np.abs(m-m.T).max()
+    assert err<1e-5 and (m.sum(1)>0).all() and (m-np.diag(m.diagonal())).max()<1e-6
+    return [[*spec,err,name,*row] for name,row in zip(labels,(m+m.T)/2)]
+def charges(metal,e,h,dz,nets):
+    # Discrete conductor charges in pF for 1 V excitation.
     dz=dz[:,None,None]
     vert=e*h*h/dz
     g=np.pad(e*dz/2,((1,1),(0,0),(0,0)))
@@ -40,7 +47,7 @@ def extract(spec):
             v[lo]-=w*u[hi];v[hi]-=w*u[lo]
         return v
     mat=[]
-    for k in labels.values():
+    for k in nets:
         v=(metal==k).astype(float)
         r=-op(v);p=r*inv;rr=(r*p).sum()
         for it in range(2000):
@@ -51,12 +58,9 @@ def extract(spec):
             p=w+rn/rr*p;rr=rn
         else:raise RuntimeError('convergence')
         charge=op(v)*.0088541878128
-        mat.append([charge[metal==j].sum() for j in labels.values()])
-        print(spec,k,it,flush=True)
-    m=np.array(mat)
-    err=np.abs(m-m.T).max()
-    assert err<1e-5 and (m.sum(1)>0).all() and (m-np.diag(m.diagonal())).max()<1e-6
-    return [[*spec,err,name,*row] for name,row in zip(labels,(m+m.T)/2)]
+        mat.append([charge[metal==j].sum() for j in nets])
+    return mat
+
 if __name__=='__main__':
     cases=[(.125,16,12.7,3.8,20.32),(.10,16,12.7,3.8,20.32)]
     with ProcessPoolExecutor(3) as pool,(base/'jlc-matrix.csv').open('w',newline='') as f:

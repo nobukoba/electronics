@@ -5,7 +5,7 @@ import re,csv
 from PIL import Image, ImageDraw
 import numpy as np
 base=Path(__file__).resolve().parent
-def copper(ext,h,n,labels=None,center=(12.5,12.5)):
+def copper(ext,h,n,labels=None,center=(12.5,12.5),width_scale=1.):
     with ZipFile(base.parent/'gerber/PP417-Y-single-DRAFT.zip') as z:
         s=z.read(next(q for q in z.namelist() if q.endswith(ext))).decode()
     assert '%LPC' not in s and '%FSLAX46Y46' in s
@@ -29,6 +29,7 @@ def copper(ext,h,n,labels=None,center=(12.5,12.5)):
             w,r=dim[0]/2,dim[-1]/2
             if op==1:
                 assert t=='C'
+                w*=width_scale;r*=width_scale
                 d.line((round(u),round(v),round(x),round(y)),fill=col,width=max(1,round(2*w)))
                 d.ellipse((round(u-w),round(v-r),round(u+w),round(v+r)),fill=col)
             (d.ellipse if t=='C' else d.rectangle)((round(x-w),round(y-r),round(x+w),round(y+r)),fill=col)

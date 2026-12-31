@@ -1,0 +1,21 @@
+PP417 Y1F / shared board / single coil / J1 = C496550 / DRAFT
+Use the Y1F Gerber, BOM and CPL from the same archive. Do not substitute components.
+R7 is 5.6 kohm, UNI-ROYAL 0603WAF5601T5E C23189. Do not use the Y1G BOM.
+See the base shared-board instructions in rev-y/jlcpcba/assembly-notes.txt.
+
+Please confirm before production
+- 2 layers, FR-4, 1 oz outer copper, nominal 1.60 mm finished thickness.
+- Check actual finished thickness at both J1 ground finger pairs including
+  local surface finish against the actual connector slot. The drawing shows
+  1.70 mm nominal opening, not a guaranteed minimum. Standard board tolerance
+  permits 1.76 mm. Please report achievable thickness bounds and confirm
+  fit on the first article before assembling the batch. Do not force, bend
+  or grind the connector or change the board thickness without review.
+- C496550 only. Install one edge-launch jack with signal on top and connector
+  body facing left. Confirm the soldering method for the zero-paste footprint.
+  Check both faces for solder wicking into the shared holes, bridges and seating.
+- The five 0.85 mm shared holes are not a second connector population.
+  If compatibility with future LEMO assembly is needed, please confirm a
+  finished diameter of 0.80 to 0.90 mm and report any issue before fabrication.
+- Report stack, nominal dielectric thickness and material grade if available.
+  No controlled-impedance certification is assumed for this two-layer design.

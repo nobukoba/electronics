@@ -4,7 +4,9 @@
 
 最初に[再現手順](rev-y/REPRODUCE.md)を読み、rev-y で `python reproduce_y1g.py check` を実行する。基準の再現と設計変更は別の作業コピーで行い、保存波形と比較する。
 
-1 m同軸・5 pFの最新試作候補は[Y1G](rev-y/timing/short5/stability/)。Y1SからC9だけ2.2 pFへ変更。design/timing_variant.py --guard5で生成する。しきい値−10 mVの再通過を公差と線路不整合の組合せで評価し、電磁界格子・時間窓による判定変化も明記する。
+[Y1FのPCB公差・低温試験](rev-y/timing/short5/stability/fab/)を先に確認する。Y1GからR7だけ5.6 kΩに変更。rev-yで `python reproduce_y1g.py fab-check`、製造候補は `python design/timing_variant.py --fab`。低温時の48 Ω線路・52 Ω終端、逆向きの不整合、絶対電圧での再通過と残留振動、SMAの実寸適合を確認する。温度試験と再現性検証の合格だけで無発振や製造可能と判断しない。
+
+1 m同軸・5 pFの比較元は[Y1G](rev-y/timing/short5/stability/)。Y1SからC9だけ2.2 pFへ変更。design/timing_variant.py --guard5で生成する。しきい値−10 mVの再通過を公差と線路不整合の組合せで評価し、電磁界格子・時間窓による判定変化も明記する。
 
 [Rev Y1S](rev-y/timing/short5/)がY1Gの比較元。design/timing_variant.py --short5、spice/short_final.pyを参照。Y1SとY1GのL2位置は22 Ω、L1は68 nH。Y1M・Y1HのBOMと混ぜない。
 

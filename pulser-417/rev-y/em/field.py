@@ -53,15 +53,15 @@ def grid(anchors,h):
                     point=s+delta*sign
                     if min(abs(q-point) for q in pts)>delta*.26:pts.append(point)
     return np.sort(pts)
-def solve(layers,er,h,thickness=1.53,extent=8):
-    # Copper is 35 um; 1.60 overall nominal. Air above and below, no mask.
+def solve(layers,er,h,thickness=1.53,extent=8,cu=.035):
+    # Default copper is 35 um; 1.60 overall nominal. Air above and below, no mask.
     x=grid([-extent,-6,-3,0,3,6,extent]+[p for layer in layers for n,a,b in layer for p in [a,b]],h)
-    y=grid([-extent,-3,-1,-.035,0,thickness,thickness+.035,thickness+1,3,extent],h)
+    y=grid([-extent,-3,-1,-cu,0,thickness,thickness+cu,thickness+1,3,extent],h)
     fixed=np.zeros((len(y),len(x)),bool)
     val=np.zeros_like(fixed,float)
-    for layer,base in zip(layers,[-.035,thickness]):
+    for layer,base in zip(layers,[-cu,thickness]):
         for n,a,b in layer:
-            m=(x[None,:]>=a-1e-6)&(x[None,:]<=b+1e-6)&(y[:,None]>=base-1e-6)&(y[:,None]<=base+.035001)
+            m=(x[None,:]>=a-1e-6)&(x[None,:]<=b+1e-6)&(y[:,None]>=base-1e-6)&(y[:,None]<=base+cu+1e-6)
             fixed[m]=True
             if n=='OUT':val[m]=1
     # Finite volumes with zero normal flux at outer boundary.

@@ -149,12 +149,15 @@ def stability(d):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('mode', choices=['check','smoke','cad','thermal','full'])
+    p.add_argument('mode', choices=['check','smoke','cad','thermal','full','fab','fab-check'])
     p.add_argument('--fetch-ti', action='store_true')
     args = p.parse_args()
     reference = hardware(ROOT/D)
     check(ROOT/D)
     stability(ROOT/D)
+    if args.mode == 'fab-check':
+        subprocess.run([sys.executable,'spice/fab_report.py','--check'],cwd=ROOT,check=True)
+        return
     if args.mode == 'check':
         return
     if args.mode != 'cad':
@@ -172,7 +175,7 @@ def main():
     def run(*cmd):
         print('>', *cmd, flush=True)
         subprocess.run([sys.executable,*cmd], cwd=work, env=env, check=True)
-    if args.mode in ('cad','full'):
+    if args.mode in ('cad','full','fab'):
         run('design/timing_variant.py','--guard5')
         require(hardware(d) == reference, 'rebuilt BOM/CPL/deck')
         if args.mode == 'cad':
@@ -180,6 +183,18 @@ def main():
     else:
         (d/'Y1G').mkdir()
         shutil.copyfile(ROOT/D/'Y1G/Y1G.cir', d/'Y1G/Y1G.cir')
+    if args.mode == 'fab':
+        run('design/timing_variant.py','--fab')
+        run('design/fab_drc.py')
+        # Only the header is used by fab.py.
+        (d/'thermal.csv').write_text((ROOT/D/'thermal.csv').read_text().splitlines()[0]+'\n')
+        run('-c', "import sys;sys.path.insert(0,'spice');from stable_em import checks;"
+            "checks(.2);checks(.16)")
+        for script in ['fab_tune','fab_adjust','fab_adjust r7','fab','fab_internal','fab_mesh',
+                       'fab_traces','fab_plot','fab_report']:
+            name,*params=script.split()
+            run('spice/'+name+'.py',*params)
+        return
     if args.mode in ('thermal','full'):
         run('spice/clock_test.py')
         run('spice/thermal.py')

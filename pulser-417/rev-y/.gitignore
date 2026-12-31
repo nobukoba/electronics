@@ -25,3 +25,6 @@ spice/cable-traces.npz
 /seven.dll
 coil68.inc
 LQW18AN*.s2p
+
+/seven.lib
+/seven.pdb
