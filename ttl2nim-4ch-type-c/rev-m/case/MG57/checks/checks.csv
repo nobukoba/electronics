@@ -1,0 +1,127 @@
+pair,metric,value
+LEMO barrels / finished board extensions,gap_mm,0.095
+sides,slot_count,3
+sides,clear_area_mm2,45.392
+top,slot_count,16
+top,clear_area_mm2,272.04
+lead tips / floor,gap_mm,0.595
+base / vent passages,intersection_mm3,0.0
+base / vent to PCB,intersection_mm3,0.0
+base / vent to fasteners,intersection_mm3,0.0
+base / populated PCB,intersection_mm3,0.0
+base / hardware,intersection_mm3,0.0
+base / USB boot gauge,intersection_mm3,0.0
+base / IN1 gauge,gap_mm,0.24
+base / OUT1 gauge,gap_mm,0.24
+base / IN2 gauge,gap_mm,0.24
+base / OUT2 gauge,gap_mm,0.24
+base / IN3 gauge,gap_mm,0.24
+base / OUT3 gauge,gap_mm,0.24
+base / IN4 gauge,gap_mm,0.24
+base / OUT4 gauge,gap_mm,0.24
+base / socket 8,recess_mm,0.0
+base / barrel 8,gap_mm,0.12
+base / LEMO solid 8,gap_mm,0.12
+base / socket 14,recess_mm,0.0
+base / barrel 14,gap_mm,0.12
+base / LEMO solid 14,gap_mm,0.12
+base / socket 26,recess_mm,0.0
+base / barrel 26,gap_mm,0.12
+base / LEMO solid 26,gap_mm,0.12
+base / socket 55,recess_mm,0.0
+base / barrel 55,gap_mm,0.12
+base / LEMO solid 55,gap_mm,0.12
+base / socket 73,recess_mm,0.0
+base / barrel 73,gap_mm,0.12
+base / LEMO solid 73,gap_mm,0.12
+base / socket 77,recess_mm,0.0
+base / barrel 77,gap_mm,0.12
+base / LEMO solid 77,gap_mm,0.12
+base / socket 81,recess_mm,0.0
+base / barrel 81,gap_mm,0.12
+base / LEMO solid 81,gap_mm,0.12
+base / socket 88,recess_mm,0.0
+base / barrel 88,gap_mm,0.12
+base / LEMO solid 88,gap_mm,0.12
+base,volume_mm3,7950.45
+base,triangles,13146
+lid / vent passages,intersection_mm3,0.0
+lid / vent to PCB,intersection_mm3,0.0
+lid / vent to fasteners,intersection_mm3,0.0
+lid / populated PCB,intersection_mm3,0.0
+lid / hardware,intersection_mm3,0.0
+lid / USB boot gauge,intersection_mm3,0.0
+lid / IN1 gauge,gap_mm,0.24
+lid / OUT1 gauge,gap_mm,0.24
+lid / IN2 gauge,gap_mm,0.24
+lid / OUT2 gauge,gap_mm,0.24
+lid / IN3 gauge,gap_mm,0.24
+lid / OUT3 gauge,gap_mm,0.24
+lid / IN4 gauge,gap_mm,0.24
+lid / OUT4 gauge,gap_mm,0.24
+lid / socket 8,recess_mm,0.0
+lid / LEMO solid 8,gap_mm,0.1
+lid / socket 14,recess_mm,0.0
+lid / LEMO solid 14,gap_mm,0.1
+lid / socket 26,recess_mm,0.0
+lid / LEMO solid 26,gap_mm,0.1
+lid / socket 55,recess_mm,0.0
+lid / LEMO solid 55,gap_mm,0.1
+lid / socket 73,recess_mm,0.0
+lid / LEMO solid 73,gap_mm,0.1
+lid / socket 77,recess_mm,0.0
+lid / LEMO solid 77,gap_mm,0.1
+lid / socket 81,recess_mm,0.0
+lid / LEMO solid 81,gap_mm,0.1
+lid / socket 88,recess_mm,0.0
+lid / LEMO solid 88,gap_mm,0.1
+lid,volume_mm3,8651.37
+lid,triangles,67038
+seat 0,gap_mm,0.0
+seat 1,gap_mm,0.0
+seat 2,gap_mm,0.0
+seat 3,gap_mm,0.0
+seat 4,gap_mm,0.0
+seat 5,gap_mm,0.0
+seat 6,gap_mm,0.0
+seat 7,gap_mm,0.0
+"hardware / shifted (-0.08, -0.1)",intersection_mm3,0.0
+"base / shifted board (-0.08, -0.1)",intersection_mm3,0.0
+"lid / shifted board (-0.08, -0.1)",intersection_mm3,0.0
+"hardware / shifted (-0.08, 0.1)",intersection_mm3,0.0
+"base / shifted board (-0.08, 0.1)",intersection_mm3,0.0
+"lid / shifted board (-0.08, 0.1)",intersection_mm3,0.0
+"hardware / shifted (0.08, -0.1)",intersection_mm3,0.0
+"base / shifted board (0.08, -0.1)",intersection_mm3,0.0
+"lid / shifted board (0.08, -0.1)",intersection_mm3,0.0
+"hardware / shifted (0.08, 0.1)",intersection_mm3,0.0
+"base / shifted board (0.08, 0.1)",intersection_mm3,0.0
+"lid / shifted board (0.08, 0.1)",intersection_mm3,0.0
+"lower seat (1.5, -0.85)",gap_mm,0
+"upper seat (1.5, -0.85)",gap_mm,0
+"lower seat (1.5, 44.9)",gap_mm,0
+"upper seat (1.5, 44.9)",gap_mm,0
+"lower seat (42.25, -0.85)",gap_mm,0
+"upper seat (42.25, -0.85)",gap_mm,0
+"lower seat (42.25, 44.9)",gap_mm,0
+"upper seat (42.25, 44.9)",gap_mm,0
+base / lid,intersection_mm3,0.0
+hardware / PCB,intersection_mm3,0.0
+IN1 bottom,free_preload_mm,0.04
+IN1 top,free_preload_mm,0.04
+IN3 bottom,free_preload_mm,0.04
+IN3 top,free_preload_mm,0.04
+IN2 bottom,free_preload_mm,0.04
+IN2 top,free_preload_mm,0.04
+OUT2 bottom,free_preload_mm,0.04
+OUT2 top,free_preload_mm,0.04
+IN4 bottom,free_preload_mm,0.04
+IN4 top,free_preload_mm,0.04
+OUT1 bottom,free_preload_mm,0.04
+OUT1 top,free_preload_mm,0.04
+OUT3 bottom,free_preload_mm,0.04
+OUT3 top,free_preload_mm,0.04
+OUT4 bottom,free_preload_mm,0.04
+OUT4 top,free_preload_mm,0.04
+seated bottom / PCB,intersection_mm3,0.0
+seated top / PCB,intersection_mm3,0.0

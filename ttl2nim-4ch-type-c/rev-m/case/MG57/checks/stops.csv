@@ -1,0 +1,17 @@
+port,load,gap_mm,overlap_at_0.12mm_mm3,approx_projected_area_mm2
+IN1,insert,0.1,0.366527,18.326
+IN1,withdraw,0.1,0.018852,0.943
+IN3,insert,0.1,0.366527,18.326
+IN3,withdraw,0.1,0.018852,0.943
+IN2,insert,0.1,0.366527,18.326
+IN2,withdraw,0.1,0.018852,0.943
+OUT2,insert,0.1,0.366527,18.326
+OUT2,withdraw,0.1,0.018852,0.943
+IN4,insert,0.1,0.366527,18.326
+IN4,withdraw,0.1,0.018852,0.943
+OUT1,insert,0.1,0.366527,18.326
+OUT1,withdraw,0.1,0.018852,0.943
+OUT3,insert,0.1,0.366527,18.326
+OUT3,withdraw,0.1,0.018852,0.943
+OUT4,insert,0.1,0.366527,18.326
+OUT4,withdraw,0.1,0.018852,0.943

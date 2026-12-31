@@ -1,8 +1,8 @@
 # TTL2NIM 4ch ｜ 3.3 V LVCMOS → Fast NIM
 
-USB-C給電の4チャンネル変換器。連続した論理レベルと高速トリガーの両方を扱う。**試作候補は基板 Rev MG とケース MG56**。実測・発注前。ここでは設計判断、図面、検査結果を共有する。
+USB-C給電の4チャンネル変換器。連続した論理レベルと高速トリガーの両方を扱う。**試作候補は基板 Rev MG とケース MG57**。実測・発注前。ここでは設計判断、図面、検査結果を共有する。
 
-[改善項目・判定一覧](rev-m/MG56-review/README.md) ・ [3Dビューア](rev-m/case/MG56/MG56.html) ・ [組立STEP一式](rev-m/case/MG56/MG56-STEP.zip) ・ [断面図](rev-m/case/MG56/MG56-section.pdf) ・ [基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
+[MG57の補強と検査](rev-m/case/MG57/) ・ [MG56の電気・機械レビュー](rev-m/MG56-review/README.md) ・ [3Dビューア](rev-m/case/MG57/MG57.html) ・ [組立STEP一式](rev-m/case/MG57/MG57-STEP.zip) ・ [断面図](rev-m/case/MG57/MG57-section.pdf) ・ [基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
 
 ## [Rev M 系の設計資料](rev-m/)
 
@@ -10,7 +10,7 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 |---|---|
 | [回路図](rev-m/schematics/) | 信号・電源の簡略図、全ピン接続表 |
 | [基板](rev-m/pcb/) | KiCad基板、フットプリント、DRC |
-| [ケース](rev-m/case/MG56/) | MG56の試作STL、断面図、寸法検査 |
+| [ケース](rev-m/case/MG57/) | MG57の試作STL、断面図、寸法検査 |
 | [部品表・実装](rev-m/assembly/) | BOM、CPL、手付け部品と調達候補 |
 | [回路シミュレーション](rev-m/spice/) | 過渡応答、送端抵抗、エッジ時間 |
 | [3次元電磁界解析](rev-m/em3d/MG56/) | MG56の全16ポート、材料・格子感度、Touchstoneと収束検査 |
@@ -18,4 +18,4 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 
 [設計方針と引き継ぎ](docs/CODEX_HANDOFF.md) ・ [スリット比較](proposals/vents/)
 
-![MG56の外観と内部](rev-m/case/MG56/views.png)
+![MG57の外観と内部](rev-m/case/MG57/views.png)

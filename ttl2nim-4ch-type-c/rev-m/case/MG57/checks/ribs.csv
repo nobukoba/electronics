@@ -1,0 +1,6 @@
+rib,x_min,y_min,nominal_gap_mm,min_gap_xy_shift_mm
+long,14.6,0.0,0.9,0.9
+long,27.35,0.0,0.9,0.9
+cross,5.2,9.6,0.9,0.9
+cross,5.2,19.6,0.9,0.9
+cross,5.2,29.6,0.9,0.9
