@@ -15,13 +15,8 @@ if not os.getenv('X_MODELS'):
 folder = Path(os.environ['X_MODELS']).expanduser().resolve()
 if not shutil.which(os.environ.get('NGSPICE', 'ngspice')):
     parser.error('Set NGSPICE to the full executable path.')
-specs = [
-    ('SN74LVC1G08.cir', 'SN74LVC1G08 Y A B VCC AGND', '6cee61202391502ad5b8fe2a3ac2150255f4713bc99c029d526890026695b282'),
-    ('SN74LVC1G132.cir', 'SN74LVC1G132 Y A B VCC AGND', 'e9cfc3a7587034de3fd4603ca8fd36863ddfd4138c9788b7246cbef9c67f1aba'),
-]
-if args.mos:
-    specs.append(('SSM3K35AMFV.lib', 'NMOS_SSM3K35AMFV 1 2 3', 'ceb29d66d33293576dce2b115f66c3ad50e92bc28838ad324241d23d405f645f'))
-for name, pins, expected in specs:
+from run_models import SPECS
+for name, pins, expected, _ in SPECS[:3 if args.mos else 2]:
     file = folder / name
     if not file.is_file():
         parser.error(f'Missing {file}')

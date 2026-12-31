@@ -2,6 +2,45 @@
 
 標準版とDual版の再現には **TIの2ファイル** を使う。東芝のモデルは別の出力段との比較専用。公式サイトで利用条件を確認し、利用できる場合だけダウンロードする。メーカー配布物はリポジトリの外で管理する。
 
+## まず自動実行する場合
+
+[ngspice](https://ngspice.sourceforge.io/download.html) のコンソール版と Python 3.12 または 3.13 を用意する。Windows PowerShellで `electronics/pulser-417/rev-x` に移動し、[TIの利用条件](https://www.ti.com/legal/terms-conditions/terms-of-use.html)を確認のうえ実行する。
+
+Windowsで Python ランチャー（py）が使える場合は[起動スクリプト](../run-models.cmd)だけでよい。初回は %LOCALAPPDATA%\PP417\venv に専用の仮想環境を作成し、NumPyとPillowをpipで導入する。オプションはPython版と共通。
+
+```powershell
+.\run-models.cmd
+```
+
+既存のPython環境を使う場合は次の手順で実行する。
+
+```powershell
+python -m pip install numpy pillow
+python -u spice/run_models.py
+```
+
+[run_models.py](run_models.py) はTI公式の固定ZIPリンクから不足する2ファイルだけを取得し、参照版とのSHA-256一致を確認してから保存する。ZIP全体や別のファイルは展開しない。ngspiceでStandardとDualを計算し、画面に波高、半値幅、逆振れを表示する。終了コード0で既存結果との照合に成功。数値は下の「3. 照合だけ実行」を参照。初回のTI取得にブラウザ操作は不要。ngspice本体はダウンロードしない。
+
+|追加オプション|動作|
+|---|---|
+|`--full`|両版の公差解析、代替コイル、長時間応答、PNG描画まで実行。PillowとArial、同じリポジトリのrev-v/spice/shared.csvが必要。保存先はモデルフォルダ直下に毎回作る results-… ディレクトリ。処理別のログ、corners.csv、dual.csv、alternates.csv、波形CSV、rev-x.pngを出力。|
+|`--mos`|東芝SSM3K35AMFVでも1条件を比較。初回に公式の利用条件を表示する。内容を読んで同意する場合だけ `AGREE` と入力する。それ以外は東芝のモデルを要求せず終了。|
+|`--offline`|ネット接続なしで照合済みファイルのみ使用。不足時は停止。|
+|`--cache "D:\PP417-models"`|任意の保存先。指定がなければ環境変数X_MODELS、未設定ならホーム直下のPP417-models。Git管理外を使う。|
+
+```powershell
+# 初回に公差解析と比較用MOSFETも実行
+python -u spice/run_models.py --full --mos
+# 次回はネットワークを使わず全解析
+python -u spice/run_models.py --offline --full --mos
+```
+
+- ngspiceは環境変数NGSPICE、PATH上のngspiceまたはngspice_con、Windowsの既定候補の順で探す。見つからない場合は「2」のNGSPICE設定を行う。
+- 保存済みモデルは毎回ハッシュで照合し、検証済みなら配布サイトへ再接続しない。内容が異なるファイルは上書きしない。新しいメーカー版や配布ページの変更により停止した場合は、下記の手動手順で出所と変更点を確認する。自動実行では同梱の解析結果を上書きしない。
+- 取得・破損・同意拒否・キャッシュ動作のテストは `python spice/test_run_models.py`。通信やモデル本体は不要。
+
+## 手動で用意する場合
+
 ## 1. 入手と展開
 
 |用途|製品ページと配布元|ZIPから取り出すファイル|

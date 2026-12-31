@@ -49,7 +49,9 @@ KiCadの共通版・SMA専用版でERC、DRC、未配線、回路図との整合
 
 ## 再計算
 
-[メーカー製モデルの入手・配置と再現テスト](spice/README.md)を先に実施する。東芝MOSFETを使う比較手順も同ページに記載。以下の一括計算は結果CSVとPNGを更新する。
+[公式モデルの自動取得と解析](spice/README.md)は、WindowsではngspiceとPythonランチャーを用意し `.\run-models.cmd` を実行する。NumPyを導入済みの環境では `python -u spice/run_models.py` で実行する。公差解析とグラフの別フォルダ出力は `--full`、東芝の比較実験は `--mos` を追加する。
+
+以下は手動での一括再計算。こちらはリポジトリ内の結果CSVとPNGを更新する。
 
 ngspice、Python、NumPyを使用。TIの[1G08](https://www.ti.com/lit/zip/scem642)と[1G132](https://www.ti.com/lit/zip/scem636)からSN74LVC1G08.cirとSN74LVC1G132.cirをローカルで用意し、環境変数X_MODELSにそのフォルダの絶対パス、NGSPICEに実行ファイルを設定。メーカー製モデルは同梱しない。rev-xから次を実行する。
 
