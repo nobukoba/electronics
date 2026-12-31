@@ -2,7 +2,7 @@
 
 USB-C給電の4チャンネル変換器。連続した論理レベルと高速トリガーの両方を扱う。**試作候補は基板 Rev MG とケース MG56**。実測・発注前。ここでは設計判断、図面、検査結果を共有する。
 
-[3Dビューア](rev-m/case/MG56/MG56.html) ・ [組立STEP一式](rev-m/case/MG56/MG56-STEP.zip) ・ [断面図](rev-m/case/MG56/MG56-section.pdf) ・ [基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
+[改善項目・判定一覧](rev-m/MG56-review/README.md) ・ [3Dビューア](rev-m/case/MG56/MG56.html) ・ [組立STEP一式](rev-m/case/MG56/MG56-STEP.zip) ・ [断面図](rev-m/case/MG56/MG56-section.pdf) ・ [基板](rev-m/pcb/ttl2nim-mg.kicad_pcb)
 
 ## [Rev M 系の設計資料](rev-m/)
 
@@ -13,7 +13,7 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 | [ケース](rev-m/case/MG56/) | MG56の試作STL、断面図、寸法検査 |
 | [部品表・実装](rev-m/assembly/) | BOM、CPL、手付け部品と調達候補 |
 | [回路シミュレーション](rev-m/spice/) | 過渡応答、送端抵抗、エッジ時間 |
-| [3次元電磁界解析](rev-m/em3d/) | M54Fの全16ポート、電磁界断面、Touchstoneと収束検査 |
+| [3次元電磁界解析](rev-m/em3d/MG56/) | MG56の全16ポート、材料・格子感度、Touchstoneと収束検査 |
 | [初回測定](rev-m/bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
 
 [設計方針と引き継ぎ](docs/CODEX_HANDOFF.md) ・ [スリット比較](proposals/vents/)

@@ -1,0 +1,4 @@
+# Local ground under sockets, approximated by matching the L2 cutouts.
+for a,b in [(3.5,8),(10,13.05),(30.70,33.75),(35.75,41.65)]:slab(a,b,8,46.8,-1.39)
+for cx in [9,34.75]:
+ for a,b in [(8,10.875),(13.125,20.875),(23.125,30.875),(33.125,40.875),(43.125,46.8)]:slab(cx-1,cx+1,a,b,-1.39)

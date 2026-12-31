@@ -1,5 +1,7 @@
 # Rev M ＋ M54F ｜ 全16ポートの3次元電磁界解析
 
+**[最新のMG基板とMG56の解析](MG56/)**。以下はM54Fの記録。
+
 [結合行列](matrix.png) ・ [磁界断面](field.png) ・ [格子比較](mesh.csv) ・ [時間収束](convergence.csv) ・ [ピーク](peaks.csv) ・ [50 Ω Touchstone](M54F-s16p.zip)
 
 ## 読み方
