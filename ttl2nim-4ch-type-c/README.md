@@ -11,6 +11,7 @@ USB-C給電の4チャンネル変換器。連続した論理レベルと高速�
 | [ケース](rev-m/case/) | M54Fの試作STL、断面図、寸法検査 |
 | [部品表・実装](rev-m/assembly/) | BOM、CPL、手付け部品と調達候補 |
 | [回路シミュレーション](rev-m/spice/) | 過渡応答、送端抵抗、エッジ時間 |
+| [3次元電磁界解析](rev-m/em3d/) | M54Fの全16ポート、電磁界断面、Touchstoneと収束検査 |
 | [初回測定](rev-m/bench/) | 測定点座標、記録用CSV、誤トリガーの切り分け |
 
 [設計方針と引き継ぎ](docs/CODEX_HANDOFF.md) ・ [未採用のスリット拡大案](proposals/vents/)
