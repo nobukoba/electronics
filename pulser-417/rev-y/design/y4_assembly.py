@@ -13,12 +13,14 @@ bom=read(folder/'shared-SMA-BOM.csv')
 cpl=read(folder/'shared-SMA-CPL.csv')
 with (dst/'supply.csv').open(encoding='utf8') as f:
     stock={r['code']:r for r in csv.DictReader(f)}
+gnd=os.getenv('Y4_GND')=='1'
+if gnd:dst=dst.parent/'gnd'
 refs={ref:(code,mpn) for mpn,rs,fp,code in bom[1:] for ref in rs.split(',')}
 assert len(refs)==36 and 'R13' in refs and refs['J1'][0]=='C496550'
 with zipfile.ZipFile(work/'gerber/PP417-Y-single-DRAFT.zip') as z:
     for ext in ['gtl','gbl']:
         layer=z.read(next(k for k in z.namelist() if k.endswith(ext)))
-        assert b'%TO.N,SHIELD*%' in layer and b'G36*' in layer and len(layer)>20000
+        assert (b'%TO.N,GND*%' if gnd else b'%TO.N,SHIELD*%') in layer and b'G36*' in layer and len(layer)>20000
 with (dst/'assembly.csv').open('w',newline='',encoding='utf8') as f:
     w=csv.writer(f,lineterminator='\n')
     w.writerow('ref proposed_code checked_code alt side X Y rotation assembly available minimum_5_including_loss sufficient'.split())

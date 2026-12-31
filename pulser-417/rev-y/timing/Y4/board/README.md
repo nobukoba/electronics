@@ -1,5 +1,7 @@
 # PP417 Rev Y4 基板版
 
+[Rev Y4G 測定点12個の最新版](../gnd/)　J1外皮＝GND 0 V、電池負極＝VEE −2.5 V（安定時）。TP11 VIN、TP12 BASE追加。製造保留。
+
 **試作審査用。製造保留。** [事前基準](PLAN.md)のうち公称波高・半値幅と復帰後の負側は良好。25～120 nsの裾±2 mV、全条件での波高安定性は未達。内部の閾値再交差、電圧低下時の最終パルス、3 Vでの再開、電磁界の精度、SMA嵌合と両面実装は要確認。起動直後の過渡は今回の許容事項。計算値であり、実測・量産保証ではない。
 
 [回路図](circuit.pdf) ・ [KiCad一式](Y4-KiCad.zip) ・ [表](top.png) ・ [裏](bottom.png) ・ [測定点](probes.csv) ・ [SMA 3D](sma-case.zip) ・ [LEMO 3D](lemo-case.zip) ・ [再現手順](RUN.md) ・ [全試験集計](summary.csv)

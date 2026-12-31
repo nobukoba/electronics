@@ -2,7 +2,8 @@
 from pathlib import Path
 import shutil,tempfile,sys,os,subprocess
 root=Path(__file__).resolve().parents[1]
-dest=root/'timing/Y4/board'
+gnd=os.getenv('Y4_GND')=='1'
+dest=root/'timing/Y4'/('gnd' if gnd else 'board')
 dest.mkdir(exist_ok=True)
 opt=dict(R2='330',C2='10p',R7='100k',R6='2k2',R9='2R2',C7='1n5',C10='91p',L1='18nH',L2='27R',R10='100',R11='270',C6='100n',R14='27')
 extras={'270':('0603WAF2700T5E','C22966','UNI-ROYAL','R0603'),
@@ -60,6 +61,25 @@ track('MATCH',(7.7,12.4),(7.37,11.25),w=.32)
          ('C7 blocks DC. R3 applies a small sense current.','R13 across C7 shapes recovery. Use SW1 to stop.'),
          ('L2 = 10 ohm. Omit C14 and R10.','L2 = 27 ohm. DNP C9, C14.'),
          ('3.5 ns','3.4 ns'))
+    if gnd:
+        edit('parts.py',("P='SHIELD'","P='GND'"))
+        edit('board.py',("'SHIELD'", "'GND'"),
+             ("('GND',15.75,16.35,1.35,15.03,17.25)]", """('GND',15.75,16.35,1.35,15.03,17.25),
+ ('VIN',15.85,20.05,.90,16.99,20.48),
+ ('BASE',15.48,10.63,.70,16.54,10.25)]"""),
+             ("silk('C13',16.9,20.65)","silk('C13',16.32,24.96,size=.8)"),
+             ("silk('PP417 Y4',9.8,2,'F')","""silk('PP417 Y4G',9.8,2,'F')
+silk('G = GND 0V    2 = VEE -2.5V',15.1,1.0)
+silk('11 VIN  B BASE',8.9,2.85)"""),
+             ("silk(str(i) if n!=P else 'G'", "silk('B' if i==12 else str(i) if n!=P else 'G'"))
+        edit('schematic.py',("'GND','power_in'","'VEE','power_in'"),("'GND','passive'","'VEE','passive'"),('SW1 ON feeds VIN. SHIELD = regulated +2.5 V.','GND = 0 V (J1 shell, regulated rail).'),
+             ('VEE = battery negative. Do not ground VEE.','VEE = -2.5 V (battery negative).'),
+             ("text('R1 / C1", "text('U1-U5 pin VEE = IC GND, not J1 GND.',19,193,1.22)\ntext('R1 / C1"),('2.93 V (VIN nominal)','2.93 V (VIN - VEE)'),
+             ('reference = SHIELD only','reference = GND (0 V)'),
+             ('1 BAT_P    2 VEE    G SHIELD (3, 10)','1 BAT_P    2 VEE (-2.5 V)    G GND (3, 10)'),
+             ('Probe J1 with one 50 ohm termination.',"11 VIN (SW1 on)    B = 12 BASE (Q1)',116,181)\ntext('Probe J1 with one 50 ohm termination."),
+             ("termination.',116,181","termination.',116,186"),
+             ('REV Y4    |','REV Y4G   |'),('(rev "Y4")','(rev "Y4G")'))
     def run(*args):
         try:subprocess.run(args,cwd=work,check=True)
         except subprocess.CalledProcessError:
