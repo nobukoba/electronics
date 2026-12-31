@@ -41,11 +41,13 @@ Rev Wのオープンドレイン直駆動を分離。U3 [SN74LVC1G08DCKR](https:
 
 ## 試作前チェック
 
+[5台分の実装条件・納期・日本向け送料](assembly/jlc-review.md) ｜ [AI向け引き継ぎ](../AGENTS.md)
+
 KiCadの共通版・SMA専用版でERC、DRC、未配線、回路図との整合性を確認。各構成の[製造セット](packages/)ごとにGerber、BOM、CPLを揃える。Dualはペースト開口が違う。J1は片方のみ。SMA専用版にはLEMOを実装できない。[SMAケース](compact/sma-case.zip)と[LEMOケース](compact/lemo-case.zip)は標準構成用。SMAの[ナット隙間](compact/nut-check.csv)とLEMOの[部品隙間](compact/lemo-gaps.csv)は公称モデルでの確認。Dualは再確認が必要。
 
 **[調達メモと代替候補](assembly/sourcing.md)**　L1、DualのL2とも村田LQW18ANに変更。パッド外幅を2.00 mmに縮小。旧Gerberとは混用しない。
 
-[JLC取得時の表示](assembly/availability.csv)でQ1 51,226、U3 92,819、[L1](https://jlcpcb.com/partdetail/C98085)は25,532、[Dual用L2](https://jlcpcb.com/partdetail/C98072)は8,485、LEMOは0。予約なし。両面Standard PCBAで[実装指示](jlcpcba/assembly-notes.txt)に従い、U3・Q1の裏面回転、J1後付け手はんだ、共通ランドの吸い込み、板厚、面付けと部品引当をJLCに確認してから発注する。
+[JLC取得時の表示](assembly/availability.csv)でQ1 51,207、U3 92,819、[L1](https://jlcpcb.com/partdetail/C98085)は25,544、[Dual用L2](https://jlcpcb.com/partdetail/C98072)は8,485、LEMOは0。予約なし。両面Standard PCBAで[実装指示](jlcpcba/assembly-notes.txt)に従い、U3・Q1の裏面回転、J1後付け手はんだ、共通ランドの吸い込み、板厚、面付けと部品引当をJLCに確認してから発注する。
 
 電池を入れたらTP3/TP10（SHIELD）を基準にTP2が約−2.5 Vか確認。**同軸接続中に接地クリップをTP2へつながない。** TP6→TP7→TP8→TP9の順に低容量プローブで追う。最終波形はプローブを外し同軸と50 Ω終端で記録する。
 
