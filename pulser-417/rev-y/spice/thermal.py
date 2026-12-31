@@ -42,7 +42,7 @@ def probe(job, step=10, circuit=None, quick=False, inspect_edges=False):
     if t[-1] < stop-.01 or not np.isfinite(data).all():
         if step == 1:
             raise RuntimeError((job,t[-1]))
-        return probe(job,{10:5,5:2,2:1}[step],circuit,quick,inspect_edges)
+        return probe(job,{25:10,10:5,5:2,2:1}[step],circuit,quick,inspect_edges)
     v, be, pin, current, logic, rail = data[1:13:2]*1000
     below = v < -10
     hits = int(np.count_nonzero(below[1:] & ~below[:-1]))

@@ -1,0 +1,2 @@
+temp,maxstep_ns,rail_V,cable_m,clk_us,samples,logicmax_V,min_mV,max_mV,hits,collector_V,max_early_step_ns
+25,3,2.25,3,99.8997660867,44072,2.232804210969,-714.3987374991,9.073855378678,1,2.3444153500253804,0.007970829996473583
