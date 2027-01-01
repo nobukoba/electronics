@@ -1,5 +1,7 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
+[現行の開発指示とRev Iの設計方針](AGENTS.md) ｜ USB-C 5 V入力、HV用LEMO 1個、MONは基板パッド。以下のRev F以前の記録には旧仕様を含む。製造・通電は保留。
+
 **Rev F　仮配置の三次元全波・静電界解析、寄生容量を反映した回路解析、低圧計測点12か所を追加。製造・通電保留。**
 
 [開発方法と注意点](DEVELOPMENT.md) ｜ [解析の結果と判定](rev-f/README.md) ｜ [計測点と記録用紙](rev-f/bench/README.md) ｜ [再計算の手順](rev-f/REPRODUCE.md)
