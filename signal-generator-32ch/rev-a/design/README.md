@@ -8,8 +8,8 @@
 |必須|USB-C、個別CC抵抗、ESD、FT2232HLとSN74AVC4T245を使用。M5受信、M4送信|5 V外部給電時・USB単独時の突入電流、電源順序、絶対最大定格を確認。D+/D−は90 Ω差動目標|
 |必須|125 MHzをG11へ。MX25V8035FM1IでSPI x1起動予定、M[2:0]=001、JTAGはUSBと治具接点|Flash電圧、SOIC幅、QE、Vivadoの間接書込対応、DONE/INITと起動中のI/O状態を確認。TP1〜6は2V5/GND/TCK/TMS/TDI/TDO。TP7〜14はPROGRAM_B/INIT_B/DONE/arm/gap2/1V0/1V8/EXT5|
 |必須|6層1.6 mm、90 × 72 mm。L1/L4/L6信号、L2/L3/L5を暫定GND|電源線は信号層に分配。参照面を変更する際は再解析が必要。BGA脱出で裏面デカップリングやピン再配置が必要になる可能性。層変更部のGNDビアと差動内スキューを検証|
-|必須|[KEL 8831Eの部品面図](https://www.kel.jp/files/user/product_design/assets/pdf/c_8822E_en.pdf#page=5)から68極の独自フットプリント|端子穴0.8 mmは図面最小値。めっき後の穴公差と基板端、嵌合を確定。取付穴2.3 mm。J1の1〜4をGND、5+2chをP、6+2chをNとした仮説は[HUL資料](https://openit.kek.jp/project/HUL/public/hul/HUL_UserGuide.pdf#page=12)だけでは確定できない|
-|必須|KELを含む全部品をJLCPCBへ依頼する前提。ケースは4点支持、吸排気スリット|手はんだ対象の調達可否、隙間、剛性、温度試験を確認。全実装可否の確定まで発注保留|
+|必須|[KEL 8831Eの部品面図](https://www.kel.jp/files/user/product_design/assets/pdf/c_8822E_en.pdf#page=5)から68極の独自フットプリントを作成。第11版で[3M P50E](../jlcpcba/quote-11.md)に更新|端子穴0.8 mmは図面最小値。めっき後の穴公差と基板端、嵌合を確定。取付穴2.3 mm。J1の1〜4をGND、5+2chをP、6+2chをNとした仮説は[HUL資料](https://openit.kek.jp/project/HUL/public/hul/HUL_UserGuide.pdf#page=12)だけでは確定できない|
+|必須|J1を含む全部品をJLCPCBへ依頼する前提。ケースは4点支持、吸排気スリット|手はんだ対象の調達可否、隙間、剛性、温度試験を確認。全実装可否の確定まで発注保留|
 
 ## 再現方法
 

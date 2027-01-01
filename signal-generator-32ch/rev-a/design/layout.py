@@ -15,7 +15,7 @@ for row in csv.DictReader(open('assembly/CPL-A-DRAFT.csv')):
     if r=='J1':y+=1.5
     if int(row['Rotation'])%180:w,h=h,w
     a+=rect(x,y,w,h,'#d9b376' if r[0] in 'CR' else '#071e30')
-    if r[0] not in 'CR':a+=label(x,y+.4,{'U2':'FT2232HL','U7':'93LC56','U1':'Spartan-7','J1':'J1    KEL  8831E   /   68 contacts'}.get(r,r),'white',1.7 if r in ['J1','U1'] else 1.1)
+    if r[0] not in 'CR':a+=label(x,y+.4,{'U2':'FT2232HL','U7':'93LC56','U1':'Spartan-7','J1':'J1    3M P50E   /   68 contacts'}.get(r,r),'white',1.7 if r in ['J1','U1'] else 1.1)
 import json
 for ref,p,n,x,y,*_ in json.loads(Path('design/copper.json').read_text())['pads']:
     if ref.startswith('TP'):a+=rect(x,y,1,1,'#fed47f',.5)
@@ -34,7 +34,7 @@ usb_x=95-(float(cpl['J2']['Mid X'])+2.5)
 assert abs(usb_x-rear_x)>5+6 and dc_x-4>3+5
 assert abs((72-float(cpl['J3']['Mid Y']))-7.2+3)<1e-6
 a+=label(29.5,3,'USB-C')+label(dc_x,3,'DC 5 V')
-a+=label(45,70,'KEL opening in front wall')+label(45,79,'16 slots    /    6 × 3.2 mm    /    pitch 4.7 mm    /    clearance study only')
+a+=label(45,70,'J1 opening in front wall')+label(45,79,'16 slots    /    6 × 3.2 mm    /    pitch 4.7 mm    /    clearance study only')
 Path('case/lid.svg').write_text(a+'</svg>',encoding='utf8')
 a=start.replace('-10 -14 110 97','-7.5 -14 110 97').replace('x="-10"','x="-7.5"')
 a+=label(47.5,-8,'SG32    /    REAR PANEL     •     EXTERNAL VIEW',s=2.65)

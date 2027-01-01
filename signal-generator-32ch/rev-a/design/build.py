@@ -35,7 +35,7 @@ for row in csv.DictReader(open('../spartan7/pinout.csv')):
         u[p]='CH%02d_%s'%(int(row['ch']),pn);kel.append(u[p])
 assert len(set(kel[4:]))==64
 add('U1','XC7S15-2FTGB196C','Package_BGA:Xilinx_FTGB196',45,33,u,'C1521909',names=balls)
-add('J1','8831E-068-170L-F','SG32:KEL_8831E_068',45,65.5,kel)
+add('J1','P50E-068P1-SR1-EA','SG32:3M_P50E_068P1_SR1',45,65.5,kel,'C17320603')
 add('J2','USB4105-GF-A','SG32:USB4105_SG32',29.5,3.675,{**{side+str(i):n for side in 'AB' for i,n in zip([1,4,5,6,7,8,9,12],['GND','VBUS','CC'+side,'USB_P','USB_N','-','VBUS','GND'])},'SH':'GND'},'C3020560',180)
 add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'EXT5 GND -','C3096093',0,'CENTER SLEEVE SHUNT')
 # FT2232HL. ADBUS0..3 are TCK/TDI/TDO/TMS, UART B is independent.
@@ -169,14 +169,14 @@ for w,h,l in [(1.6,1.25,'F.Fab'),(2,1.7,'F.CrtYd')]:
     osc+=line(-w,-h,w,-h,l)+line(w,-h,w,h,l)+line(w,h,-w,h,l)+line(-w,h,-w,-h,l)
 osc+=line(-1.65,1.72,-.95,1.72)
 (lib/'HCI_1532H.kicad_mod').write_text(osc+')')
-mod='(footprint "KEL_8831E_068" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
+mod='(footprint "3M_P50E_068P1_SR1" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
 for i in range(68):
     col=i//2;x=20.955-1.27*col;y=-3.81+1.905*(col%2)+3.81*(i%2)
     mod+=f'(pad "{i+1}" thru_hole {"rect" if i==0 else "circle"} (at {x:.3f} {y:.3f})(size 1.3 1.3)(drill 0.8)(layers "*.Cu" "*.Mask"))'
 for x in [-26.67,26.67]:mod+=f'(pad "" np_thru_hole circle (at {x} 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask"))'
 for w,t,b,la in [(29.155,-4.8,7.8,'F.Fab'),(29.65,-5.3,8.3,'F.CrtYd'),(29.155,-4.8,5.9,'F.SilkS')]:
     mod+=line(-w,t,w,t,la)+line(-w,t,-w,b,la)+line(w,t,w,b,la)+line(-w,b,w,b,la)
-(lib/'KEL_8831E_068.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
+(lib/'3M_P50E_068P1_SR1.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
 # Derived from the KiCad 10 library (CC BY-SA 4.0 with library exception).
 key='USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal'
 usb=(Path(k.__file__).parents[3]/'share/kicad/footprints/Connector_USB.pretty'/(key+'.kicad_mod')).read_text(encoding='utf8')
@@ -241,7 +241,7 @@ for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
     zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2));zone.SetMinThickness(k.FromMM(.15))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
-for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('KEL 68    HR-TDC',45,58),('TEST',78,17)]:
+for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('J1  68    HR-TDC',45,58),('TEST',78,17)]:
     t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(150000);board.Add(t)
 from route import route
 route(board,fps,nets,pt)
@@ -358,7 +358,7 @@ def note(t,x,y,size=2):
     items.append(f'(text "{t}" {at(x,y)} {fx(size,"(justify left)")} (uuid {uid(t)}))')
 note('SG32    /    REV A     +     DEVELOPMENT ONLY',14,12,3)
 note('01   XC7S15   /   FTGB196',14,24)
-note('02   KEL   /   PINOUT UNVERIFIED',141,24)
+note('02   3M P50E   /   PINOUT UNVERIFIED',141,24)
 note('03   USB CONTROL',244,24)
 note('04   CONFIG / CLOCK',363,24)
 note('05   BIAS  /  POWER  /  TEST POINTS',141,116)

@@ -37,3 +37,51 @@ for ref,rot,xy in [('U6',270,(9.8625,44.05)),('Y1',180,(63.1,31.15))]:
     pos=f.FindPadByNumber('1').GetPosition()-origin
     assert abs(pos.x/1e6-xy[0])<1e-5 and abs(72+pos.y/1e6-xy[1])<1e-5
     print(ref,'pin 1 top-left coordinates mm',xy,'JLC rotation',rot)
+
+# 3M TS-1144, 68-contact top view. Coordinates in nm from lower left.
+j=b.FindFootprintByReference('J1')
+assert j.GetValue()=='P50E-068P1-SR1-EA' and j.GetLayer()==k.F_Cu
+assert j.GetOrientationDegrees()==0
+pins=set()
+for x0 in range(17):
+    for row,first in enumerate((1,3,2,4)):
+        pin=first+4*x0
+        pad=j.FindPadByNumber(str(pin))
+        v=pad.GetPosition()-origin
+        assert (v.x,-v.y)==(65955000-2540000*x0-(row%2)*1270000,10310000-row*1905000),pin
+        assert tuple(pad.GetDrillSize())==(800000,800000)
+        if pin<=4:assert pad.GetNetname()=='/GND'
+        pins.add(pin)
+assert len(pins)==68
+assert (float(cpl['J1']['Mid X']),float(cpl['J1']['Mid Y']),int(cpl['J1']['Rotation']))==(45,7.4525,0)
+print('3M J1 layout OK, pin 1 upper right. JLC model alignment requires preview.')
+
+# Component-side assembly aid, generated from the checked board.
+art = ["""<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="444" viewBox="0 0 1100 444">
+<rect width="1100" height="444" fill="#f6f8fb"/>
+<g font-family="Arial, sans-serif" fill="#153151">
+<text x="45" y="42" font-size="24" font-weight="bold">SG32   /   J1    ·    3M P50E-068P1-SR1-EA</text>
+<text x="45" y="72" font-size="17">Component side   ·   FPGA above   ·   Pin 1 at upper right   ·   All 68 contacts soldered</text>
+<path d="M45 98 H1055 V346 H45 Z" fill="#105653"/>
+<rect x="83.52" y="165" width="932.96" height="145" fill="none" stroke="#e7f9f3" stroke-width="2"/>
+<path d="M875.28 133 h20 l-10 15 Z" fill="#ffe085"/>
+<text x="885" y="124" font-size="19" text-anchor="middle" fill="#fff">1</text>
+<text x="550" y="137" text-anchor="middle" font-size="16" fill="#fff">PCB TOP   /   68 PTH   +   2 NPTH</text>
+<path d="M45 346 H1055" stroke="#143637" stroke-width="4"/>
+<text x="76" y="375" font-size="16">BOARD EDGE</text>
+<path d="M550 318 V387 M539 375 L550 387 L561 375" fill="none" stroke="#e57a29" stroke-width="5"/>
+<text x="550" y="421" text-anchor="middle" font-size="19" font-weight="bold">MATING FACE   /   CABLE</text>"""]
+for pad in j.Pads():
+    v=pad.GetPosition()-origin
+    x=550+16*(v.x/1e6-45)
+    y=346+16*v.y/1e6
+    pin=pad.GetNumber()
+    if not pin:
+        art.append(f'<circle cx="{x}" cy="{y}" r="18.4" fill="#f6f8fb"/>')
+        continue
+    if pin=='1':
+        art.append(f'<rect x="{x-10.4}" y="{y-10.4}" width="20.8" height="20.8" fill="#ffe085"/>')
+    else:
+        art.append(f'<circle cx="{x}" cy="{y}" r="10.4" fill="#ecbb6e"/>')
+    art.append(f'<text x="{x}" y="{y+4}" text-anchor="middle" font-size="11" font-weight="bold">{pin}</text>')
+Path('assembly/J1-top.svg').write_text(''.join(art)+'</g></svg>',encoding='utf8')

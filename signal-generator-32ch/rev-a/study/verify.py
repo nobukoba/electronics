@@ -8,7 +8,7 @@ for l in (root.parent/'jlcpcba/SG32-RevA-QUOTE-02.sha256').read_text().splitline
     h,f=l.split()
     if f=='pcb/geometry.json' or f.endswith('.zip'):
         assert hashlib.sha256((root.parent/f).read_bytes()).hexdigest()==h
-for l in (root.parent/'jlcpcba/SG32-RevA-QUOTE-10.sha256').read_text().splitlines():
+for l in (root.parent/'jlcpcba/SG32-RevA-QUOTE-11.sha256').read_text().splitlines():
     h,f=l.split()
     assert hashlib.sha256((root.parent/f).read_bytes()).hexdigest()==h
 assert len(table('sweep.csv'))==22 and all(int(r['pass'])==32 for r in table('sweep.csv') if r['gap_ns']=='2')

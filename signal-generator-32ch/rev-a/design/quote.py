@@ -83,6 +83,6 @@ with tempfile.TemporaryDirectory() as td:
         for f in files:archive.write(f,f.name)
     with zipfile.ZipFile(z) as archive:
         assert archive.testzip() is None and len(archive.namelist())==12
-    paths=[z,Path('assembly/BOM-A-DRAFT.csv'),Path('assembly/CPL-A-DRAFT.csv'),Path('assembly/CPL-JLC-DRAFT.csv'),Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/sg32.kicad_dru'),Path('pcb/geometry.json')]
+    paths=[z,Path('assembly/BOM-without-J1.csv'),Path('assembly/CPL-without-J1.csv'),Path('assembly/BOM-A-DRAFT.csv'),Path('assembly/CPL-A-DRAFT.csv'),Path('assembly/CPL-JLC-DRAFT.csv'),Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/sg32.kicad_dru'),Path('pcb/geometry.json')]
     z.with_suffix('.sha256').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.as_posix()+'\n' for f in paths))
     print('LOCAL QUOTE ONLY',z)

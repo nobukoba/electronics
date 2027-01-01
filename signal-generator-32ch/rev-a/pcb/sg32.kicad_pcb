@@ -20358,7 +20358,7 @@
 			)
 		)
 	)
-	(footprint "SG32:KEL_8831E_068"
+	(footprint "SG32:3M_P50E_068P1_SR1"
 		(layer "F.Cu")
 		(uuid "d0ad173c-2fe5-4974-930e-9bb3f9199836")
 		(at 145 125.5)
@@ -20372,7 +20372,7 @@
 				)
 			)
 		)
-		(property "Value" "8831E-068-170L-F"
+		(property "Value" "P50E-068P1-SR1-EA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26240,7 +26240,7 @@
 			)
 		)
 	)
-	(gr_text "KEL 68    HR-TDC"
+	(gr_text "J1  68    HR-TDC"
 		(at 145 118 0)
 		(layer "F.SilkS")
 		(uuid "0245a90c-145b-4976-8004-45baf5c2df0e")

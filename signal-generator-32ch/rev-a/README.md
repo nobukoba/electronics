@@ -1,10 +1,10 @@
 # SG32 Rev A　設計中・発注不可
 
-[最新の電源修正・BGA解析・台数別コスト](study/)　[第10版の自動見積とDFM結果](jlcpcba/quote-10.md)　J1調達・DFM確認待ち。発注保留。旧予算は比較用。
+[最新の電源修正・BGA解析・台数別コスト](study/)　[第11版の3Mコネクタ実装・見積](jlcpcba/quote-11.md)　J1調達・DFM確認待ち。発注保留。旧予算は比較用。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 
-[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第10版](jlcpcba/SG32-RevA-QUOTE-10.zip)
+[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第11版](jlcpcba/SG32-RevA-QUOTE-11.zip)
 
 AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可は32 bit。目標は第1パルスの下降から第2パルスの上昇までのLow幅1 nsまたは2 ns。PCは事前設定のみ。[UART受信とマスク更新の論理試験済み](../spartan7/fit.md)。
 
