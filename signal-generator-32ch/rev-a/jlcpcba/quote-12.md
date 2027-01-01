@@ -43,3 +43,16 @@ J3はPJ-102AH、5.5×2.1 mmプラグ、センタープラス安定化5 V専用�
 [GSI LYCCA資料 p.12](https://web-docs.gsi.de/~wolle/PreSPEC/FAST_BEAMS/LYCCA/PAPER/lycca-june-2008.pdf#page=12)は68極の基板側KEL 8831E-068-170Lと3M Robinson Nugent P50E-068P1-SR1-TGを同等と明記。[DigiKeyの旧型番ページ](https://www.digikey.com/en/products/detail/3m/P50E-068P1-SR1-TG/1240085)は後者の直接代替に[P50E-068P1-SR1-EA](https://www.digikey.jp/en/products/detail/3m/P50E-068P1-SR1-EA/1802260)を指定。[KEL p.5](https://www.kel.jp/files/user/product_design/assets/pdf/c_8822E_en.pdf#page=5)と[3M TS-1144 p.2](https://multimedia.3m.com/mws/media/218539O/3mtm-050-in-boardmount-plug-050-strt-ra-thruhole-ts1144.pdf#page=2)の68極寸法は58.31、53.34、46.31、41.91 mmで一致。
 
 既存ケーブル用には第11版の3M品が有力。GSIのケーブル例は8825Eであり、手元の8822E-068-171-FとEAの組合せのメーカー保証は未確認。旧版の端子番号、ラッチ、導通、GNDとP/Nを確認するまで接続保留。第12版のFX2用基板には取り付けない。今回の追補は調査記録のみ。
+
+## 2027-01-02　第三メーカーの在庫調査
+
+既存のKEL 8822E-068-171-F用に、68極、1.27 mm、基板側オス、ライトアングルで2台分を調査。JLCPCB部品ページの表示は下記。在庫は未確保。
+
+|品番・仕様|JLC実装在庫|採用を保留した理由|
+|---|---:|---|
+|[XKB X1321WR-2x34J-C40D18](https://www.lcsc.com/product-detail/C2881853.html)|[500](https://jlcpcb.com/partdetail/C2881853)|2×34、嵌合ピン長4 mmのピンヘッダ。KEL用のガイド、ロック、接触形状の適合を確認できず|
+|[Harwin M55-7106842R](https://www.harwin.com/products/M55-7106842R)|[21](https://jlcpcb.com/partdetail/C17675391)|Archer Kontrol表面実装。専用嵌合系でKELとの相互接続根拠なし|
+|[TE ERNI 154766-E](https://www.te.com/en/product-154766-E.html)|[12](https://jlcpcb.com/partdetail/C17449815)|SMC基板間用、表面実装。KELケーブルの適合根拠なし|
+|比較用 3M P50E-068P1-SR1-EA|[0](https://jlcpcb.com/partdetail/C17320603)|JLCPCB自社在庫なし。別調達候補|
+
+ヒロセHIF6、FX2、フジクラDHDも含め、調査した範囲で第三メーカーの在庫品に嵌合とロックを裏付ける資料なし。第11版のJ1をこれらに置換しない。第12版はFX2専用のまま。設計変更、発注なし。
