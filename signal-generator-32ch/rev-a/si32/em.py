@@ -38,7 +38,7 @@ for pin,(net,x,y) in j1.items():
     if pin>4:
         assert np.allclose(geo[net][-1][2],[x,y])
         fr.AddCylinder([x,y,0],[x,y,1.6],radius=.85,priority=3)
-    metal.AddCylinder([x,y,0],[x,y,1.6],radius=.40,priority=5)
+    metal.AddCylinder([x,y,0],[x,y,1.6],radius=.45,priority=5)
     for h in [0,1.6]:
         metal.AddCylinder([x,y,h-.015],[x,y,h+.015],radius=.65,priority=6)
     if pin<=4:continue

@@ -1,10 +1,10 @@
 # SG32 Rev A　設計中・発注不可
 
-**[第12版・2台分の見積と解析](jlcpcba/quote-12.md)**　ヒロセ専用基板。[ケース](case/)と[波形](si32/)。発注保留。以下の旧版記載より第12版の記録を優先。
+**[第13版・KEL後付けと2台の見積もり](jlcpcba/quote-13.md)**　[基板とケースの原寸図](assembly/KEL-fit-A4.pdf) ｜ [ケース](case/) ｜ [波形](si32/)。J1は手持ち品。工場実装はその他129点。発注保留。旧版よりこの指定を優先。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 
-[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第11版](jlcpcba/SG32-RevA-QUOTE-11.zip)
+[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第13版](jlcpcba/SG32-RevA-QUOTE-13.zip)
 
 AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可は32 bit。目標は第1パルスの下降から第2パルスの上昇までのLow幅1 nsまたは2 ns。PCは事前設定のみ。[UART受信とマスク更新の論理試験済み](../spartan7/fit.md)。
 
@@ -17,7 +17,7 @@ AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可�
 |[design](design/README.md)|設計判断、生成スクリプト、検証条件|
 |[schematics](schematics/sg32.kicad_sch)|[回路図PDF](schematics/sg32.pdf)、[論理端子表](schematics/connections.csv)、[ERC](schematics/erc.txt)|
 |[pcb](pcb/sg32.kicad_pcb)|[表層銅箔・シルクPDF](pcb/top.pdf)、外形、配置、[電源配線図](pcb/power.pdf)、[DC概算](pcb/drop.csv)、[DRC](pcb/drc.txt)|
-|[assembly](assembly/BOM-A-DRAFT.csv)|暫定BOMと[JLC用CPL](assembly/CPL-JLC-DRAFT.csv)|
+|[assembly](assembly/BOM-without-J1.csv)|J1除外BOMと[JLC用CPL](assembly/CPL-without-J1.csv)|
 |[jlcpcba](jlcpcba/README.md)|部品手配、実装、製造可否の確認リスト|
 |[case](case/README.md)|従来のMG57を参考にした新規筐体の寸法検討|
 |[spice](spice/README.md)|受端波形の検証条件|
@@ -30,6 +30,3 @@ KiCad 10.0.9。回路図と基板は別フォルダのため個別に開く。�
 667個の論理端子番号について回路図、PCB、接続表が一致。実装対象は126点、別に固定穴4個とテストパッド14個。ERC 0件は受動端子としての接続検査で、端子方向・電源条件は保証しない。LVDSは全32対の導通を設計データ上で確認。KiCadの未接続・DRC違反・フットプリントエラーは各0件。[新しい配線間隔とDC計算条件](design/README.md)を参照。FT2232HLのD+/D−、CC、EEPROM、JTAG、UART、SPI Flashの信号を配線済み。[書き込みと起動](../spartan7/debug-boot.md)を参照。125 MHzと起動制御線も配線済み。電源・GNDの導通は設計データ上で確認。電圧、熱、保護回路は未検証。[見積専用ZIPと再出力手順](jlcpcba/README.md)を用意。製造承認は保留。
 
 最優先の確認はGN-1644-1の入力コネクタ回路図と実ケーブルの両端導通表。現状のJ1番号は仮。受信器に接続しないこと。
-
-
-

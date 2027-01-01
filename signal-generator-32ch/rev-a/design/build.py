@@ -35,7 +35,7 @@ for row in csv.DictReader(open('../spartan7/pinout.csv')):
         u[p]='CH%02d_%s'%(int(row['ch']),pn);kel.append(u[p])
 assert len(set(kel[4:]))==64
 add('U1','XC7S15-2FTGB196C','Package_BGA:Xilinx_FTGB196',45,33,u,'C1521909',names=balls)
-add('J1','FX2-68P-1.27DSL(71)','SG32:HRS_FX2_68P_DSL',43.73,65.5,kel,'C3140180')
+add('J1','8831E-068-170L-F','SG32:KEL_8831E_068',45,65.5,kel)
 add('J2','USB4105-GF-A','SG32:USB4105_SG32',29.5,3.675,{**{side+str(i):n for side in 'AB' for i,n in zip([1,4,5,6,7,8,9,12],['GND','VBUS','CC'+side,'USB_P','USB_N','-','VBUS','GND'])},'SH':'GND'},'C3020560',180)
 add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'RAW5 GND -','C3096093',0,'CENTER SLEEVE SHUNT')
 # FT2232HL. ADBUS0..3 are TCK/TDI/TDO/TMS, UART B is independent.
@@ -173,14 +173,14 @@ for w,h,l in [(1.6,1.25,'F.Fab'),(2,1.7,'F.CrtYd')]:
     osc+=line(-w,-h,w,-h,l)+line(w,-h,w,h,l)+line(w,h,-w,h,l)+line(-w,h,-w,-h,l)
 osc+=line(-1.65,1.72,-.95,1.72)
 (lib/'HCI_1532H.kicad_mod').write_text(osc+')')
-mod='(footprint "HRS_FX2_68P_DSL" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
+mod='(footprint "KEL_8831E_068" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
 for i in range(68):
-    col=i//2;x=20.955-1.27*((col-1)%34);y=-3.81+1.905*(col%2)+3.81*(i%2)
-    mod+=f'(pad "{i+1}" thru_hole {"rect" if i==2 else "circle"} (at {x:.3f} {y:.3f})(size 1.3 1.3)(drill 0.8)(layers "*.Cu" "*.Mask"))'
-for x in [-24.265,24.265]:mod+=f'(pad "" np_thru_hole circle (at {x} 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask"))'
-for w,t,b,la in [(26.615,-4.8,11,'F.Fab'),(27.115,-5.3,11.5,'F.CrtYd'),(26.615,-4.8,5.9,'F.SilkS')]:
+    col=i//2;x=20.955-1.27*col;y=-3.81+1.905*(col%2)+3.81*(i%2)
+    mod+=f'(pad "{i+1}" thru_hole {"rect" if i==0 else "circle"} (at {x:.3f} {y:.3f})(size 1.3 1.3)(drill 0.9)(layers "*.Cu" "*.Mask"))'
+for x in [-26.67,26.67]:mod+=f'(pad "" np_thru_hole circle (at {x} 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask"))'
+for w,t,b,la in [(29.155,-4.8,12.6,'F.Fab'),(29.655,-5.3,13.1,'F.CrtYd'),(29.155,-4.8,5.9,'F.SilkS')]:
     mod+=line(-w,t,w,t,la)+line(-w,t,-w,b,la)+line(w,t,w,b,la)+line(-w,b,w,b,la)
-(lib/'HRS_FX2_68P_DSL.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
+(lib/'KEL_8831E_068.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
 # Derived from the KiCad 10 library (CC BY-SA 4.0 with library exception).
 key='USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal'
 usb=(Path(k.__file__).parents[3]/'share/kicad/footprints/Connector_USB.pretty'/(key+'.kicad_mod')).read_text(encoding='utf8')
@@ -245,7 +245,7 @@ for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
     zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2));zone.SetMinThickness(k.FromMM(.15))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
-for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('A1',65,58.5),('J1  68    HR-TDC',45,58),('TEST',78,17)]:
+for txt,x,y in [('SG32   REV A   Q13',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('J1   KEL 68   HAND',45,58),('TEST',78,17)]:
     t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(150000);board.Add(t)
 from route import route
 route(board,fps,nets,pt)
@@ -378,11 +378,11 @@ def note(t,x,y,size=2):
     items.append(f'(text "{t}" {at(x,y)} {fx(size,"(justify left)")} (uuid {uid(t)}))')
 note('SG32    /    REV A     +     DEVELOPMENT ONLY',14,12,3)
 note('01   XC7S15   /   FTGB196',14,24)
-note('02   HRS FX2   /   PINOUT UNVERIFIED',141,24)
+note('02   KEL 68 HAND FIT   /   PINOUT UNVERIFIED',141,24)
 note('03   USB CONTROL',244,24)
 note('04   CONFIG / CLOCK',363,24)
 note('05   BIAS  /  POWER  /  TEST POINTS',141,116)
-note('J1 polarity and pairing are provisional. Do not connect to HR-TDC.',14,344,1.55)
+note('J1 hand fit after assembly. Pairing provisional. Do not connect to HR-TDC.',14,344,1.55)
 note('J3 regulated 5 V only, center positive. J2 VBUS powers separate USB bridge. All passives shown by net.',14,350,1.55)
 layout={'U1':(68,38,32),'J1':(185,38,10),'J2':(262,38,10),'U2':(322,38,12),'D1':(267,78,12),'U3':(383,38,12),'Y1':(399,65,12)}
 note('06   USB JTAG + UART   /   TRANSLATION',466,24)

@@ -1,6 +1,6 @@
 J1,provisional_net,x_mm,y_mm,far_pin,receiver_net,continuity,source
-1,GND,22.775,61.69,,,,
-2,GND,22.775,65.5,,,,
+1,GND,65.955,61.69,,,,
+2,GND,65.955,65.5,,,,
 3,GND,64.685,63.595,,,,
 4,GND,64.685,67.405,,,,
 5,CH00_P,63.415,61.69,,,,

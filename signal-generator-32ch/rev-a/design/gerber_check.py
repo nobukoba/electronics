@@ -11,7 +11,7 @@ def read(ext):
 vias={(o.x,o.y):[] for o in read('sg32-PTH.drl') if isinstance(o,Flash) and o.aperture.diameter==.2}
 assert len(vias)==388
 assert len([n for n in z.namelist() if n.endswith('.drl')])==1
-holes={(26.61,65.72):.325,(32.39,65.72):.325,(19.465,6.5):1.15,(67.995,6.5):1.15,
+holes={(26.61,65.72):.325,(32.39,65.72):.325,(18.33,6.5):1.15,(71.67,6.5):1.15,
        **{(x,y):1.1 for x in (4,86) for y in (4,68)}}
 profile=read('.gm1')
 assert len(profile)==20 and all(isinstance(o,Line) for o in profile[:4])
@@ -19,7 +19,12 @@ for i,((x,y),r) in enumerate(sorted(holes.items())):
     for arc,sign in zip(profile[4+2*i:6+2*i],(1,-1)):
         assert isinstance(arc,Arc) and not arc.clockwise
         assert all(abs(u-v)<1e-6 for u,v in zip((arc.x1,arc.y1,arc.x2,arc.y2,arc.cx,arc.cy),(x+sign*r,y,x-sign*r,y,-sign*r,0)))
-assert len(read('sg32-PTH.drl'))==463
+drills=read('sg32-PTH.drl')
+assert len(drills)==463
+j1={(round(f.x,4),round(f.y,4)) for f in drills if isinstance(f,Flash) and abs(f.aperture.diameter-.9)<1e-6}
+expected={(round(65.955-i*1.27,4),round(10.31-(i%2)*1.905-row*3.81,4)) for i in range(34) for row in (0,1)}
+assert j1==expected and len(j1)==68, j1^expected
+print('KEL: all 68 plated 0.90 mm holes match the drawing')
 print('8 round NPTH profiles and 463 plated features')
 for ext in ['.gtl','.g1','.g2','.g3','.g4','.gbl']:
     objects=read(ext)
