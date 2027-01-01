@@ -9,7 +9,7 @@ def run(*args):
     subprocess.run(args,check=True,stdout=subprocess.DEVNULL if args[0]==cli else None)
 run(cli,'sch','erc','--exit-code-violations','-o','schematics/erc.txt','schematics/sg32.kicad_sch')
 run(cli,'pcb','drc','--exit-code-violations','--refill-zones','--all-track-errors','-o','pcb/drc.txt',pcb)
-for check in ('check','extract','jlc_cpl'):run(sys.executable,'design/'+check+'.py')
+for check in ('check','extract','jlc_cpl','fab_check'):run(sys.executable,'design/'+check+'.py')
 layers='F.Cu In1.Cu In2.Cu In3.Cu In4.Cu B.Cu F.Mask B.Mask F.Silkscreen B.Silkscreen Edge.Cuts'.split()
 ext='gtl g1 g2 g3 g4 gbl gts gbs gto gbo gm1'.split()
 with tempfile.TemporaryDirectory() as td:
@@ -54,6 +54,10 @@ with tempfile.TemporaryDirectory() as td:
         f=Path(td)/('sg32-'+kind+'.drl')
         s=f.read_text(encoding='ascii')
         assert s.startswith('M48') and 'METRIC' in s and ',1,6,'+kind in s and s.rstrip().endswith('M30')
+        assert ('FileFunction,NonPlated,' if kind=='NPTH' else 'FileFunction,Plated,') in s
+        assert s.count('G85')==(0 if kind=='NPTH' else 7)
+        assert len(re.findall('^X',s,re.M))==(8 if kind=='NPTH' else 459)
+        if kind=='NPTH':f=f.rename(f.with_name('sg32-NonPlated-NPTH.drl'))
         print(kind,len(re.findall('^X',s,re.M)),'drill/slot records')
         files.append(f)
     folder=Path('jlcpcba')
@@ -62,6 +66,6 @@ with tempfile.TemporaryDirectory() as td:
         for f in files:archive.write(f,f.name)
     with zipfile.ZipFile(z) as archive:
         assert archive.testzip() is None and len(archive.namelist())==13
-    paths=[z,Path('assembly/BOM-A-DRAFT.csv'),Path('assembly/CPL-A-DRAFT.csv'),Path('assembly/CPL-JLC-DRAFT.csv'),Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/geometry.json')]
+    paths=[z,Path('assembly/BOM-A-DRAFT.csv'),Path('assembly/CPL-A-DRAFT.csv'),Path('assembly/CPL-JLC-DRAFT.csv'),Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/sg32.kicad_dru'),Path('pcb/geometry.json')]
     z.with_suffix('.sha256').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.as_posix()+'\n' for f in paths))
     print('LOCAL QUOTE ONLY',z)

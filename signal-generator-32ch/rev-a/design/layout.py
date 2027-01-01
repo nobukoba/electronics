@@ -50,7 +50,7 @@ a+=label(47.5,36,'95 × 30 mm    /    provisional    /    DC axis 80 mm from lef
 a+=label(47.5,45,'J3    /    PJ-102AH     •     PCB MOUNT     •     TOP VIEW',s=2.4)
 a+=rect(46,62,36,20,'#155160')+rect(46,56.2,9,14.4,'#132330')
 for x,y,t,c in [(46,62.7,'1   +5 V','#ffc26b'),(46,56.7,'2   GND','#99cfed'),(41.3,59.7,'3   NC','#c1d2e0')]:
-    a+=rect(x,y,1 if x<46 else 1.6,1.6 if x<46 else 1,c,.5)
+    a+=rect(x,y,1 if x<46 else 2,2 if x<46 else 1,c,.5)
     a+=label(34 if x<46 else 57,y+.6,t,c,1.7)
 a+=label(47.5,77,'5.5 × 2.1 mm plug    /    3 mm overhang    /    verify fit before manufacture',s=1.85)
 Path('case/rear.svg').write_text(a+'</svg>',encoding='utf8')

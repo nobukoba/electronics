@@ -49,7 +49,7 @@ ft_map=dict(GND='GND',AGND='GND',TEST='GND',OSCI='XI',OSCO='XO',VPHY='VPHY',VPLL
 add('U2','FT2232HL-REEL','Package_QFP:LQFP-64_10x10mm_P0.5mm',29,19.9,[ft_map.get(t,'-') for t in ft_names.split()],'C27882',-90,ft_names)
 add('D1','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6',29.5,10.65,'USB_N GND USB_P USB_P VBUS USB_N','C7519',-90)
 add('U3','MX25V8035FM1ITR','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',56,18,'FCS_B D01 D02 GND D00 CCLK D03 2V5','C2803050',0,'CS_B SO WP_B GND SI CLK HOLD_B VCC')
-add('Y1','1532H-125.000J33DTSTL','Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm',62,32,'2V5 GND OSC 2V5','C7503571',180,'OE GND OUT VDD')
+add('Y1','1532H-125.000KWVDTSL','SG32:HCI_1532H',62,32,'2V5 GND OSC 2V5','C20623112',180,'OE GND OUT VDD')
 codes={'12k':'C22790','2k2':'C4190','18p':'C1647','22k1':'C1730883','47k5':'C2845143','6k65':'C3016441','31k6':'C325743','1k':'C21190','4k7':'C23162','33':'C23140','330':'C23138','22u':'C307529','5k1':'C23186','4u7':'C19666','1u':'C15849','10u':'C19702','20k':'C4184','10k':'C25804','100n':'C14663'}
 cnt=Counter()
 def rc(t,v,x,y,n,m='GND',a=0):
@@ -148,19 +148,27 @@ lib=Path('pcb/SG32.pretty');lib.mkdir(exist_ok=True)
 def line(x,y,X,Y,layer='F.SilkS'):
     return f'(fp_line (start {x} {y})(end {X} {Y})(stroke(width 0.15)(type solid))(layer "{layer}"))'
 # Same Sky PJ-102AH p.2, component view facing the rear edge.
-# Footprint origin at plastic body centre. Three plated 1.60 x 1.00 mm slots.
+# Footprint origin at plastic body centre. Three plated 2.00 x 1.00 mm slots.
 jack='(footprint "PJ-102AH_Rear" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
-for pin,x,y,w,h in [(1,0,6.5,1.6,1),(2,0,.5,1.6,1),(3,-4.7,3.5,1,1.6)]:
+for pin,x,y,w,h in [(1,0,6.5,2,1),(2,0,.5,2,1),(3,-4.7,3.5,1,2)]:
     shape='rect' if pin==1 else 'oval'
     jack+=f'(pad "{pin}" thru_hole {shape} (at {x} {y})(size {w+1} {h+1})(drill oval {w} {h})(layers "*.Cu" "*.Mask"))'
 for layer,l,t,r,bottom in [('F.Fab',-4.5,-7.2,4.5,7.2)]:
     jack+=line(l,t,r,t,layer)+line(r,t,r,bottom,layer)+line(r,bottom,l,bottom,layer)+line(l,bottom,l,t,layer)
 # Maintain 0.5 mm around the body and protruding shunt pad.
-outline=[(-5,-7.7),(5,-7.7),(5,8.2),(-5,8.2),(-5,5.3),(-6.2,5.3),(-6.2,1.7),(-5,1.7),(-5,-7.7)]
+outline=[(-5,-7.7),(5,-7.7),(5,8.2),(-5,8.2),(-5,5.5),(-6.2,5.5),(-6.2,1.5),(-5,1.5),(-5,-7.7)]
 for start,end in zip(outline,outline[1:]):jack+=line(*start,*end,'F.CrtYd')
-jack+=line(-4.65,-3.5,-4.65,1.7)+line(-4.65,5.3,-4.65,7.4)+line(4.65,-3.5,4.65,7.4)
+jack+=line(-4.65,-3.5,-4.65,1.5)+line(-4.65,5.5,-4.65,7.4)+line(4.65,-3.5,4.65,7.4)
 jack+=line(-4.65,7.4,-1.8,7.4)+line(1.8,7.4,4.65,7.4)
 (lib/'PJ-102AH_Rear.kicad_mod').write_text(jack+')',encoding='utf8')
+# HCI 1532H-125.000KWVDTSL drawing p.3. Pin 1 is bottom left before rotation.
+osc='(footprint "HCI_1532H" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr smd)'
+for pin,x,y in [(1,-1.1,.85),(2,1.1,.85),(3,1.1,-.85),(4,-1.1,-.85)]:
+    osc+=f'(pad "{pin}" smd rect (at {x} {y})(size 1.3 1.2)(layers "F.Cu" "F.Paste" "F.Mask"))'
+for w,h,l in [(1.6,1.25,'F.Fab'),(2,1.7,'F.CrtYd')]:
+    osc+=line(-w,-h,w,-h,l)+line(w,-h,w,h,l)+line(w,h,-w,h,l)+line(-w,h,-w,-h,l)
+osc+=line(-1.65,1.72,-.95,1.72)
+(lib/'HCI_1532H.kicad_mod').write_text(osc+')')
 mod='(footprint "KEL_8831E_068" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
 for i in range(68):
     col=i//2;x=20.955-1.27*col;y=-3.81+1.905*(col%2)+3.81*(i%2)
@@ -251,11 +259,30 @@ if os.environ.get('SG32_EXPORT'):
         tracks.append([t.GetNetname().lstrip('/'),*xy(t.GetStart()),*xy(t.GetEnd()),'via' if via else {k.F_Cu:0,k.B_Cu:1}.get(t.GetLayer(),2),k.ToMM(t.GetWidth(k.F_Cu) if via else t.GetWidth())/2])
     Path('design/copper.json').write_text(json.dumps(dict(pads=pads,tracks=tracks)))
     raise SystemExit(0)
-for net,x,y,u,v,layer,r in json.loads(Path('design/rails.json').read_text()):
+# QUOTE-06: remove zigzags at FB2 and U2, clear the new Y1 pads, centre PG2.
+def refined_routes(paths):
+    def replace_route(net,a,b,pts,r):
+        i=next(i for i,t in enumerate(paths) if t[0]==net and t[1:3]==a and t[5]==0)
+        j=next(j for j in range(i,len(paths)) if paths[j][0]==net and paths[j][3:5]==b)
+        assert all(t[0]==net and t[5]==0 for t in paths[i:j+1])
+        assert all(m[3:5]==n[1:3] for m,n in zip(paths[i:j],paths[i+1:j+1]))
+        poly=[a,*pts,b]
+        paths[i:j+1]=[[net,*m,*n,0,r] for m,n in zip(poly,poly[1:])]
+    replace_route('VPHY',[38.4,13.2],[37.6,14.8],[(38,13.6),(38,14.4)],.1)
+    replace_route('REF12K',[30.25,14.2],[29.8,15.45],[(30.25,15)],.075)
+    replace_route('arm',[64.2,33.45],[65.2,24.85],[(64.1,33.35),(64.1,25.95)],.05)
+    replace_route('PG2',[11.95,31.2],[8.9,30.3],[(11.275,30.525),(9.125,30.525)],.05)
+    replace_route('2V5',[37.9,34.4],[38.7,35.0],[(38.45,34.95),(38.65,34.95)],.05)
+    replace_route('1V8',[48.25,34.1],[48.0,34.55],[(48.1,34.25),(48.1,34.45)],.05)
+    return paths
+def rail_pt(x,y):
+    # Match the absolute 1 um Excellon grid without truncating float sums.
+    return k.VECTOR2I(round((100+x)*1e6),round((60+y)*1e6))
+for net,x,y,u,v,layer,r in refined_routes(json.loads(Path('design/rails.json').read_text())):
     if layer=='via':
-        t=k.PCB_VIA(board);t.SetViaType(k.VIATYPE_THROUGH);t.SetLayerPair(k.F_Cu,k.B_Cu);t.SetPosition(pt(x,y));t.SetWidth(k.FromMM(.4));t.SetDrill(k.FromMM(.2))
+        t=k.PCB_VIA(board);t.SetViaType(k.VIATYPE_THROUGH);t.SetLayerPair(k.F_Cu,k.B_Cu);t.SetPosition(rail_pt(x,y));t.SetWidth(k.FromMM(.4));t.SetDrill(k.FromMM(.2))
     else:
-        t=k.PCB_TRACK(board);t.SetLayer([k.F_Cu,k.B_Cu,k.In3_Cu][layer]);t.SetWidth(k.FromMM(2*r));t.SetStart(pt(x,y));t.SetEnd(pt(u,v))
+        t=k.PCB_TRACK(board);t.SetLayer([k.F_Cu,k.B_Cu,k.In3_Cu][layer]);t.SetWidth(k.FromMM(2*r));t.SetStart(rail_pt(x,y));t.SetEnd(rail_pt(u,v))
     t.SetNet(nets[net]);board.Add(t)
 # QUOTE-03: avoid narrow mask-edge slivers on same-net rail entries.
 for t in list(board.GetTracks()):

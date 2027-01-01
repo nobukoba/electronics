@@ -19,7 +19,7 @@ for row in rows:
     if ref=='J3':
         assert bom[ref]=='C3096093'
         # Centre of the three-pad bounding box, not the plastic body centre.
-        row['Mid X']=round(float(row['Mid X'])-2.2,4)
+        row['Mid X']=round(float(row['Mid X'])-2.1,4)
         row['Mid Y']=round(float(row['Mid Y'])-3.5,4)
 with open('assembly/CPL-JLC-DRAFT.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0]))
