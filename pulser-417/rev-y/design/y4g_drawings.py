@@ -32,7 +32,7 @@ def label(x,y,s,sz=11,fg=ink,font='J'):
 def pic(path,x,y,w,h):
     c.drawImage(str(path),x,H-y-h,width=w,height=h,preserveAspectRatio=True,mask='auto')
 def header(title,n):
-    label(32,31,'PP417    /    Y4G      +      SMA     /     0.20 mm',10,teal,'B')
+    label(32,31,'PP417    /    Y4G      +      SMA     /     0.43 mm',10,teal,'B')
     label(32,66,title,21,ink,'B')
     label(640,35,'試作審査用    /    製造保留',12,rust,'B')
     box(32,81,778,1,teal)
@@ -55,10 +55,10 @@ c.showPage()
 header('段付き分割ケースとスイッチ　／　左 OFF ・ 右 ON',3)
 pic(a/'closed.png',32,102,360,275)
 pic(a/'switch.png',418,102,390,275)
-para(32,400,'外形 34.35 × 28.70 × 11.85   /   突起を除く','重なり 0.65、横隙間 0.20。M2×10 とナット各 4 個。','頭の沈み 0.30、ナット厚 1.60、座の樹脂厚 0.85。','公称のねじの重なりは 1.10。実物でかかりを確認する。','基板を収め、蓋をねじで引き込まずに閉じる。')
-para(428,400,'開口 6.90 角   /   本体 6.50 角','公称の隙間は片側 0.20。上下は同じ版で揃える。','左右の縁は上下両方で確認し、干渉箇所を印す。','基板と金具を外し、干渉する樹脂だけを少しずつ削る。','削り粉を除き、仮合わせとナットの回転を再確認する。')
+para(32,400,'外形 34.35 × 28.70 × 11.85   /   突起を除く','重なり 0.27、横隙間 0.30。M2×10 とナット各 4 個。','頭の沈み 1.03、ナット厚 1.60、座の樹脂厚 2.13。','公称のねじの重なりは 1.10。実物でかかりを確認する。','基板を収め、蓋をねじで引き込まずに閉じる。')
+para(428,400,'開口 7.36 角   /   本体 6.50 角','公称の隙間は片側 0.43。上下は同じ版で揃える。','左右の縁は上下両方で確認し、干渉箇所を印す。','基板と金具を外し、干渉する樹脂だけを少しずつ削る。','削り粉を除き、仮合わせとナットの回転を再確認する。')
 box(32,506,778,33)
-label(44,527,'開口幅が 0.20 小さく SMA が 1° 傾くと、中心ずれの余裕は約 0.04。確認後にケースから外して本はんだする。',10.5,rust,'B')
+label(44,527,'開口幅が 0.30 小さく SMA が 1° 傾くと、中心ずれの余裕は約 0.22。確認後にケースから外して本はんだする。',10.5,rust,'B')
 c.showPage()
 header('裏面テストポイントと測定順序',4)
 pic(g/'probe-map.png',26,97,498,352)
@@ -81,5 +81,5 @@ for source in [g/'circuit.pdf',buf]:
         assert page.rotation==0 and abs(float(page.mediabox.width)-W)<.1 and abs(float(page.mediabox.height)-H)<.1
         doc.add_page(page)
 assert len(doc.pages)==4
-doc.add_metadata({'/Title':'PP417 Y4G | SMA 0.20 | A4 review'})
+doc.add_metadata({'/Title':'PP417 Y4G | SMA 0.43 | A4 review'})
 doc.write(str(out/'Y4G-A4.pdf'))

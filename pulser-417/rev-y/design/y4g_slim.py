@@ -1,8 +1,8 @@
-"""Horizontal split, 0.20 mm SMA. Run on a fresh export."""
+"""Horizontal split, 0.43 mm SMA. Run on a fresh export."""
 def horizontal(s):
     start=s.index('    bottom=2.13')
     end=s.index('    # No shallow engraving',start)
-    s=s[:start]+'''    # Rebate below PCB. Keep 0.20 radial play and 0.25 axial play.
+    s=s[:start]+'''    # Rebate below PCB. Keep 0.30 radial play and 0.58 axial play.
     def inset(d,z,h):
         from OCP.TopExp import TopExp_Explorer
         b=box(d,d,z,L-2*d,W-2*d,h)
@@ -16,33 +16,32 @@ def horizontal(s):
             e.Next()
         return op.Shape()
     # Full floor to the root of a continuous inner rim, except at ports.
-    base=cut(rounded(0,3.25),box(2,2,1.2,L-4,W-4,4))
+    base=cut(rounded(0,3.78),box(2.35,2.35,1.2,L-4.7,W-4.7,4))
     sx=x0+placed['SW1'][2]
-    base=cut(base,box(sx-3.7,1.8,1.2,7.4,1.2,3))
-    lid=cut(rounded(2.60,H+1.30-2.60),inset(.8,2.40,1.35))
-    lid=cut(lid,box(1.1,1.15,3.70,L-2.2,W-2.3,H-3.70))
+
+    lid=cut(rounded(3.51,H+1.30-3.51),inset(1.,3.10,1.55))
+    lid=cut(lid,box(1.1,1.15,4.60,L-2.2,W-2.3,H-4.60))
     # Trim bosses too, after adding them. Rotate traps for balanced webs.
-    jack=box(-1,11.25,2.13,4,6.90,6.90)
+    jack=box(-1,11.02,2.45,4,7.36,7.36)
     base=cut(base,jack)
     lid=cut(lid,jack)
     sx=x0+placed['SW1'][2]
     sy=W-y0-placed['SW1'][3]
-    # Rounded port, 6.40 x 4.30, centre Z=3.05. Closed lower lip.
-    def capsule(r):
-        a=box(sx-1.05,-.5,3.05-r,2.1,2.9,2*r)
-        for dx1 in (-1.05,1.05):
-            a=join(a,pin(sx+dx1,-.5,3.05,r,2.9,(0,1,0)))
-        return a
-    opening=capsule(2.15)
+    # Rounded rectangle: 7.70 x 4.50, access to all SW1 positions.
+    opening=box(sx-3.85,-.5,2.80,7.70,3.2,1.60)
+    opening=join(opening,box(sx-2.4,-.5,1.35,4.8,3.2,4.50))
+    for dx1 in (-2.4,2.4):
+        for z1 in (2.80,4.40):
+            opening=join(opening,pin(sx+dx1,-.5,z1,1.45,3.2,(0,1,0)))
     base=cut(base,opening)
     lid=cut(lid,opening)
     # JLC3DP SLA engraved details: nominal 0.85 mm stroke and depth.
     # The outside stays at Y=0. The interior rib stops short of the PCB.
-    lid=join(lid,box(1.55,1.0,5.70,21.55,.95,4.95))
+    lid=join(lid,box(1.55,1.0,6.10,21.55,.95,4.55))
     def bar(x,z,w,h):
         return box(x,-.10,z,w,.95,h)
     # Compact custom capitals, H=3.00. 0.85 stroke, 0.80 F counter.
-    z0=6.55
+    z0=6.95
     def oval(x):
         def ring(r):
             b=bar(x+1.30-r,z0+1.30,2*r,.40)
@@ -66,12 +65,33 @@ def horizontal(s):
     poly.Close()
     lid=cut(lid,BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(poly.Wire()).Face(),gp_Vec(0,.95,0)).Shape())
 ''' +s[end:]
-    s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.05,2,3+tip')
-    s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.05, 0.90 mm lower lip')
+    s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.60,2,3+tip')
+    s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.60, 1.35 mm lower lip')
     s=s.replace('30+i*60','15+i*60')
-    s=s.replace('    assert min(x0-',"""    rebate=cut(box(-1,-1,2.35,L+2,W+2,2),inset(1.,2.30,2.2))
+    s=s.replace('    assert min(x0-',"""    rebate=cut(box(-1,-1,2.93,L+2,W+2,2),inset(1.30,2.90,2.2))
     base=cut(base,rebate)
     assert min(x0-""")
+    # Move the assembly as a unit. Retain the PCB, hardware and outside envelope.
+    for before,after in [
+        ('zb,zt=3.5,5.1','zb,zt=4.05,5.65'),
+        ('1.55 if mode','0.82 if mode'), ('seat=2.65','seat=1.92'),
+        ('seat-tip>=1.1-1e-6 and zb-seat>=.85','seat-tip>=1.1-1e-6 and zb-seat>1.5'),
+        ('4.32,seat+.1','4.31,seat+.1'),
+        ('1.15,3.42,zb-1.15','1.15,3.99,zb-1.15'),
+        ('-.1,1.2,4','-.1,1.40,4.5'),
+        ('pin(x,y,4,1.2,13)','pin(x,y,4,1.40,13)'),
+        ('top-.10,2.2,2','top-.10,2.35,2'),
+    ]:
+        assert s.count(before)==1,before
+        s=s.replace(before,after)
+    # Unite post sides with the shell. Right posts open towards the holder.
+    start=s.index('        if x<x0+5:')
+    end=s.index('        lid=join(lid,foot)',start)
+    s=s[:start]+"""        foot=box(x-3.10,y-3.10,zt,6.20,6.20,H-zt)
+        if x>x0+5:
+            foot=cut(foot,box(x-3.20,y-3.2,zt-.1,2.0,6.4,H-zt+.2))
+            foot=cut(foot,box(x-1.35,y-1.40,zt-.1,1.35,2.80,H-zt+.2))
+""" +s[end:]
     return s
 
 if __name__=='__main__':
