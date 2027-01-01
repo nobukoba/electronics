@@ -1,0 +1,19 @@
+Analysis,Check,Danger,Warning
+PCB,Sharp trace corner,0,1
+PCB,Pad spacing,0,5
+PCB,Unnamed near via,4,3
+PCB,tht to smd,17,29
+PCB,Solder mask opening exposing trace,0,3
+PCB,Negative soldermask expansion,0,25
+PCB,Slot width check,0,6
+SMT,Component collision warning,0,0
+SMT,Component spacing,0,0
+SMT,Component clipped by board outline,0,2
+SMT,Pin inner edge,37,0
+SMT,Pin left edge,28,0
+SMT,Pin right edge,28,0
+SMT,Pin without pad,0,0
+SMT,Pin outer edge,0,0
+SMT,Component through-hole alignment,0,0
+SMT,Missing hole for component pin,0,0
+SMT,Lead area overlapping pad,0,0
