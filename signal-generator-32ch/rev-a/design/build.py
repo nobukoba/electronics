@@ -68,7 +68,7 @@ for i,n in enumerate(['PROGRAM_B','INIT_B','DONE','arm','gap2','TCK','TMS','TDI'
     R('330' if i==2 else '4k7',xx,yy,n,'GND' if i in [3,4,5] else '2V5')
 for i,n in enumerate('2V5 GND TCK TMS TDI TDO PROGRAM_B INIT_B DONE arm gap2 1V0 1V8 EXT5'.split()):
     xx,yy=[(19,46.5),(21.54,46.5),(24.08,46.5),(26.62,46.5),(29.16,46.5),(26.6,39.2)][i] if i<6 else (73+2.54*((i-6)%6),20+3*((i-6)//6))
-    add('TP'+str(i+1),n,'TestPoint:TestPoint_Pad_D1.0mm',xx,yy,[n])
+    add('TP'+str(i+1),n,'SG32:TP1mm_SG32',xx,yy,[n])
 for i,(n,hi,en) in enumerate([('1V0','6k65','EXT5'),('1V8','20k','PG1'),('2V5','31k6','PG2')]):
     y=17+14*i;sw='SW'+str(i+1);fb='FB'+str(i+1);pg='PG'+str(i+1)
     add('U'+str(4+i),'TLV62569PDDCR','Package_TO_SOT_SMD:SOT-23-6',11,y,[en,'GND',sw,'EXT5',pg if i<2 else '-',fb],'C398365',0,'EN GND SW VIN PG FB')
@@ -309,6 +309,35 @@ for t in list(board.GetTracks()):
 
         }.get((t.GetNetname(),*pos))
         if replacement:put(pt(*replacement))
+# Increase fabrication margin off the LVDS buses. Coordinates relative to top left.
+def fab_margin(b):
+    for f in b.GetFootprints():
+        for a in f.GraphicalItems():
+            if a.GetLayer()==k.F_SilkS and isinstance(a,k.PCB_SHAPE) and 0<a.GetWidth()<150000:
+                a.SetWidth(150000)
+                if f.GetReference().startswith("TP"):a.SetRadius(780000)
+    tight={'/TMS':[(43.5,37.5)],'/VBUS':[(26.45,8.8)],'/GND':[(32.35,26.25),(32.35,25.7),(32.25,25.6)],'/PG2':[(11.275,30.525)],
+           '/ref125':[(48.75,32.25)],'/PROGRAM_B':[(44.75,36.25)],
+           '/UART_FROM_FPGA':[(41.25,37.25)],'/gap2':[(41.75,38.25)],'/TDI':[(44.75,39.25)],
+           '/2V5':[(37.9,34.4),(37.45,39.2),(37.3,39.05),(50.6,34),(50.15,34.45)]}
+    for t in list(b.GetTracks()):
+        n=t.GetNetname()
+        if n.startswith('/CH'):continue
+        if isinstance(t,k.PCB_VIA):
+            t.SetWidth(400000)
+            continue
+        p=t.GetStart()
+        start=(round(p.x/1e6-100,6),round(p.y/1e6-60,6))
+        if t.GetWidth()==100000 and start not in tight.get(n,[]):t.SetWidth(105000)
+        if n=='/1V8' and start==(18.6,43.8) and t.GetWidth()==800000:
+            path=[p,k.VECTOR2I(125000000,103800000),k.VECTOR2I(125050000,103850000),
+                  k.VECTOR2I(136500000,103850000),k.VECTOR2I(t.GetEnd())]
+            for j,(a,c) in enumerate(zip(path,path[1:])):
+                seg=k.PCB_TRACK(b) if j else t
+                seg.SetNet(t.GetNet());seg.SetLayer(t.GetLayer());seg.SetWidth(t.GetWidth())
+                seg.SetStart(a);seg.SetEnd(c)
+                if j:b.Add(seg)
+fab_margin(board)
 k.SaveBoard(str(Path('pcb/sg32.kicad_pcb').resolve()),board)
 print('PCB',len(P),len(nets))
 

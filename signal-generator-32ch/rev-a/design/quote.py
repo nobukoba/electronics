@@ -57,15 +57,32 @@ with tempfile.TemporaryDirectory() as td:
         assert ('FileFunction,NonPlated,' if kind=='NPTH' else 'FileFunction,Plated,') in s
         assert s.count('G85')==(0 if kind=='NPTH' else 7)
         assert len(re.findall('^X',s,re.M))==(8 if kind=='NPTH' else 459)
-        if kind=='NPTH':f=f.rename(f.with_name('sg32-NonPlated-NPTH.drl'))
+        if kind=='NPTH':
+            # JLC mechanical layer, closed circular profiles at finished diameter.
+            holes=[]
+            for pad in b.GetPads():
+                if pad.GetAttribute()!=k.PAD_ATTRIB_NPTH:continue
+                pos=pad.GetPosition()-origin
+                d=pad.GetDrillSize()
+                assert d.x==d.y and not d.x%2
+                holes.append((pos.x,-pos.y,d.x//2))
+            assert len(set(holes))==len(holes)==8
+            outline=files[-2]
+            assert outline.suffix=='.gm1'
+            src=outline.read_text()
+            assert src.count('M02*')==1 and '%ADD10C,0.050000*%' in src
+            cuts=['G04 Eight non-plated round holes - finished profiles*','D10*','G75*']
+            for x,y,r in sorted(holes):
+                cuts.extend([f'G01*',f'X{x+r}Y{y}D02*','G03*',f'X{x-r}Y{y}I{-r}J0D01*',f'X{x+r}Y{y}I{r}J0D01*'])
+            outline.write_text(src.replace('M02*','\n'.join(cuts+['G01*','M02*'])))
         print(kind,len(re.findall('^X',s,re.M)),'drill/slot records')
-        files.append(f)
+        if kind=='PTH':files.append(f)
     folder=Path('jlcpcba')
     z=next(p for i in range(1,10000) if not (p:=folder/f'SG32-RevA-QUOTE-{i:02}.zip').exists())
     with zipfile.ZipFile(z,'x',zipfile.ZIP_DEFLATED) as archive:
         for f in files:archive.write(f,f.name)
     with zipfile.ZipFile(z) as archive:
-        assert archive.testzip() is None and len(archive.namelist())==13
+        assert archive.testzip() is None and len(archive.namelist())==12
     paths=[z,Path('assembly/BOM-A-DRAFT.csv'),Path('assembly/CPL-A-DRAFT.csv'),Path('assembly/CPL-JLC-DRAFT.csv'),Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/sg32.kicad_dru'),Path('pcb/geometry.json')]
     z.with_suffix('.sha256').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.as_posix()+'\n' for f in paths))
     print('LOCAL QUOTE ONLY',z)
