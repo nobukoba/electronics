@@ -23,7 +23,11 @@ for i in range(32):
         assert sorted(r for (r,p),v in pcb.items() if v==n)==['J1','U1']
 def verify(ref,expected):
     for p,n in expected.items():assert pcb[ref,str(p)]==n,(ref,p,n)
-verify('L4',{1:'RAW5',2:'EXT5'})
+verify('R37',{1:'RAW5',2:'START'})
+verify('C74',{1:'START',2:'GND'})
+verify('U11',{1:'RAW5',2:'GND',3:'START',4:'CT',5:'-',6:'SOFT5'})
+verify('C73',{1:'CT',2:'GND'})
+verify('L4',{1:'SOFT5',2:'EXT5'})
 verify('J3',{1:'RAW5',2:'GND',3:'-'})
 assert b.FindFootprintByReference('J3').GetValue()=='PJ-102AH'
 for pad in b.FindFootprintByReference('J3').Pads():

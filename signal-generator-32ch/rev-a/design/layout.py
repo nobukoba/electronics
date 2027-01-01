@@ -22,7 +22,7 @@ for ref,p,n,x,y,*_ in json.loads(Path('design/copper.json').read_text())['pads']
 for x,y,t in [(6,13,'1.0 V'),(10,26,'1.8 V'),(10,40,'2.5 V'),(79,17,'TEST'),(55,7,'SPI FLASH'),(76,35,'125 MHz'),(45,53,'32 LVDS pairs    /    see lvds.pdf'),(45,56,'CH31                                     CH0')]:a+=label(x,y,t,'#acf1ed')
 a+=label(45,79,'Approximate bodies   •   Connector mapping provisional   •   Not for fabrication')
 Path('pcb/placement.svg').write_text(a+'</svg>',encoding='utf8')
-a=start+label(45,-9,'SG32    /    Q13 LID PLAN     •     2.4 mm PA12',s=2.45)+rect(45,36,95,77,'#cad7df',2)+holes()
+a=start+label(45,-9,'SG32    /    Q18 LID PLAN     •     2.4 mm PA12',s=2.45)+rect(45,36,95,77,'#cad7df',2)+holes()
 for y in [29.15,36.85]:
     for i in range(8):a+=rect(45+(i-3.5)*4.7,y,3.2,6,'#12354c',1.6)
 

@@ -32,7 +32,7 @@ def lines(name):
         pitch=1200 if la=='F.Cu' or d>.65 else 480 if d>.4 else 320 if d>.26 else 210
         gap=max(100,pitch-w)
         z,td=section(inner,w,gap)
-        group=0 if la=='F.Cu' else 1 if w==100 else 2 if xy[1]<59.5 else 3
+        group=0 if la=='F.Cu' else 1 if 36.5<xy[0]<53.5 and xy[1]<44 else 2 if xy[1]<59.5 else 3
         key=(group,la,w,gap)
         if rows and rows[-1][0]==key:rows[-1][1]+=dl
         else:rows.append([key,dl,z,td])
@@ -52,6 +52,7 @@ via_delay=np.where(inner,5.3,10.1)
 delay=zones[:,:,0].sum(axis=0)+via_delay
 write('flight.csv','net board_ps',zip(names,delay.round(4)))
 print('td ps',delay.min(),delay.max(),'intrapair',max(abs(delay[::2]-delay[1::2])))
+if "--sections" in sys.argv:sys.exit(0)
 # mV, 20-80 ns, output R, cable Z, load R, load pF, adjacent pF, gap shrink ns, PCB Z factor, KEL pF
 cases={'base':(350,.30,500,100,100,2,.05,0,1,.75),
        'lowZ':(350,.30,500,100,100,2,.05,0,.90,.75),
@@ -161,4 +162,3 @@ for case in ['base','heavy']:
             valid=a[:,0]>0
             sweep.append([case,cable,g,int(sum(valid)),round(min(a[valid,4]),5) if any(valid) else '',round(max(a[valid,4]),5) if any(valid) else ''])
 write('loss.csv','case cable_ns gap_ns pass_count low100_min_ns low100_max_ns',sweep)
-

@@ -2,7 +2,7 @@
 
 [JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)
 
-**[第13版・KEL後付けと2台の見積もり](rev-a/jlcpcba/quote-13.md)**　[基板とケースの原寸図](rev-a/assembly/KEL-fit-A4.pdf) ｜ [ケース](rev-a/case/) ｜ [波形](rev-a/si32/)。J1は手持ち品。工場実装はその他129点。発注保留。旧版よりこの指定を優先。
+**[第19版・5 V起動対策、KEL取付条件と2台の見積もり](rev-a/jlcpcba/quote-19.md)**　[基板とケースの原寸図](rev-a/assembly/KEL-fit-A4.pdf) ｜ [ケース](rev-a/case/) ｜ [波形](rev-a/si32/)。J1は手持ち品。工場実装はその他133点。発注保留。旧版よりこの指定を優先。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](rev-a/si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 

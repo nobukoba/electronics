@@ -24,7 +24,7 @@ for f in b.GetFootprints():
                 assert w>=500000 and h>=2*w
                 count['slots']+=1
             count['pth']+=1
-assert count==dict(via=388,npth=8,pth=75,slots=7),count
+assert count==dict(via=394,npth=8,pth=75,slots=7),count
 print(count)
 cpl={r['Designator']:r for r in csv.DictReader(open('assembly/CPL-JLC-DRAFT.csv'))}
 for ref,rot,xy in [('U6',270,(9.8625,44.05)),('Y1',180,(63.1,31.15))]:

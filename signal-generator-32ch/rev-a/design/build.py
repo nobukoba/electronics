@@ -75,7 +75,7 @@ for i,(n,hi,en) in enumerate([('1V0','6k65','EXT5'),('1V8','20k','PG1'),('2V5','
     add('L'+str(i+1),'CKCS4030-1uH/N','Inductor_SMD:L_Cenker_CKCS4030',9,y+5,[sw,n],'C5291823')
     C('10u',15,y+1,'EXT5');C('22u',13.5,y+5,n)
     R(hi,15,y-3,fb,n);R('10k',11,y-3,'GND',fb)
-    if i<2:R('10k',6,y,pg,'EXT5' if i==0 else '1V8')
+    if i<2:R('10k',6,y+(.22 if i==0 else 0),pg,'EXT5' if i==0 else '1V8')
 for i,n in enumerate(['1V0']*8+['1V8']*4+['2V5']*8):
     j=i%5;x,y=[(35,27+j*3),(39+j*3,43),(39+j*3,23),(55,27+j*3)][i//5]
     C('100n',x,y,n,'GND',90 if 5<=i<15 else 0)
@@ -125,10 +125,14 @@ bulk_and_io=[
 for i,(n,v,x,y,a) in enumerate(bulk_and_io,59):
     size='1210_3225' if i<=62 else '0603_1608'
     add('C'+str(i),v,'Capacitor_SMD:C_'+size+'Metric',x,y,[n,'GND'],codes[v],a)
-add('L4','CKCS4030-1uH/N','Inductor_SMD:L_Cenker_CKCS4030',4.85,13.8,'RAW5 EXT5','C5291823',180)
-add('C71','10u','Capacitor_SMD:C_0603_1608Metric',4.4,9.3,'RAW5 GND','C19702',180)
-add('R36','0R22','Resistor_SMD:R_0603_1608Metric',1.27,13.4,'EXT5 DAMP','C20686',90)
-add('C72','22u','Capacitor_SMD:C_0805_2012Metric',1.27,10.1,'DAMP GND','C307529',90)
+add('L4','CKCS4030-1uH/N','Inductor_SMD:L_Cenker_CKCS4030',4.85,14.05,'SOFT5 EXT5','C5291823',180)
+add('C71','1u','Capacitor_SMD:C_0603_1608Metric',4,7.35,'RAW5 GND','C15849',180)
+add('U11','TPS22810DBVR','Package_TO_SOT_SMD:SOT-23-6',3.94,9.94,'RAW5 GND START CT - SOFT5','C205990',180,'VIN GND EN CT QOD VOUT')
+add('C73','10n','Capacitor_SMD:C_0603_1608Metric',1.02,8.4,'CT GND','C57112',90)
+add('R37','10k','Resistor_SMD:R_0603_1608Metric',1.03,11.7,'RAW5 START','C25804',-90)
+add('C74','1u','Capacitor_SMD:C_0603_1608Metric',1.2,14.9,'START GND','C15849',-90)
+add('R36','0R22','Resistor_SMD:R_0603_1608Metric',2,20.9,'EXT5 DAMP','C20686',-90)
+add('C72','22u','Capacitor_SMD:C_0805_2012Metric',2,24.3,'DAMP GND','C307529',-90)
 for i,(x,y) in enumerate([(4,4),(86,4),(86,68),(4,68)]):add('H'+str(i+1),'M2','MountingHole:MountingHole_2.2mm_M2',x,y,{})
 export('schematics/connections.csv','ref pad function net',((r,p,l.get(p,p),n) for r,(_,_,_,_,ns,_,_,l) in P.items() for p,n in ns.items()))
 # Keep the FTDI level shifters clear of the dense horizontal LVDS fanout.
@@ -187,6 +191,9 @@ usb=(Path(k.__file__).parents[3]/'share/kicad/footprints/Connector_USB.pretty'/(
 usb=usb.replace('(footprint "'+key+'"','(footprint "USB4105_SG32"')
 usb,count=re.subn(r'(\(pad "(?:A1|B1|A12|B12)" smd roundrect\s+\(at -?3\.2 )-3\.68\)',r'\g<1>-3.76)',usb)
 assert count==4
+# GCT 0.60 +/-0.05. Keep >=0.20 copper all round.
+assert usb.count('(drill oval 0.6 ')==4
+usb=usb.replace('(drill oval 0.6 ','(drill oval 0.62 ').replace('(size 1 2.1)','(size 1.02 2.1)').replace('(size 1 1.8)','(size 1.02 1.8)')
 (lib/'USB4105_SG32.kicad_mod').write_text(usb,encoding='utf8')
 for dr in ['pcb','schematics']:
     Path(dr+'/fp-lib-table').write_text('(fp_lib_table\n (version 7)\n'+''.join('(lib (name "'+cat+'") (type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/'+cat+'.pretty")(options "")(descr ""))' for cat in sorted({part[1].split(':')[0] for part in P.values()}-{'SG32'}))+'(lib (name "SG32")(type "KiCad")(uri "${KIPRJMOD}/../pcb/SG32.pretty")(options "")(descr "SG32 local")))')
@@ -242,11 +249,11 @@ for pin,x,s in [('B6',28.75,-1),('B7',30.25,1)]:
     a=x+.20*s;z=29.5+.25*s
     path_track('J2',pin,[(x,8.36),(a,8.56),(a,9.5125),(a,11.7875),(a,12.5),(z,13.2),(z,14.225)])
 for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
-    zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2));zone.SetMinThickness(k.FromMM(.15))
+    zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.215));zone.SetMinThickness(k.FromMM(.15))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
-for txt,x,y in [('SG32   REV A   Q13',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('J1   KEL 68   HAND',45,58),('TEST',78,17)]:
-    t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(150000);board.Add(t)
+for txt,x,y in [('SG32   REV A   Q18',76,6.5),('5V +',14,1.5),('USB JTAG',40,2),('1',66,58.5),('J1   KEL 68   HAND',45,58),('TEST',78,17)]:
+    t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(165000);board.Add(t)
 from route import route
 route(board,fps,nets,pt)
 import json
@@ -282,18 +289,43 @@ def refined_routes(paths):
     def route(n,pts,layer=0,r=.4):
         paths.extend([n,*a,*b,layer,r] for a,b in zip(pts,pts[1:]))
     def via(n,x,y):paths.append([n,x,y,x,y,'via',.2])
-    route('RAW5',[(12.5,10.7),(6.2,10.7),(6.2,13.8)])
-    route('RAW5',[(6.2,10.7),(6.2,10.325),(5.175,9.3)],r=.25)
-    route('EXT5',[(1.27,14.225),(3.075,14.225),(3.5,13.8)])
-    route('EXT5',[(3.5,13.8),(3.5,16.2),(2.45,18),(2,18)])
-    route('EXT5',[(3.5,13.8),(3.5,11.55),(3.8,11.25)])
-    for x in [3.8,4.45]:via('EXT5',x,11.25)
-    route('EXT5',[(3.8,11.25),(4.45,11.25)])
-    route('EXT5',[(3.8,11.25),(4.45,11.25),(6.1,12.9),(13.15,12.9),(13.15,18)],1,.5)
+    # USB ground via: maintain copper web to adjacent antipad on all planes.
+    for row in paths:
+        # Keep R14's return land away from the ARM antipad.
+        if row[0]=='arm':
+            for i in (1,3):
+                if row[i:i+2]==[65.85,23.35]:row[i:i+2]=[65.85,23.10]
+        if row[0]=='GND' and row[1:3]==[26.3,8.35]:
+            row[1]=26.14
+            if row[5]=='via':row[3]=26.14
+    route('RAW5',[(12.5,10.7),(6.25,10.7),(5.81,10.89),(5.0775,10.89)],r=.32)
+    route('RAW5',[(6.25,10.7),(6.25,8.565),(5.035,7.35),(4.775,7.35)],r=.18)
+    route('START',[(5.0775,8.99),(4.04,8.99)],r=.11)
+    via('START',4.04,8.99)
+    route('START',[(4.04,8.99),(2.03,11),(2.03,13.3)],1,.12)
+    via('START',2.03,13.3)
+    route('START',[(1.03,12.525),(1.2,14.125)],r=.15)
+    route('START',[(1.2,13.3),(2.03,13.3)],r=.12)
+    via('RAW5',1.2,10.08)
+    route('RAW5',[(1.03,10.875),(1.2,10.08)],r=.15)
+    route('RAW5',[(1.2,10.08),(1.82,10.7),(12.5,10.7)],2,.13)
+    via('GND',1.2,16.52)
+    route('GND',[(1.2,15.675),(1.2,16.52)],r=.16)
+    route('GND',[(5.0775,9.94),(3.94,9.94)],r=.14)
+    via('GND',3.94,9.94)
+    via('GND',2.18,7.35)
+    route('GND',[(3.225,7.35),(1.455,7.35),(1.02,7.625)],r=.14)
+    route('CT',[(1.02,9.175),(2.3975,9.175),(2.8025,8.99)],r=.12)
+    route('SOFT5',[(2.8025,10.89),(3.15,10.89),(4.025,11.765),(5.865,11.765),(6.2,12.1),(6.2,14.05)],r=.20)
+    route('EXT5',[(2,18),(2,20.075)])
+    route('EXT5',[(3.5,14.05),(3.5,16.2),(2.45,18),(2,18)])
+    route('EXT5',[(3.5,14.05),(3.5,12.77),(2.85,12.77)])
+    for x in [2.85,3.5]:via('EXT5',x,12.77)
+    route('EXT5',[(2.85,12.77),(3.5,12.77),(6.1,12.9),(13.15,12.9),(13.15,18)],1,.5)
     via('EXT5',10.15,12.9)
-    route('DAMP',[(1.27,12.575),(1.27,11.05)],r=.25)
-    route('GND',[(1.27,9.15),(2.5,9.15),(2.65,9.3),(3.625,9.3)],r=.25)
-    via('GND',2.5,9.15)
+    route('DAMP',[(2,21.725),(2,23.35)],r=.25)
+    route('GND',[(2,25.25),(3.3,25.25)],r=.25)
+    via('GND',3.3,25.25)
     return paths
 def rail_pt(x,y):
     # Match the absolute 1 um Excellon grid without truncating float sums.
@@ -329,26 +361,42 @@ for t in list(board.GetTracks()):
 
         }.get((t.GetNetname(),*pos))
         if replacement:put(pt(*replacement))
-# Increase fabrication margin off the LVDS buses. Coordinates relative to top left.
+# Increase fabrication margin including BGA escapes. Coordinates relative to top left.
 def fab_margin(b):
     for f in b.GetFootprints():
         for a in f.GraphicalItems():
-            if a.GetLayer()==k.F_SilkS and isinstance(a,k.PCB_SHAPE) and 0<a.GetWidth()<150000:
-                a.SetWidth(150000)
+            if a.GetLayer()==k.F_SilkS and isinstance(a,k.PCB_SHAPE) and 0<a.GetWidth()<160000:
+                a.SetWidth(160000)
                 if f.GetReference().startswith("TP"):a.SetRadius(780000)
-    tight={'/TMS':[(43.5,37.5)],'/VBUS':[(26.45,8.8)],'/GND':[(32.35,26.25),(32.35,25.7),(32.25,25.6)],'/PG2':[(11.275,30.525)],
-           '/ref125':[(48.75,32.25)],'/PROGRAM_B':[(44.75,36.25)],
-           '/UART_FROM_FPGA':[(41.25,37.25)],'/gap2':[(41.75,38.25)],'/TDI':[(44.75,39.25)],
-           '/2V5':[(37.9,34.4),(37.45,39.2),(37.3,39.05),(50.6,34),(50.15,34.45)]}
+    # Shift both knees along their 45-degree tangents, preserving length.
+    knees={14:(38.4,1),20:(35.4,-1),21:(34.4,-1),25:(30.4,-1),28:(27.4,-1)}
+    shifts={}
+    for ch,(y,d) in knees.items():
+        for x in ([49.4,52.4] if ch==14 else [38.6 if ch==28 else 39.6,37.6]):
+            shifts[(f'/CH{ch}_N',x,y)]=(-d*.012,-.012)
+    for y in (32,33.1):shifts[('/CH23_N',37,y)]=(-.012,.012)
+    shifts[('/2V5',37.45,39.2)]=(0,-.015)
+    for y in (25.7,26.25):shifts[('/GND',32.35,y)]=(-.02,0)
+    shifts[('/GND',32.25,25.6)]=(-.02,0)
+    for net,x,y,dx,dy in [('ref125',48.75,32.25,1,-1),('TDI',44.75,39.25,1,-1),
+                           ('UART_FROM_FPGA',41.25,37.25,-1,-1),('gap2',41.75,38.25,1,-1),
+                           ('PROGRAM_B',44.75,36.25,1,-1)]:
+        shifts[('/'+net,x,y)]=(dx*.012,dy*.012)
+    for xy in [(37.9,34.4),(38.35,34.85)]:shifts[('/2V5',*xy)]=(-.01,.01)
     for t in list(b.GetTracks()):
         n=t.GetNetname()
-        if n.startswith('/CH'):continue
+
         if isinstance(t,k.PCB_VIA):
-            t.SetWidth(400000)
+            t.SetWidth(410000)
             continue
         p=t.GetStart()
         start=(round(p.x/1e6-100,6),round(p.y/1e6-60,6))
-        if t.GetWidth()==100000 and start not in tight.get(n,[]):t.SetWidth(105000)
+        for pos,put in [(t.GetStart(),t.SetStart),(t.GetEnd(),t.SetEnd)]:
+            key=(n,round(pos.x/1e6-100,6),round(pos.y/1e6-60,6))
+            if key in shifts:
+                dx,dy=shifts[key];put(rail_pt(key[1]+dx,key[2]+dy))
+        if t.GetWidth()==100000:t.SetWidth(105000)
+        if (n,*start) in [('/1V0',44.65,29.3),('/2V5',33.4,38.25),('/1V8',42,23.8),('/1V0',38.55,43.15)]:t.SetWidth(475000)
         if n=='/1V8' and start==(18.6,43.8) and t.GetWidth()==800000:
             path=[p,k.VECTOR2I(125000000,103800000),k.VECTOR2I(125050000,103850000),
                   k.VECTOR2I(136500000,103850000),k.VECTOR2I(t.GetEnd())]
@@ -386,7 +434,7 @@ note('J1 hand fit after assembly. Pairing provisional. Do not connect to HR-TDC.
 note('J3 regulated 5 V only, center positive. J2 VBUS powers separate USB bridge. All passives shown by net.',14,350,1.55)
 layout={'U1':(68,38,32),'J1':(185,38,10),'J2':(262,38,10),'U2':(322,38,12),'D1':(267,78,12),'U3':(383,38,12),'Y1':(399,65,12)}
 note('06   USB JTAG + UART   /   TRANSLATION',466,24)
-layout.update(U7=(495,38,12),U8=(572,38,12),U9=(572,70,12),U10=(493,70,12),Y2=(390,90,12))
+layout.update(U11=(494,98,12),U7=(495,38,12),U8=(572,38,12),U9=(572,70,12),U10=(493,70,12),Y2=(390,90,12))
 for i in range(3):layout['U'+str(4+i)]=(174+i*98,131,12)
 small=[r for r in P if r not in layout and not r.startswith('H')]
 for i,r in enumerate(small):layout[r]=(151+(i%9)*55,150+12*(i//9),4)

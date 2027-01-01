@@ -56,7 +56,7 @@ with tempfile.TemporaryDirectory() as td:
         assert s.startswith('M48') and 'METRIC' in s and ',1,6,'+kind in s and s.rstrip().endswith('M30')
         assert ('FileFunction,NonPlated,' if kind=='NPTH' else 'FileFunction,Plated,') in s
         assert s.count('G85')==(0 if kind=='NPTH' else 7)
-        assert len(re.findall('^X',s,re.M))==(8 if kind=='NPTH' else 463)
+        assert len(re.findall('^X',s,re.M))==(8 if kind=='NPTH' else 469)
         if kind=='NPTH':
             # JLC mechanical layer, closed circular profiles at finished diameter.
             holes=[]
