@@ -1,0 +1,21 @@
+(version 1)
+(rule "PP417 PTH pad to SMD"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_clearance (min 3mm)))
+(rule "PP417 round pad mask"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.Pad_Shape == 'Circle'")
+  (constraint assertion "A.Soldermask_Margin_Override == 0.01mm"))
+# PP417 R269-H, 2 layers / 1 oz. The preceding 3 mm is a project layout goal.
+(rule "PP417 plated component pad"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.28mm))
+  (constraint annular_width (min 0.18mm)))
+(rule "PP417 component hole spacing"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+(rule "PP417 plated slot"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 0.50mm)))
+(rule "PP417 nonplated slot"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical' && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 1.00mm)))

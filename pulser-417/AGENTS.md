@@ -1,5 +1,11 @@
 # pulser-417 の開発を引き継ぐAIへ
 
+## 新規配置・改版前に確認すること
+
+[共通の製造確認](../JLCDFM.md)と[417 の JLCDFM 履歴・DRC](design/jlcdfm/)を読み、同じ製造条件に適用できる値と例外を先に整理する。R269-H は MMCX 専用。以下の旧 SMA 版の部品・ケース・実装条件を混ぜない。PTH ランドと SMD の外周間隔、丸ランドのマスク、シルク、端子とスイッチの突出、測定点へのアクセスを配置時に確認する。再生成時は設定を保持し、H の検査コピーで check.py --test を実行する。最終 ZIP と同版の BOM・CPL による JLCDFM の実施状況、例外と根拠を記録する。
+
+## 旧 Y4G SMA 版の記録
+
 [Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [水平分割・SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/slim/)　**製造保留**
 
 [Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/slim/)。スリット付きは比較用に限定する。
