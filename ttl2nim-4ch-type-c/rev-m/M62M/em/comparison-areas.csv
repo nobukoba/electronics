@@ -1,0 +1,7 @@
+case,net,total_mm2,largest_island_mm2,fraction,islands,grounded_mm2
+full,VCMP,587.5897,514.3037,0.87528,14,0
+full,VNEG,404.717,331.421,0.8189,6,0
+full,VAMP,125.6,125.6,1.0,1,0
+fine,VCMP,616.0822,591.1382,0.95951,5,0
+fine,VNEG,432.85,432.85,1.0,1,0
+fine,VAMP,129.0775,129.0775,1.0,1,0

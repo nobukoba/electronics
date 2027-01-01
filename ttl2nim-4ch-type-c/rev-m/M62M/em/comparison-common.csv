@@ -1,0 +1,7 @@
+case,ns,MHz,victim,dB
+em/full3,18.48134,4086,5,-35.04557
+followup/fixed/full3,18.48134,4106,5,-39.91438
+followup/copper/full3,18.48134,4106,5,-39.91438
+followup/shell/full3,18.48134,4809,1,-35.26808
+em/fine3,18.48134,4809,1,-35.29806
+followup/finer/full3,18.48134,4788,1,-35.96294

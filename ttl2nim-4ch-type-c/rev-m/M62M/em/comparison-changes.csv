@@ -1,0 +1,6 @@
+from,to,peak_delta_dB,max_envelope_delta_dB,max_through_delta_dB,max_complex_adj_delta
+em/full3,followup/fixed/full3,4.8198367,11.703771,0.0581489,0.0100822
+followup/fixed/full3,followup/copper/full3,0.0490743,0.1733529,0.0007325,0.000113
+followup/copper/full3,followup/shell/full3,4.7353054,23.6960136,0.0710262,0.0181168
+followup/shell/full3,em/fine3,0.2598443,3.875207,0.0101117,0.0021508
+em/fine3,followup/finer/full3,0.3984974,8.2727291,0.1898045,0.0108546
