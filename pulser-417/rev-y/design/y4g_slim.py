@@ -2,9 +2,26 @@
 def horizontal(s):
     start=s.index('    bottom=2.13')
     end=s.index('    # No shallow engraving',start)
-    s=s[:start]+'''    # Continuous seam near the PCB underside. Keep lower bosses at 3.50.
-    base=cut(base,box(-1,-1,3.45,L+2,W+2,H))
-    lid=cut(rounded(3.70,H+1.30-3.70),box(1.1,1.15,3.40,L-2.2,W-2.3,H-3.40))
+    s=s[:start]+'''    # Rebate below PCB. Keep 0.20 radial play and 0.25 axial play.
+    def inset(d,z,h):
+        from OCP.TopExp import TopExp_Explorer
+        b=box(d,d,z,L-2*d,W-2*d,h)
+        op=BRepFilletAPI_MakeFillet(b)
+        e=TopExp_Explorer(b,TopAbs_EDGE)
+        while e.More():
+            bb=Bnd_Box()
+            BRepBndLib.AddOptimal_s(e.Current(),bb)
+            if bb.CornerMax().Z()-bb.CornerMin().Z()>h-.05:
+                op.Add(1.7-d,TopoDS.Edge(e.Current()))
+            e.Next()
+        return op.Shape()
+    # Full floor to the root of a continuous inner rim, except at ports.
+    base=cut(rounded(0,3.25),box(2,2,1.2,L-4,W-4,4))
+    sx=x0+placed['SW1'][2]
+    base=cut(base,box(sx-3.7,1.8,1.2,7.4,1.2,3))
+    lid=cut(rounded(2.60,H+1.30-2.60),inset(.8,2.40,1.35))
+    lid=cut(lid,box(1.1,1.15,3.70,L-2.2,W-2.3,H-3.70))
+    # Trim bosses too, after adding them. Rotate traps for balanced webs.
     jack=box(-1,11.25,2.13,4,6.90,6.90)
     base=cut(base,jack)
     lid=cut(lid,jack)
@@ -12,9 +29,9 @@ def horizontal(s):
     sy=W-y0-placed['SW1'][3]
     # Rounded port, 6.40 x 4.30, centre Z=3.05. Closed lower lip.
     def capsule(r):
-        a=box(sx-1.05,-.5,3.05-r,2.1,2.,2*r)
+        a=box(sx-1.05,-.5,3.05-r,2.1,2.9,2*r)
         for dx1 in (-1.05,1.05):
-            a=join(a,pin(sx+dx1,-.5,3.05,r,2.,(0,1,0)))
+            a=join(a,pin(sx+dx1,-.5,3.05,r,2.9,(0,1,0)))
         return a
     opening=capsule(2.15)
     base=cut(base,opening)
@@ -51,6 +68,10 @@ def horizontal(s):
 ''' +s[end:]
     s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.05,2,3+tip')
     s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.05, 0.90 mm lower lip')
+    s=s.replace('30+i*60','15+i*60')
+    s=s.replace('    assert min(x0-',"""    rebate=cut(box(-1,-1,2.35,L+2,W+2,2),inset(1.,2.30,2.2))
+    base=cut(base,rebate)
+    assert min(x0-""")
     return s
 
 if __name__=='__main__':
