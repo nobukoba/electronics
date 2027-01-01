@@ -1,5 +1,7 @@
 # signal-generator-32ch | AMANEQ HR-TDCメザニン32 ch試験器 構成案 Rev A
 
+[32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](rev-a/si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
+
 [要求・設計判断・未解決事項](REQUIREMENTS.md) ｜ [見積もり用データと再出力](rev-a/jlcpcba/README.md)
 
 [Spartan-7自作基板 Rev A](rev-a/README.md) ・ [回路図PDF](rev-a/schematics/sg32.pdf) ・ [配置案](rev-a/pcb/placement.svg)。[32対配線図](rev-a/pcb/lvds.pdf) ・ [実配線モデルの受端波形](rev-a/spice/README.md)。[電源配線図](rev-a/pcb/power.pdf)。未接続0件。コネクタの割当と電源条件が未確定のため発注・実機接続不可。以下の動作は目標仕様。初版は1種類のパターンを32対に出力し、各chの許可を32 bitマスクで指定する。任意の組合せを同時にONにできる。起動時は全OFF。

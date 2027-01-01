@@ -1,5 +1,7 @@
 # SG32 Rev A　設計中・発注不可
 
+[32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
+
 [基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第2版](jlcpcba/SG32-RevA-QUOTE-02.zip)
 
 AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可は32 bit。目標は第1パルスの下降から第2パルスの上昇までのLow幅1 nsまたは2 ns。PCは事前設定のみ。[UART受信とマスク更新の論理試験済み](../spartan7/fit.md)。
