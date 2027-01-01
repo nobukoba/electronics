@@ -1,5 +1,7 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
+[JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)　高圧部は本機の絶縁要件を優先する。
+
 **現行案はRev I。製造・通電は保留。** USB-C 5 V入力、HV出力は本人取付けのLEMO 1個、1/1000モニターは基板パッド。旧版では給電方式と端子が異なる。
 
 [開発指示](AGENTS.md) ｜ [開発ガイド](DEVELOPMENT.md) ｜ [閉ループ解析](rev-i/loop/README.md) ｜ [ケースとシルク](rev-i/case/README.md)

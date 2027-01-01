@@ -1,5 +1,7 @@
 # TTL2NIM 4ch ｜ 3.3 V LVCMOS → Fast NIM
 
+[JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)
+
 **[MGR-LN 電源フィルター強化版](rev-m/MGR-LN/)** ｜ 試作候補。専用回路図・基板・BOM・CPL、電源リップルと負荷応答、抜き差し121条件。
 
 **[MGR-TP＋MG57の3次元電磁界と受信波形](rev-m/MGR/em3d-tp/)** ｜ プローブなしで先頭は最長0.952 ns。3.439 GHzで隣接結合が目標を4.03 dB超過し、設計確定は保留。

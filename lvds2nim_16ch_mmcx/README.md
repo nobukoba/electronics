@@ -27,4 +27,4 @@ JLCDFM の記録は表シルク変更前のものです。製造前に最新Gerb
 
 ## JLCDFM と KiCad
 
-[共通手順](../JLCDFM.md) ・ [適用済みのルール](lvds16.kicad_dru) ・ [現在の DRC](drc.txt)。追加後はエラー 0、J3 シールド脚と C14・R12 の間隔警告 4 件。評価 PDF の DRC はルール追加前。
+[共通手順](../JLCDFM.md) ・ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/) ・ [適用済みのルール](lvds16.kicad_dru) ・ [現在の DRC](drc.txt)。追加後はエラー 0、J3 シールド脚と C14・R12 の間隔警告 4 件。評価 PDF の DRC はルール追加前。

@@ -1,5 +1,7 @@
 # NIM 1幅モジュールケース
 
+[JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)　端子の突出とパネル開口の確認に参照。
+
 **[最新 R1-H｜前後六角ナット・側面直接タップ](rev-r1h/README.md)** ｜ [本体図](rev-r1h/drawings/01_frame.svg) ｜ [A3全6枚](rev-r1h/drawings/NIM_R1H_A3.pdf) ｜ [見積ZIP](rev-r1h/R1H_RFQ.zip)
 
 A5052-H32板厚1.5の本体に前後各4点の通し穴と側面6点のM3×0.5直接タップ。圧入ナットなし。薄板の締付強度と加工性は未確認。
