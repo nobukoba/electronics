@@ -7,7 +7,7 @@
 
 SMAを左にして正面から見て左OFF、右ON。基板裏面を見たときは左右が反転する。電池を抜き、SW1の共通2番と1番がONで導通、OFFで開放になることを実物で確認する。
 
-- [JLC3DPのSLA造形基準](https://jlc3dp.com/help/article/3d-printing-design-guideline)は彫り込み幅と深さ各0.8 mm以上。上蓋に高さ4.20、線幅と深さ各0.85 mmの凹文字。裏側を局所的に厚さ1.95 mmにして彫り底に1.10 mm残す。文字は同色。塗装や別色印刷は含まない。新しい締結部と樹脂の公差は現品で確認する。
+- [JLC3DPのSLA造形基準](https://jlc3dp.com/help/article/3d-printing-design-guideline)は彫り込み幅と深さ各0.8 mm以上。上蓋に高さ3.00、線幅と深さ各0.85 mmの凹文字。裏側を局所的に厚さ1.95 mmにして彫り底に1.10 mm残す。文字は同色。塗装や別色印刷は含まない。新しい締結部と樹脂の公差は現品で確認する。
 - [JLCPCBの基板印刷基準](https://jlcpcb.com/capabilities/pcb-capabilities)と比較して文字高1.00、線幅0.16 mm。裏面Gerberからマスク開口までON 0.179、OFF 0.519 mm。基板側の文字はケースを閉じると見えない。
 
 表面シルクの配置例。SMA側の上に署名、下にJ1。

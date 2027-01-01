@@ -24,26 +24,28 @@ def horizontal(s):
     lid=join(lid,box(1.55,1.0,5.70,21.55,.95,4.95))
     def bar(x,z,w,h):
         return box(x,-.10,z,w,.95,h)
+    # Compact custom capitals, H=3.00. 0.85 stroke, 0.80 F counter.
+    z0=6.55
     def oval(x):
         def ring(r):
-            b=bar(x+1.5-r,7.75,2*r,1.2)
-            for z in (7.75,8.95):
-                b=join(b,pin(x+1.5,-.1,z,r,.95,(0,1,0)))
+            b=bar(x+1.30-r,z0+1.30,2*r,.40)
+            for z in (z0+1.30,z0+1.70):
+                b=join(b,pin(x+1.30,-.1,z,r,.95,(0,1,0)))
             return b
-        return cut(ring(1.50),ring(.65))
-    for xi in (2.05,13.85):
+        return cut(ring(1.30),ring(.45))
+    for xi in (sx-9.65,sx+1.30):
         lid=cut(lid,oval(xi))
-    for xi in (5.95,9.50):
-        lid=cut(lid,bar(xi,6.25,.85,4.20))
-        lid=cut(lid,bar(xi+.80,9.60,1.85,.85))
-        lid=cut(lid,bar(xi+.80,7.85,1.55,.85))
-    # Diagonal of N, stroke normal to its centreline > 0.85.
-    xN=17.75
-    for xi in (xN,xN+2.55):
-        lid=cut(lid,bar(xi,6.25,.85,4.20))
+    for xi in (sx-6.15,sx-3.25):
+        lid=cut(lid,bar(xi,z0,.85,3.00))
+        lid=cut(lid,bar(xi+.80,z0+2.15,1.20,.85))
+        lid=cut(lid,bar(xi+.80,z0+.50,.98,.85))
+    # Normal stroke of the oblique is 1.02 / sqrt(1+(1.78/3)**2).
+    xN=sx+4.80
+    for xi in (xN,xN+2.05):
+        lid=cut(lid,bar(xi,z0,.85,3.00))
     poly=BRepBuilderAPI_MakePolygon()
-    for ddx,ddz in ((.05,4.20),(1.06,4.20),(3.35,0),(2.34,0)):
-        poly.Add(gp_Pnt(xN+ddx,-.10,6.25+ddz))
+    for ddx,ddz in ((.05,3.00),(1.07,3.00),(2.85,0),(1.83,0)):
+        poly.Add(gp_Pnt(xN+ddx,-.10,z0+ddz))
     poly.Close()
     lid=cut(lid,BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(poly.Wire()).Face(),gp_Vec(0,.95,0)).Shape())
 ''' +s[end:]
