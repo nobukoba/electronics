@@ -1,0 +1,45 @@
+"""Local bare-board quotation only. Run with KiCad 10 python.exe."""
+import hashlib,os,re,subprocess,sys,tempfile,zipfile
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parents[1])
+if not __debug__:raise SystemExit('Checks require assertions')
+cli=Path(sys.executable).with_name('kicad-cli.exe')
+pcb='pcb/sg32.kicad_pcb'
+def run(*args):
+    subprocess.run(args,check=True,stdout=subprocess.DEVNULL if args[0]==cli else None)
+run(cli,'sch','erc','--exit-code-violations','-o','schematics/erc.txt','schematics/sg32.kicad_sch')
+run(cli,'pcb','drc','--exit-code-violations','--refill-zones','--all-track-errors','-o','pcb/drc.txt',pcb)
+for check in ('check','extract'):run(sys.executable,'design/'+check+'.py')
+layers='F.Cu In1.Cu In2.Cu In3.Cu In4.Cu B.Cu F.Mask B.Mask F.Silkscreen B.Silkscreen Edge.Cuts'.split()
+ext='gtl g1 g2 g3 g4 gbl gts gbs gto gbo gm1'.split()
+with tempfile.TemporaryDirectory() as td:
+    dest=td+os.sep
+    run(cli,'pcb','export','gerbers','--layers',','.join(layers),'--no-netlist','--subtract-soldermask','--check-zones','-o',dest,pcb)
+    run(cli,'pcb','export','drill','--format','excellon','--excellon-separate-th','--excellon-units','mm','-o',dest,pcb)
+    files=[]
+    for i,(layer,suffix) in enumerate(zip(layers,ext),1):
+        f=Path(td)/('sg32-'+layer.replace('.','_')+'.'+suffix)
+        s=f.read_text(encoding='utf8')
+        assert '%MOMM*%' in s and s.rstrip().endswith('M02*') and '%TO.N,' not in s
+        if i<=6: assert f'FileFunction,Copper,L{i},' in s and 'D01*' in s
+        if suffix=='gm1':
+            xy=[(int(x),int(y)) for x,y in re.findall(r'X(-?\d+)Y(-?\d+)D0[12]\*',s)]
+            assert len(xy)==8 and len(set(xy))==4
+            assert all(xy.count(q)==2 for q in xy)
+            assert [max(a)-min(a) for a in zip(*xy)]==[90000000,72000000]
+        files.append(f)
+    for kind in ['PTH','NPTH']:
+        f=Path(td)/('sg32-'+kind+'.drl')
+        s=f.read_text(encoding='ascii')
+        assert s.startswith('M48') and 'METRIC' in s and ',1,6,'+kind in s and s.rstrip().endswith('M30')
+        print(kind,len(re.findall('^X',s,re.M)),'drill/slot records')
+        files.append(f)
+    folder=Path('jlcpcba')
+    z=next(p for i in range(1,10000) if not (p:=folder/f'SG32-RevA-QUOTE-{i:02}.zip').exists())
+    with zipfile.ZipFile(z,'x',zipfile.ZIP_DEFLATED) as archive:
+        for f in files:archive.write(f,f.name)
+    with zipfile.ZipFile(z) as archive:
+        assert archive.testzip() is None and len(archive.namelist())==13
+    paths=[z,Path(pcb),Path('pcb/sg32.kicad_pro'),Path('pcb/geometry.json')]
+    z.with_suffix('.sha256').write_text(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.as_posix()+'\n' for f in paths))
+    print('LOCAL QUOTE ONLY',z)

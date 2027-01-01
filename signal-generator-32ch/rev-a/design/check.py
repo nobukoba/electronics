@@ -1,0 +1,41 @@
+"""Compare files after KiCad has parsed both. Does not assess manufacturer pin assignments."""
+import csv,os,subprocess,tempfile,sys
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import pcbnew as k
+os.chdir(Path(__file__).resolve().parents[1])
+cli=Path(sys.executable).parent/'kicad-cli.exe'
+with tempfile.TemporaryDirectory() as tmp:
+    out=Path(tmp)/'net.xml'
+    subprocess.run([cli,'sch','export','netlist','--format','kicadxml','-o',out,'schematics/sg32.kicad_sch'],check=True)
+    xml=ET.parse(out)
+b=k.LoadBoard(str(Path('pcb/sg32.kicad_pcb').resolve()))
+def normalize(n):return '-' if not n or n.startswith('unconnected-') else n.removeprefix('/')
+sch={(t.get('ref'),t.get('pin')):normalize(n.get('name')) for n in xml.findall('.//nets/net') for t in n.findall('node')}
+pcb={(f.GetReference(),p.GetNumber()):normalize(p.GetNetname()) for f in b.GetFootprints() for p in f.Pads() if p.GetNumber()}
+expected={(r['ref'],r['pad']):r['net'] for r in csv.DictReader(open('schematics/connections.csv'))}
+for src in [sch,pcb]:
+    assert src==expected,list(src.items()^expected.items())[:12]
+for i in range(32):
+    for j,p in enumerate('PN'):
+        n=f'CH{i:02}_{p}'
+        assert pcb['J1',str(5+2*i+j)]==n
+        assert sorted(r for (r,p),v in pcb.items() if v==n)==['J1','U1']
+def verify(ref,expected):
+    for p,n in expected.items():assert pcb[ref,str(p)]==n,(ref,p,n)
+verify('U2',{7:'USB_N',8:'USB_P',16:'FT_TCK',17:'FT_TDI',18:'FT_TDO',19:'FT_TMS',38:'FT_TX',39:'FT_RX',60:'PWREN_B',61:'EE_DI',62:'EE_CLK',63:'EE_CS'})
+verify('U3',dict(enumerate('FCS_B D01 D02 GND D00 CCLK D03 2V5'.split(),1)))
+verify('U7',dict(enumerate('EE_CS EE_CLK EE_DI EE_DO GND - - USB3V3'.split(),1)))
+verify('U8',{2:'USB3V3',3:'USB3V3',10:'UART_TO_FPGA',11:'TMS',12:'TDI',13:'TCK_SRC'})
+verify('U9',{2:'GND',4:'FT_TDO',5:'FT_RX',12:'UART_FROM_FPGA',13:'TDO'})
+verify('U1',{'M7':'2V5','M8':'GND','M9':'GND','B11':'D00','B12':'D01','A8':'CCLK','C11':'FCS_B'})
+verify('R31',{1:'TCK_SRC',2:'TCK'})
+refs=[f.GetReference() for f in b.GetFootprints() if not f.GetReference().startswith(('H','TP'))]
+bom=list(csv.DictReader(open('assembly/BOM-A-DRAFT.csv')))
+assert sorted(refs)==sorted(r for row in bom for r in row['Designator'].split(','))==sorted(t['Designator'] for t in csv.DictReader(open('assembly/CPL-A-DRAFT.csv')))
+print('PASS',len(expected),'pin numbers;',len(refs),'BOM/CPL placements;',len(bom),'types;',len(b.GetTracks()),'track segments; open sourcing:',[r['Designator'] for r in bom if not r['LCSC Part #']])
+print('No physical polarity, timing, stock or signal integrity verification.')
+
+
+from fpga_check import check_fpga
+check_fpga(b,pcb,k)

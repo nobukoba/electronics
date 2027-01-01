@@ -2,6 +2,12 @@
 
 設計・改版に着手する前に、改善項目をすべて洗い出し、ユーザーに一覧で一括提示する。既知の項目を作業途中や完了後に小出しにしない。 [開発手順](AGENTS.md)
 
+## [AMANEQ HR-TDC用 32ch LVDS信号発生器 ・ Rev A](signal-generator-32ch/)
+
+Spartan-7とFT2232Hで共通波形と個別ON/OFFを制御する試作設計。発注・実機接続は保留。
+
+[要求と設計判断](signal-generator-32ch/REQUIREMENTS.md) ｜ [回路図・基板](signal-generator-32ch/rev-a/) ｜ [1〜2 nsの受端波形予測](signal-generator-32ch/rev-a/spice/)
+
 ## [TTL2NIM 4ch ・ Rev M ＋ M54F](ttl2nim-4ch-type-c/)
 
 3.3 V LVCMOSからFast NIMへの変換器。USB-C給電、連続レベルと高速トリガーに対応する試作設計。

@@ -1,0 +1,5 @@
+net,source,target,pads,worst_pin,mOhm_equal_load,mV_at_250mA,mV_at_500mA
+1V0,L1,U1,13,K8,42.39,10.598,21.195
+1V8,L2,U1,4,H10,53.202,13.3,26.601
+2V5,L3,U1,10,K2,40.993,10.248,20.496
+USB3V3,U10,U2,5,56,53.999,13.5,26.999

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="590" viewBox="0 0 900 590">
+<rect width="900" height="590" fill="#f5f7fa"/>
+<g font-family="Segoe UI, Yu Gothic, sans-serif" fill="#19314a">
+<text x="38" y="48" font-size="25" font-weight="bold">SG32   /   HR-TDC 32 ch    通気口の配置案</text>
+<text x="38" y="80" font-size="16">外形仮寸法 80 × 64 × 22 mm　｜　端子は位置のみ　｜　製造図には使用不可</text>
+<g transform="translate(40 139) scale(5)">
+<rect width="80" height="64" rx="4" fill="#25394c"/>
+<g fill="#a8b9c7"><circle cx="6" cy="6" r="1.7"/><circle cx="6" cy="58" r="1.7"/><circle cx="74" cy="6" r="1.7"/><circle cx="74" cy="58" r="1.7"/></g><g fill="#79e3d8"><rect x="33.15" y="14.95" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="19.65" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="24.35" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="29.05" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="33.75" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="38.45" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="43.150000000000006" width="6" height="3.2" rx="1.6"/><rect x="33.15" y="47.849999999999994" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="14.95" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="19.65" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="24.35" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="29.05" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="33.75" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="38.45" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="43.150000000000006" width="6" height="3.2" rx="1.6"/><rect x="40.85" y="47.849999999999994" width="6" height="3.2" rx="1.6"/></g>
+<path stroke="#fcb75b" stroke-width="1.2" d="M34 0H46 M11 64H69"/>
+<text x="9" y="34" fill="white" font-size="4">SG32</text>
+</g>
+<g font-size="16"><text x="214" y="125">USB-C</text><text x="181" y="488">KEL 68極 LVDS</text>
+<text x="485" y="137" font-weight="bold">上面排気　16本</text>
+<text x="485" y="166">6.0 × 3.2 mm　2列 × 8本</text>
+<text x="485" y="193">列間の桟 1.7 mm　上下の桟 1.5 mm</text>
+<text x="485" y="256" font-weight="bold">左側面下部の吸気　3本</text>
+<g transform="translate(485 278) scale(5)">
+<rect width="64" height="22" rx="2" fill="#25394c"/><g fill="#79e3d8"><rect x="14.3" y="14" width="8.2" height="1.6" rx=".8"/><rect x="25.5" y="14" width="13" height="1.6" rx=".8"/><rect x="41.5" y="14" width="8.2" height="1.6" rx=".8"/></g></g>
+<text x="485" y="420">長さ 8.2 / 13 / 8.2 mm　高さ 1.6 mm</text>
+<text x="485" y="449">開口面積合計 317.4 mm²</text>
+<text x="38" y="548">MG57の通気寸法を参考にした初案。基板位置、リブ、コネクタとの干渉と温度は未確認。</text>
+</g></g></svg>

@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "filename": "sg32.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_via_diameter": 0.4,
+        "min_via_annular_width": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_hole_clearance": 0.25
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "LVDS",
+        "clearance": 0.1,
+        "track_width": 0.15,
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "name": "Logic",
+        "clearance": 0.125,
+        "track_width": 0.1,
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      },
+      {
+        "name": "Dense",
+        "clearance": 0.1,
+        "track_width": 0.1,
+        "via_diameter": 0.4,
+        "via_drill": 0.2
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "LVDS",
+        "pattern": "/CH*"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/BUF_OE_B"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/CCLK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/D00"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/D01"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/D02"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/D03"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/EE_CLK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/EE_CS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/EE_DI"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/EE_DO"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FCS_B"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FT_RST_B"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FT_RX"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/FT_TCK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FT_TDI"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FT_TDO"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/FT_TMS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/FT_TX"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/PUDC_B"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/PWREN_B"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/REF12K"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/TCK"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/TCK_SRC"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/TDI"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/TDO"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/TMS"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/UART_FROM_FPGA"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/UART_TO_FPGA"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/XI"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/XO"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/arm"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/gap2"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/ref125"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/PG1"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/PG2"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/PROGRAM_B"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/INIT_B"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/DONE"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/1V0"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/1V8"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/2V5"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/GND"
+      },
+      {
+        "netclass": "Logic",
+        "pattern": "/VBUS"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/EXT5"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/FT1V8"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/USB3V3"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/VPHY"
+      },
+      {
+        "netclass": "Dense",
+        "pattern": "/VPLL"
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  }
+}

@@ -1,0 +1,1 @@
+["BUF_OE_B", "CCLK", "D00", "D01", "D02", "D03", "EE_CLK", "EE_CS", "EE_DI", "EE_DO", "FCS_B", "FT_RST_B", "FT_RX", "FT_TCK", "FT_TDI", "FT_TDO", "FT_TMS", "FT_TX", "PUDC_B", "PWREN_B", "REF12K", "TCK", "TCK_SRC", "TDI", "TDO", "TMS", "UART_FROM_FPGA", "UART_TO_FPGA", "XI", "XO"]
