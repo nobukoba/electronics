@@ -37,3 +37,9 @@ J3はPJ-102AH、5.5×2.1 mmプラグ、センタープラス安定化5 V専用�
 1 ms起動では最大5.055 V。1 µs投入は6.54 V、電源電流約18.8 Aとなり[TLV62569](https://www.ti.com/product/TLV62569)動作上限5.5 V超過。インダクタの飽和も無視した危険側の試算。通電中の挿抜禁止。電流制限して緩起動し、実電源でピークを測る。量産前に突入制限・逆接保護、入力インピーダンスと安定性を再検討。
 
 [32ch波形・解析手順](../si32/)と[数値](../si32/summary.csv)。64本の実配線形状は旧版と同一。全ONと偶数ONのngspice、J1パッド部をopenEMSで全ON標準・細分化、偶数ON標準の3回実行。回路波形に細分化応答を追加した感度試験で、標準・低振幅ずれ・重負荷の順に1 nsは32/32、32/32、0/32、2 nsは全条件32/32。2 ns時の最短有効Lowは1.820、1.484、1.336 ns。1 GHz伝達振幅は標準格子0.965〜0.977、細分化0.942〜0.960。全3回で−50 dB収束前に時間上限に達した。全基板の放射や筐体の遮蔽解析は含まない。FX2内部・ケーブル実測特性・受信不感時間・電源連成を含む保証ではない。
+
+## 2027-01-02 追補　既存ケーブル用のJ1候補
+
+[GSI LYCCA資料 p.12](https://web-docs.gsi.de/~wolle/PreSPEC/FAST_BEAMS/LYCCA/PAPER/lycca-june-2008.pdf#page=12)は68極の基板側KEL 8831E-068-170Lと3M Robinson Nugent P50E-068P1-SR1-TGを同等と明記。[DigiKeyの旧型番ページ](https://www.digikey.com/en/products/detail/3m/P50E-068P1-SR1-TG/1240085)は後者の直接代替に[P50E-068P1-SR1-EA](https://www.digikey.jp/en/products/detail/3m/P50E-068P1-SR1-EA/1802260)を指定。[KEL p.5](https://www.kel.jp/files/user/product_design/assets/pdf/c_8822E_en.pdf#page=5)と[3M TS-1144 p.2](https://multimedia.3m.com/mws/media/218539O/3mtm-050-in-boardmount-plug-050-strt-ra-thruhole-ts1144.pdf#page=2)の68極寸法は58.31、53.34、46.31、41.91 mmで一致。
+
+既存ケーブル用には第11版の3M品が有力。GSIのケーブル例は8825Eであり、手元の8822E-068-171-FとEAの組合せのメーカー保証は未確認。旧版の端子番号、ラッチ、導通、GNDとP/Nを確認するまで接続保留。第12版のFX2用基板には取り付けない。今回の追補は調査記録のみ。
