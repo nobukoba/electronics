@@ -1,0 +1,17 @@
+file,comparison,result
+pulser-417-B_Cu.gbl,geometry,PASS
+pulser-417-B_Mask.gbs,geometry,PASS
+pulser-417-B_Paste.gbp,content,PASS
+pulser-417-B_Silkscreen.gbo,content,PASS
+pulser-417-Edge_Cuts.gm1,content,PASS
+pulser-417-F_Cu.gtl,geometry,PASS
+pulser-417-F_Mask.gts,geometry,PASS
+pulser-417-F_Silkscreen.gto,content,PASS
+pulser-417-NPTH.drl,content,PASS
+pulser-417-PTH.drl,content,PASS
+Y4G-Bottom-BOM.csv,content,PASS
+Y4G-Bottom-CPL.csv,content,PASS
+jlc-check.csv,content,PASS
+../pulser-417.kicad_sch,content,PASS
+../probes.csv,content,PASS
+../clearances.csv,content,PASS

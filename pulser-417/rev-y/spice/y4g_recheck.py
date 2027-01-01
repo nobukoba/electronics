@@ -7,7 +7,7 @@ from pathlib import Path
 
 name=sys.argv[1]
 mesh={'fine':'0.2','coarse':'0.25','plain':'0.25'}[name]
-folder='Y4/gnd/bottom-only/validation/'+name
+folder='Y4/gnd/bottom-only/'+('final/' if '--gap020' in sys.argv else 'validation/')+name
 dst=Path(__file__).resolve().parents[1]/'timing'/folder
 y.dst=loc.dst=edges.dst=dst
 y.label='local'+mesh

@@ -1,0 +1,62 @@
+** Drc report for pulser-417.kicad_pcb **
+** Created on 2027-01-01T11:51:27 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 16 DRC violations **
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(128.1500 mm, 103.1000 mm): Footprint H4
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(128.1500 mm, 82.4000 mm): Footprint H3
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(101.8000 mm, 82.4000 mm): Footprint H1
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(101.8000 mm, 103.1000 mm): Footprint H2
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(120.6300 mm, 85.0000 mm): Footprint TP7
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(111.5000 mm, 100.6500 mm): Footprint TP1
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(124.3500 mm, 83.5000 mm): Footprint TP5
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(121.6000 mm, 95.5000 mm): Footprint TP3
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(112.9000 mm, 96.1000 mm): Footprint TP9
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(115.8500 mm, 100.4600 mm): Footprint TP11
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(121.0000 mm, 99.7000 mm): Footprint TP4
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(116.1500 mm, 95.9800 mm): Footprint TP10
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(124.2000 mm, 95.5000 mm): Footprint TP2
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(116.5000 mm, 89.2500 mm): Footprint TP8
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(115.8800 mm, 90.5000 mm): Footprint TP12
+[missing_courtyard]: Footprint has no courtyard defined
+    Local override; warning
+    @(120.7000 mm, 91.4500 mm): Footprint TP6
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - None
+
+** End of Report **

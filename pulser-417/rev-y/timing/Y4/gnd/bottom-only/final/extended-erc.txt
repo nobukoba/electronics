@@ -1,0 +1,77 @@
+ERC report (2027-01-01T11:51:26, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(22.86 mm, 45.72 mm): Global Label 'TIME'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(40.64 mm, 101.60 mm): Global Label 'ZDRV'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(43.18 mm, 140.97 mm): Global Label 'BAT_P'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(57.15 mm, 119.38 mm): Global Label 'BASE'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(62.23 mm, 30.48 mm): Global Label 'CLK'
+[four_way_junction]: 4 つのアイテムが622300 、 1104900に接続されています
+    ; warning
+    @(57.15 mm, 110.49 mm): Horizontal Wire, length 5.08 mm
+    @(62.23 mm, 110.49 mm): Vertical Wire, length 2.54 mm
+[four_way_junction]: 4 つのアイテムが685800 、 1524000に接続されています
+    ; warning
+    @(68.58 mm, 152.40 mm): Horizontal Wire, length 11.43 mm
+    @(62.23 mm, 152.40 mm): Horizontal Wire, length 6.35 mm
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(77.47 mm, 96.52 mm): Global Label 'PIN'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(81.28 mm, 39.37 mm): Global Label 'DELAY'
+[four_way_junction]: 4 つのアイテムが812800 、 508000に接続されています
+    ; warning
+    @(81.28 mm, 50.80 mm): Horizontal Wire, length 11.43 mm
+    @(81.28 mm, 50.80 mm): Vertical Wire, length 11.43 mm
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(104.14 mm, 87.63 mm): Global Label 'DRV'
+[four_way_junction]: 4 つのアイテムが1041400 、 965200に接続されています
+    ; warning
+    @(99.06 mm, 96.52 mm): Horizontal Wire, length 5.08 mm
+    @(104.14 mm, 96.52 mm): Horizontal Wire, length 11.43 mm
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(127.00 mm, 39.37 mm): Global Label 'INV'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(132.08 mm, 110.49 mm): Global Label 'AC'
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(162.56 mm, 87.63 mm): Global Label 'MID'
+[four_way_junction]: 4 つのアイテムが1625600 、 965200に接続されています
+    ; warning
+    @(162.56 mm, 110.49 mm): Vertical Wire, length 13.97 mm
+    @(162.56 mm, 96.52 mm): Horizontal Wire, length 7.62 mm
+[four_way_junction]: 4 つのアイテムが1689100 、 1549400に接続されています
+    ; warning
+    @(153.67 mm, 154.94 mm): Horizontal Wire, length 15.24 mm
+    @(168.91 mm, 154.94 mm): Horizontal Wire, length 15.24 mm
+[single_global_label]: Global label only appears once in the schematic
+    ; warning
+    @(193.04 mm, 87.63 mm): Global Label 'MATCH'
+[four_way_junction]: 4 つのアイテムが1930400 、 965200に接続されています
+    ; warning
+    @(187.96 mm, 96.52 mm): Horizontal Wire, length 5.08 mm
+    @(193.04 mm, 96.52 mm): Vertical Wire, length 5.08 mm
+[four_way_junction]: 4 つのアイテムが2463800 、 965200に接続されています
+    ; warning
+    @(246.38 mm, 96.52 mm): Vertical Wire, length 8.89 mm
+    @(240.03 mm, 96.52 mm): Horizontal Wire, length 6.35 mm
+
+ ** ERC messages: 20  Errors 0  Warnings 20
+
+ ** Ignored checks:
+    - None

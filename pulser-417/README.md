@@ -1,6 +1,8 @@
 # 携帯型パルサー 417
 
-[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/)。スリット付きは比較用に限定する。
+[Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)　**製造保留**
+
+[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)。スリット付きは比較用に限定する。
 
 [裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
 

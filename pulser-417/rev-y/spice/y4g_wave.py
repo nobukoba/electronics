@@ -1,7 +1,8 @@
 from pathlib import Path
+import sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-d=Path(__file__).resolve().parents[1]/'timing/Y4/gnd/bottom-only/validation'
+d=Path(__file__).resolve().parents[1]/'timing/Y4/gnd/bottom-only'/('final' if '--gap020' in sys.argv else 'validation')
 im=Image.new('RGB',(1200,555),'#f5f8fa')
 g=ImageDraw.Draw(im)
 def txt(x,y,t,size=16,color='#17304b',align='la'):
@@ -32,5 +33,6 @@ for i,(title,xs,ys) in enumerate([
 txt(770,29,'1 m',21,'#ad6226')
 txt(842,29,'3 m',21,'#007b89')
 txt(960,29,'-5 mV limit',21,'#bf3253')
-txt(45,529,'ngspice  /  vented SMA    /    0.20 mm EM mesh  /  nominal, simulated',15)
+case='SMA 0.20 mm gap' if '--gap020' in sys.argv else 'vented SMA'
+txt(45,529,f'ngspice  /  {case}    /    0.20 mm EM mesh  /  nominal, simulated',15)
 im.save(d/'wave.png')

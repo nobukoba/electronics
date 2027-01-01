@@ -1,12 +1,16 @@
 # pulser-417 の開発を引き継ぐAIへ
 
-[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/)。スリット付きは比較用に限定する。
+[Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)　**製造保留**
+
+[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)。スリット付きは比較用に限定する。
 
 [裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
 
+現行版では[裏面実装の確認票](rev-y/timing/Y4/gnd/bottom-only/DFM.md)を優先する。再生成と比較は[最終検査手順](rev-y/timing/Y4/gnd/bottom-only/final/RUN.md)。SMA片側0.20 mmが標準。旧スリット比較用の --compare を標準に使わない。変更前に全検証項目と残課題をまとめ、通常検査と拡張警告を分けて報告する。
+
 ## Y4Gを変更したときの製造確認
 
-[製造判定](rev-y/timing/Y4/gnd/JLC.md)と[実装依頼案](rev-y/timing/Y4/gnd/DFM.md)を優先する。Y4Gは2層1 oz、両面Standard、SMA込み36点。旧版の点数・注文ファイルを流用しない。J1中心の長いOUTランドは表面。U5の実装回転と3Dモデル補正を区別する。
+[製造判定](rev-y/timing/Y4/gnd/JLC.md)と[実装依頼案](rev-y/timing/Y4/gnd/DFM.md)は両面Standard版のみで参照する。両面版は2層1 oz、SMA込み36点。旧版の点数・注文ファイルを流用しない。J1中心の長いOUTランドは表面。U5の実装回転と3Dモデル補正を区別する。
 
 1. 変更前にJLC公式の基板・PCBA能力、捨て基板、実装対象部品を再確認し、採用条件、判定値、未確認点を記録する。JLCの条件変更を見逃さない。
 2. A4・外形・測定点を維持する。基板を再生成し、KiCad ERC、DRC、回路図照合、BOM・CPL、12測定点、3Dモデルを確認する。Y4Gの生成には design/y4g_layout.inc と design/y4g_silk.inc が必要。
