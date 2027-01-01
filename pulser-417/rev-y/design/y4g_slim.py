@@ -35,18 +35,19 @@ def horizontal(s):
             opening=join(opening,pin(sx+dx1,-.5,z1,1.45,3.2,(0,1,0)))
     base=cut(base,opening)
     lid=cut(lid,opening)
-    # JLC3DP SLA engraved details: nominal 0.85 mm stroke and depth.
+    # Prototype: 0.50 mm recess below the JLC3DP 0.8 mm guideline.
+    tool_depth=.10+.50  # cutter begins outside the face at -0.10
     # The outside stays at Y=0. The interior rib stops short of the PCB.
     lid=join(lid,box(1.55,1.0,6.10,21.55,.95,4.55))
     def bar(x,z,w,h):
-        return box(x,-.10,z,w,.95,h)
+        return box(x,-.10,z,w,tool_depth,h)
     # Compact custom capitals, H=3.00. 0.85 stroke, 0.80 F counter.
     z0=6.95
     def oval(x):
         def ring(r):
             b=bar(x+1.30-r,z0+1.30,2*r,.40)
             for z in (z0+1.30,z0+1.70):
-                b=join(b,pin(x+1.30,-.1,z,r,.95,(0,1,0)))
+                b=join(b,pin(x+1.30,-.1,z,r,tool_depth,(0,1,0)))
             return b
         return cut(ring(1.30),ring(.45))
     for xi in (sx-9.65,sx+1.30):
@@ -55,15 +56,16 @@ def horizontal(s):
         lid=cut(lid,bar(xi,z0,.85,3.00))
         lid=cut(lid,bar(xi+.80,z0+2.15,1.20,.85))
         lid=cut(lid,bar(xi+.80,z0+.50,.98,.85))
-    # Normal stroke of the oblique is 1.02 / sqrt(1+(1.78/3)**2).
+    # Keep the N diagonal 0.85 mm wide perpendicular to its axis.
+    half=.85*math.hypot(1,1.78/3)/2
     xN=sx+4.80
     for xi in (xN,xN+2.05):
         lid=cut(lid,bar(xi,z0,.85,3.00))
     poly=BRepBuilderAPI_MakePolygon()
-    for ddx,ddz in ((.05,3.00),(1.07,3.00),(2.85,0),(1.83,0)):
+    for ddx,ddz in ((.56-half,3.00),(.56+half,3.00),(2.34+half,0),(2.34-half,0)):
         poly.Add(gp_Pnt(xN+ddx,-.10,z0+ddz))
     poly.Close()
-    lid=cut(lid,BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(poly.Wire()).Face(),gp_Vec(0,.95,0)).Shape())
+    lid=cut(lid,BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(poly.Wire()).Face(),gp_Vec(0,tool_depth,0)).Shape())
 ''' +s[end:]
     s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.60,2,3+tip')
     s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.60, 1.35 mm lower lip')
