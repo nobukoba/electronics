@@ -1,0 +1,5 @@
+model,incident_rise_ns,through_rise_ns,through350MHz_dB,adjMax_to350MHz_dB,victim,adjPeak_uV_per_V_AC
+high,1.000007,1.010578,-0.25669,-87.34902,5,21.13935
+tp_high,1.000007,1.010578,-0.25669,-87.3589,5,21.12844
+extra,1.000007,1.011066,-0.2655,-86.75241,5,22.24777
+tp_extra,1.000007,1.011066,-0.26551,-86.74458,5,22.24794

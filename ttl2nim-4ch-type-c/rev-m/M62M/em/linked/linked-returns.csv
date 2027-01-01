@@ -1,0 +1,5 @@
+model,vias,distinct,tied_gnd,other_open,top_pad_grounds,total_tp_grounds
+.,250,250,250,0,3,13
+mid,250,250,250,0,3,13
+high,250,250,250,0,3,13
+extra,250,250,250,0,10,13

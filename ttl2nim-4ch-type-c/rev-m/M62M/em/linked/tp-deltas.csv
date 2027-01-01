@@ -1,0 +1,5 @@
+modelA,modelB,peakDelta_dB,maxEnvelopeDelta_dB,maxThroughDelta_dB,commonPeakDelta_dB,commonMaxEnvelopeDelta_dB,commonMaxThroughDelta_dB,commonMaxComplexDelta
+high,tp_high,0.0003612,0.1269198,4.94e-05,0.0003762,0.1171888,4.76e-05,1.32e-05
+tp_high,extra,0.5993191,19.5846589,0.2183703,0.3623076,19.423248,0.2168416,0.0111518
+extra,tp_extra,0.0341152,0.1417175,0.0002782,0.0024739,0.0903854,2.65e-05,3.3e-06
+tp_high,tp_extra,0.6334343,19.56451,0.2185585,0.3598337,19.418773,0.216834,0.0111522
