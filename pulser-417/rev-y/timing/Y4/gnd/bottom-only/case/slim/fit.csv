@@ -6,7 +6,7 @@ radial rim centered,0.05,clear
 radial rim with additional 0.2 eccentricity,-0.15,risk
 axial seam compressed,-0.36,risk
 lip to PCB,0.07,clear
-overlap at max separation,0.09,clear
+overlap at max separation,-0.41,risk
 holder roof with two height errors,0.1,clear
 M2 shaft centered,0.25,clear
 M2 shaft with 0.20 offset,0.05,clear
@@ -19,4 +19,4 @@ SMA as above with 0.20 offset,-0.20623,risk
 SMA vertical edge adverse location and PCB thickness,-0.16,risk
 switch lower edge at small height,1.15,clear
 pocket radial to boss (unrebated),1.50162,clear
-pocket to rebate corner,1.0526,clear
+pocket to rebate corner,1.53882,clear

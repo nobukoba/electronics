@@ -39,7 +39,7 @@ for x,y,z in product([-.20,0,.20],[-.20,0,.20],[-.56,0,.56]):
     cases.append((x,y,z,round(v,7)))
 # Model trimming only the lower edge of the upper shell in compressed cases.
 # 0.38 is a stress test, not a fixed machining allowance.
-trimmed=cut(lid,box(-1,-1,0,37,31,3.51))
+trimmed=cut(lid,box(-1,-1,0,37,31,4.01))
 rework=[]
 for x,y,z,raw in cases:
     remove=.38 if raw>1e-6 and z<0 else 0.
@@ -54,7 +54,7 @@ margin('radial rim centered',.30-(.30+.20)/2)
 margin('radial rim with additional 0.2 eccentricity',.30-(.30+.20)/2-.20)
 margin('axial seam compressed',.20-.20-.20-.16)
 margin('lip to PCB',.27-.20)
-margin('overlap at max separation',.65-.20-.20-.16)
+margin('overlap at max separation',.15-.20-.20-.16)
 margin('holder roof with two height errors',.50-.20-.20)
 margin('M2 shaft centered',(2.80-.30-2.00)/2)
 margin('M2 shaft with 0.20 offset',(2.80-.30-2.00)/2-.20)
@@ -67,7 +67,7 @@ margin('SMA as above with 0.20 offset',rows[-1][1]-.20)
 margin('SMA vertical edge adverse location and PCB thickness',.20-.20-.16)
 margin('switch lower edge at small height',1.35-.20)
 margin('pocket radial to boss (unrebated)',3.99-4.31/math.sqrt(3))
-margin('pocket to rebate corner',math.hypot(4-4.31/math.sqrt(3)*math.cos(math.pi/12)-1.30,2.93-1.92))
+margin('pocket to rebate corner',math.hypot(4-4.31/math.sqrt(3)*math.cos(math.pi/12)-1.30,3.43-1.92))
 for filename,header,data in [('trim.csv',['x_mm','y_mm','z_mm','trim_mm','intersection_mm3'],rework),('fit.csv',['condition','margin_mm','state'],rows),('shifts.csv',['x_mm','y_mm','z_mm','intersection_mm3'],cases)]:
     with (folder/filename).open('w',newline='') as fp:
         writer=csv.writer(fp,lineterminator='\n')

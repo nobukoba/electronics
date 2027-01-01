@@ -19,7 +19,7 @@ def horizontal(s):
     base=cut(rounded(0,3.78),box(2.35,2.35,1.2,L-4.7,W-4.7,4))
     sx=x0+placed['SW1'][2]
 
-    lid=cut(rounded(3.13,H+1.30-3.13),inset(1.,3.00,1.65))
+    lid=cut(rounded(3.63,H+1.30-3.63),inset(1.,3.00,1.65))
     lid=cut(lid,box(1.1,1.15,4.60,L-2.2,W-2.3,H-4.60))
     # Trim bosses too, after adding them. Rotate traps for balanced webs.
     jack=box(-1,11.25,2.68,4,6.90,6.90)
@@ -74,7 +74,7 @@ def horizontal(s):
     s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.60,2,3+tip')
     s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.60, 1.35 mm lower lip')
     s=s.replace('30+i*60','15+i*60')
-    s=s.replace('    assert min(x0-',"""    rebate=cut(box(-1,-1,2.93,L+2,W+2,2),inset(1.30,2.90,2.2))
+    s=s.replace('    assert min(x0-',"""    rebate=cut(box(-1,-1,3.43,L+2,W+2,2),inset(1.30,2.90,2.2))
     base=cut(base,rebate)
     assert min(x0-""")
     # Move the assembly as a unit. Retain the PCB, hardware and outside envelope.
@@ -93,11 +93,20 @@ def horizontal(s):
     # Unite post sides with the shell. Right posts open towards the holder.
     start=s.index('        if x<x0+5:')
     end=s.index('        lid=join(lid,foot)',start)
-    s=s[:start]+"""        foot=box(x-3.10,y-3.10,zt,6.20,6.20,H-zt)
+    s=s[:start]+"""        foot=box(x-3.45,y-3.45,zt,6.90,6.90,H-zt)
         if x>x0+5:
-            foot=cut(foot,box(x-3.20,y-3.2,zt-.1,2.0,6.4,H-zt+.2))
+            foot=cut(foot,box(x-3.55,y-3.55,zt-.1,2.35,7.1,H-zt+.2))
             foot=cut(foot,box(x-1.35,y-1.40,zt-.1,1.35,2.80,H-zt+.2))
 """ +s[end:]
+    # At the rear the pocket floor used to form a 0.17 mm ledge over the
+    # holder. Continue the bore through the unsupported sector only.
+    marker='        # Envelopes only, the threads are not modeled.'
+    assert s.count(marker)==1
+    s=s.replace(marker,"""        if x>x0+5:
+            sector=BRepAlgoAPI_Common(pin(x,y,H,2.35,2.0),
+                                      box(x-3.,y-3.,H-.30,2.85,6.,2.5)).Shape()
+            lid=cut(lid,sector)
+"""+marker)
     return s
 
 if __name__=='__main__':

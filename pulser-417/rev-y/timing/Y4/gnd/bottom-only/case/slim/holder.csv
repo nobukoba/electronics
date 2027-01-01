@@ -1,0 +1,11 @@
+rotation_deg,other,gap_mm
+-90,lid,0.9
+-90,head_envelope_0,5.79985
+-90,head_envelope_1,6.11819
+-90,head_envelope_2,1.36957
+-90,head_envelope_3,2.05568
+90,lid,0.39816
+90,head_envelope_0,6.63194
+90,head_envelope_1,6.93315
+90,head_envelope_2,0.48573
+90,head_envelope_3,1.17126
