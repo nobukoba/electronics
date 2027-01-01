@@ -2,7 +2,7 @@
 
 [QUOTE-02.zip](SG32-RevA-QUOTE-02.zip) ・ [照合用SHA256](SG32-RevA-QUOTE-02.sha256) ・ [FPGA設計確認](../design/README.md#fpga-review)
 
-90 × 72 mm、6層、1.6 mm。Gerber 11枚とExcellon 2本。PTHは長穴を含む459レコード、NPTHは8レコード。BOM、CPL、ペースト、ネットリストを含めない。ローカル作成のみ。価格取得とCAM判定は未実施。
+90 × 72 mm、6層、1.6 mm。Gerber 11枚とExcellon 2本。PTHは長穴を含む459レコード、NPTHは8レコード。BOM、CPL、ペースト、ネットリストを含めない。[JLCPCB自動見積とDFM結果](quote-02.md)　欠品・配置警告あり。発注保留。
 
 旧QUOTE-01はXH仕様。基板直付け版はQUOTE-02を使用する。[J3のJLCPCB候補](https://jlcpcb.com/partdetail/CUIDEVICES-PJ102AH/C9900001188)は波はんだ対象。実在庫、端子番号、めっき長穴1.6 × 1.0 mmの加工公差、実装方向を確認する。
 

@@ -1,6 +1,6 @@
 # SG32 の要求と設計判断
 
-[最新の電源修正・BGA解析・台数別コスト](rev-a/study/)　JLCPCBへの設計送信は未実施。旧予算は比較用。
+[最新の電源修正・BGA解析・台数別コスト](rev-a/study/)　[JLCPCB自動見積とDFM結果](rev-a/jlcpcba/quote-02.md)　欠品・配置警告あり。発注保留。旧予算は比較用。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](rev-a/si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 
