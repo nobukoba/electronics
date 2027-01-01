@@ -1,0 +1,83 @@
+pair,overlap_mm3
+screw-nut,0.0
+hardware-PCB,0.0
+hardware-RF,0.0
+USB+0.30 lid,0.0
+USB+0.30 base,0.0
+DC+0.30 lid,0.0
+DC+0.30 base,0.0
+screw1-lid,0.0
+nut1-lid,0.0
+screw1-base,0.0
+nut1-base,0.0
+screw2-lid,0.0
+nut2-lid,0.0
+screw2-base,0.0
+nut2-base,0.0
+screw3-lid,0.0
+nut3-lid,0.0
+screw3-base,0.0
+nut3-base,0.0
+screw4-lid,0.0
+nut4-lid,0.0
+screw4-base,0.0
+nut4-base,0.0
+shells,0.0
+DC body,0.0
+MMCX lid,0.0
+MMCX base,0.0
+board-base,0.0
+board-lid,0.0
+IDC lid,0.0
+IDC base,0.0
+USB lid,0.0
+USB base,0.0
+DC lid,0.0
+DC base,0.0
+MMCX01 lid,0.0
+MMCX01 base,0.0
+MMCX02 lid,0.0
+MMCX02 base,0.0
+MMCX03 lid,0.0
+MMCX03 base,0.0
+MMCX04 lid,0.0
+MMCX04 base,0.0
+MMCX05 lid,0.0
+MMCX05 base,0.0
+MMCX06 lid,0.0
+MMCX06 base,0.0
+MMCX07 lid,0.0
+MMCX07 base,0.0
+MMCX08 lid,0.0
+MMCX08 base,0.0
+MMCX09 lid,0.0
+MMCX09 base,0.0
+MMCX10 lid,0.0
+MMCX10 base,0.0
+MMCX11 lid,0.0
+MMCX11 base,0.0
+MMCX12 lid,0.0
+MMCX12 base,0.0
+MMCX13 lid,0.0
+MMCX13 base,0.0
+MMCX14 lid,0.0
+MMCX14 base,0.0
+MMCX15 lid,0.0
+MMCX15 base,0.0
+MMCX16 lid,0.0
+MMCX16 base,0.0
+MMCX01 next,0.0
+MMCX02 next,0.0
+MMCX03 next,0.0
+MMCX04 next,0.0
+MMCX05 next,0.0
+MMCX06 next,0.0
+MMCX07 next,0.0
+MMCX08 next,0.0
+MMCX09 next,0.0
+MMCX10 next,0.0
+MMCX11 next,0.0
+MMCX12 next,0.0
+MMCX13 next,0.0
+MMCX14 next,0.0
+MMCX15 next,0.0

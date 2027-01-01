@@ -2,6 +2,10 @@
 
 設計・改版に着手する前に、改善項目をすべて洗い出し、ユーザーに一覧で一括提示する。既知の項目を作業途中や完了後に小出しにしない。 [開発手順](AGENTS.md)
 
+## [16CH LVDS to Fast NIM](lvds2nim_16ch_mmcx/)
+
+16ch LVDS入力、MMCX出力、USB-C・DC給電の試作基板 Rev L-F と電源端子にくぼみを設けたケース R2。実機未評価。
+
 ## [AMANEQ HR-TDC用 32ch LVDS信号発生器 ・ Rev A](signal-generator-32ch/)
 
 Spartan-7とFT2232Hで共通波形と個別ON/OFFを制御する試作設計。発注・実機接続は保留。

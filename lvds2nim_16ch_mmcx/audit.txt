@@ -1,0 +1,6 @@
+261 schematic components, 687 pin connections, 130 nets including NC
+Value changes [('J1', 'HIF3FC-34PA-2.54DS(71)', 'IDC 2x17 RA C79866'), ('L1', 'SRN4018-R82Y', '1uH FNR4018S1R0MT')]
+Not placed: {'H1', 'H2', 'H3', 'H4'}
+BOM nomenclature: {('IDC 2x17 RA C79866', '2.54-2*17PBent Header'), ('1uH FNR4018S1R0MT', 'FNR4018S1R0MT')}
+Changed manufacturing files after date normalization: ['lvds16-F_Silkscreen.gto']
+Pin checks PASS
