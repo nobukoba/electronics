@@ -63,9 +63,10 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description='Generate the standard SMA enclosure without vents.')
     group=parser.add_mutually_exclusive_group()
-    group.add_argument('--gap020',action='store_true',help='Trial SMA opening with 0.20 mm nominal clearance.')
+    group.add_argument('--gap020',action='store_true',help='Default SMA opening with 0.20 mm nominal clearance.')
+    group.add_argument('--gap030',action='store_true',help='Alternative SMA opening with 0.30 mm clearance.')
     group.add_argument('--compare',action='store_true',help='Reproduce the historical pair of enclosures for the EM comparison.')
     args=parser.parse_args()
-    generate(False,legacy=args.compare,tight=args.gap020)
+    generate(False,legacy=args.compare,tight=not args.gap030)
     if args.compare:
         generate(True)

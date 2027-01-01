@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="380" viewBox="0 0 810 380">
+<rect width="810" height="380" fill="#f3f7fa"/>
+<g font-family="Meiryo, sans-serif" fill="#183449">
+<text x="32" y="39" font-size="21" font-weight="bold">SMA 開口の手仕上げ　／　正面から見た模式図</text>
+<path fill="#344958" d="M32 98H94V305H301V98H363V351H32Z"/>
+<path fill="#16848a" d="M32 65H363V95H292V98H103V95H32Z"/>
+<rect x="100" y="104" width="195" height="195" fill="#d2a24d"/>
+<circle cx="197.5" cy="201.5" r="83" fill="#f9dfad" stroke="#b07c23" stroke-width="4"/>
+<text x="197" y="198" text-anchor="middle" font-size="19">SMA</text>
+<text x="197" y="222" text-anchor="middle" font-size="15">6.50 mm 角</text>
+<path d="M103 98H292 M94 105V305H301V105" stroke="#f04935" stroke-width="4" fill="none"/>
+<path d="M268 98L377 90H407 M301 242L377 192H407" fill="none" stroke="#f04935" stroke-width="2"/>
+<g font-size="19"><text x="420" y="96">上辺は上蓋の突起</text><text x="420" y="198">左右・下辺は底ケース</text></g>
+<g font-size="16"><text x="420" y="262">開口 6.90 mm 角　／　片側 0.20 mm</text><text x="420" y="300">赤線のうち当たる箇所だけ調整。</text><text x="420" y="330">基板と金具を取り外して作業する。</text></g></g></svg>

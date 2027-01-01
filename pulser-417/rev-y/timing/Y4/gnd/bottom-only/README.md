@@ -1,10 +1,10 @@
 # Y4G ｜ 裏面のみJLC実装・BT1とJ1は手元で取り付け
 
-**標準ケースは放熱スリットなし。** SMA用、34.35 × 28.70 × 11.85 mm（コネクタ突起を除く）。M2皿ねじとナット各4個で固定する。
+**標準ケースは放熱スリットなし、SMA周囲は片側0.20 mm。必要に応じて開口を手仕上げする。** SMA用、34.35 × 28.70 × 11.85 mm（コネクタ突起を除く）。M2皿ねじとナット各4個で固定する。
 
-![スリットなしの標準仕様](case/closed.png)
+![スリットなしの標準仕様](case/gap020/closed.png)
 
-[造形用STL](case/Y4G-SMA-STL.zip) ・ [組立STEPと上下ケース](case/Y4G-SMA-CAD.zip) ・ [新しいねじ座・開口寸法と強度検証](case/) ・ [旧ケースの電磁界解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
+[造形用STL](case/gap020/Y4G-SMA-020-STL.zip) ・ [組立STEPと上下ケース](case/gap020/Y4G-SMA-020-CAD.zip) ・ [開口の手仕上げ・強度検証](case/gap020/) ・ [旧ケースの電磁界解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
 
 JLC3DPにはZIPを展開して lid-sma.stl と base-sma.stl を各5個、原寸mmで指定する。組立STEPは確認用。再生成はY4Gの作業用エクスポートを指定し、rev-y から python design/y4g_vent.py を実行する。標準の出力は Y3_WORK 配下の plain/compact/fit。
 
