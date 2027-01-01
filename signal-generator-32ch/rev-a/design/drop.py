@@ -11,7 +11,7 @@ from collections import defaultdict
 root=Path(__file__).resolve().parents[1]
 def read(n):return json.loads((root/'design'/f'{n}.json').read_text())
 base=read('copper')
-def calc(net,source,target,tracks):
+def calc(net,source,target,tracks,sense=None):
     ids={}
     def node(x,y,z=0):return ids.setdefault((round(x*20),round(y*20),z),len(ids))
     edges={}
@@ -37,12 +37,15 @@ def calc(net,source,target,tracks):
     src=[];loads=[]
     for ref,pin,n,x,y,u,v,t in base['pads']:
         if n!=net or ref not in (source,target):continue
+        if sense and net=='2V5' and pin in ('M7','N7'):continue  # strap inputs
         idx=node(x,y)
         if ref==source:src.append(idx)
         else:loads.append((idx,pin))
         if ref=='J3':
             for z in (1,2):edge(idx,node(x,y,z),1e-5)
     assert len(src)==1 and loads
+    if sense:
+        tap,=[node(x,y) for ref,pin,n,x,y,*_ in base['pads'] if n==net and ref==sense]
     i=[];j=[];values=[]
     for (a,b),r in edges.items():
         i.extend([a,b,a,b]);j.extend([a,b,b,a]);values.extend([1/r,1/r,-1/r,-1/r])
@@ -52,6 +55,8 @@ def calc(net,source,target,tracks):
     for a,pin in loads:I[a]+=1/len(loads)
     V[keep]=spsolve(M,I[keep])
     assert np.all(np.isfinite(V))
+    if sense:
+        return {pin:float((V[a]-V[tap])*1000) for a,pin in loads}
     drop,pin=max((V[a]*1e3,pin) for a,pin in loads)
     return [net,source,target,len(loads),pin,round(drop,3),round(drop*.25,3),round(drop*.5,3)]
 if __name__=='__main__':
