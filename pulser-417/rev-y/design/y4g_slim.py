@@ -50,15 +50,19 @@ def horizontal(s):
                 b=join(b,pin(x+1.30,-.1,z,r,tool_depth,(0,1,0)))
             return b
         return cut(ring(1.30),ring(.45))
-    for xi in (sx-9.65,sx+1.30):
+    # Shift whole words outwards, leaving 4.15 mm between F and O.
+    off=sx-.80
+    on=sx+.80
+    assert off-9.65>1.70 and on+7.70<23.10
+    for xi in (off-9.65,on+1.30):
         lid=cut(lid,oval(xi))
-    for xi in (sx-6.15,sx-3.25):
+    for xi in (off-6.15,off-3.25):
         lid=cut(lid,bar(xi,z0,.85,3.00))
         lid=cut(lid,bar(xi+.80,z0+2.15,1.20,.85))
         lid=cut(lid,bar(xi+.80,z0+.50,.98,.85))
     # Keep the N diagonal 0.85 mm wide perpendicular to its axis.
     half=.85*math.hypot(1,1.78/3)/2
-    xN=sx+4.80
+    xN=on+4.80
     for xi in (xN,xN+2.05):
         lid=cut(lid,bar(xi,z0,.85,3.00))
     poly=BRepBuilderAPI_MakePolygon()
