@@ -41,7 +41,7 @@ for side in [0,1]:
     y=np.arange(1.7,W-1.7,.10)
     if not side:
         x=x[abs(x-13)>3.851]
-        y=y[abs(y-14.7)>3.451]
+        y=y[abs(y-14.7)>3.401]
     check(x,x*0+side*W,0,1-2*side)
     check(y*0+side*L,y,1-2*side,0)
 for sx in [-1,1]:

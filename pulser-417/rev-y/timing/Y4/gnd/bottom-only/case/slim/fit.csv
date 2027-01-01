@@ -14,9 +14,9 @@ M2 shaft with 0.20 offset,0.05,clear
 "nut rotation stop, full width",0.0088,clear
 nut recess,0.12,clear
 engagement with seat depth errors and PCB only,0.54,clear
-SMA centered with 1 deg rotation,-0.00623,risk
-SMA as above with 0.20 offset,-0.20623,risk
-SMA vertical edge adverse location and PCB thickness,-0.16,risk
+SMA centered with 1 deg rotation,-0.05623,risk
+SMA as above with 0.20 offset,-0.25623,risk
+SMA vertical edge adverse location and PCB thickness,-0.21,risk
 switch lower edge at small height,1.15,clear
 pocket radial to boss (unrebated),1.50162,clear
 pocket to rebate corner,1.53882,clear
