@@ -42,8 +42,8 @@ sma,head2,24.0675
 sma,nut2,23.4390
 sma,head3,24.2639
 sma,nut3,23.9263
-sma,base,0.4300
-sma,lid,0.4300
+sma,base,0.2000
+sma,lid,0.2000
 sma,board,0.0000
 cell-holder,sma,4.4305
 cell-holder,U1,1.6000

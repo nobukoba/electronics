@@ -27,7 +27,7 @@ assert np.allclose(t.min((0,1)),0) and np.allclose(t.max((0,1)),[L,W,11.85])
 total=0
 def check(x,y,nx,ny):
     global total
-    pts=np.array([[a,b,z] for a,b in zip(x,y) for z in np.linspace(2.931,3.509,6)])
+    pts=np.array([[a,b,z] for a,b in zip(x,y) for z in np.linspace(2.931,3.129,6)])
     # Select triangles in the local wall within reach of these rays.
     lo,hi=pts.min(0),pts.max(0)
     pad=np.array([1.51,1.51,.92])
@@ -41,7 +41,7 @@ for side in [0,1]:
     y=np.arange(1.7,W-1.7,.10)
     if not side:
         x=x[abs(x-13)>3.851]
-        y=y[abs(y-14.7)>3.681]
+        y=y[abs(y-14.7)>3.451]
     check(x,x*0+side*W,0,1-2*side)
     check(y*0+side*L,y,1-2*side,0)
 for sx in [-1,1]:

@@ -1,8 +1,8 @@
-"""Horizontal split, 0.43 mm SMA. Run on a fresh export."""
+"""Horizontal split, 0.20 mm SMA. Run on a fresh export."""
 def horizontal(s):
     start=s.index('    bottom=2.13')
     end=s.index('    # No shallow engraving',start)
-    s=s[:start]+'''    # Rebate below PCB. Keep 0.30 radial play and 0.58 axial play.
+    s=s[:start]+'''    # Rebate below PCB. Keep 0.30 radial play and 0.20 axial play.
     def inset(d,z,h):
         from OCP.TopExp import TopExp_Explorer
         b=box(d,d,z,L-2*d,W-2*d,h)
@@ -19,10 +19,10 @@ def horizontal(s):
     base=cut(rounded(0,3.78),box(2.35,2.35,1.2,L-4.7,W-4.7,4))
     sx=x0+placed['SW1'][2]
 
-    lid=cut(rounded(3.51,H+1.30-3.51),inset(1.,3.10,1.55))
+    lid=cut(rounded(3.13,H+1.30-3.13),inset(1.,3.00,1.65))
     lid=cut(lid,box(1.1,1.15,4.60,L-2.2,W-2.3,H-4.60))
     # Trim bosses too, after adding them. Rotate traps for balanced webs.
-    jack=box(-1,11.02,2.45,4,7.36,7.36)
+    jack=box(-1,11.25,2.68,4,6.90,6.90)
     base=cut(base,jack)
     lid=cut(lid,jack)
     sx=x0+placed['SW1'][2]
