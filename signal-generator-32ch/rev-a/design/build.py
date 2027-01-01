@@ -35,9 +35,9 @@ for row in csv.DictReader(open('../spartan7/pinout.csv')):
         u[p]='CH%02d_%s'%(int(row['ch']),pn);kel.append(u[p])
 assert len(set(kel[4:]))==64
 add('U1','XC7S15-2FTGB196C','Package_BGA:Xilinx_FTGB196',45,33,u,'C1521909',names=balls)
-add('J1','P50E-068P1-SR1-EA','SG32:3M_P50E_068P1_SR1',45,65.5,kel,'C17320603')
+add('J1','FX2-68P-1.27DSL(71)','SG32:HRS_FX2_68P_DSL',43.73,65.5,kel,'C3140180')
 add('J2','USB4105-GF-A','SG32:USB4105_SG32',29.5,3.675,{**{side+str(i):n for side in 'AB' for i,n in zip([1,4,5,6,7,8,9,12],['GND','VBUS','CC'+side,'USB_P','USB_N','-','VBUS','GND'])},'SH':'GND'},'C3020560',180)
-add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'EXT5 GND -','C3096093',0,'CENTER SLEEVE SHUNT')
+add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'RAW5 GND -','C3096093',0,'CENTER SLEEVE SHUNT')
 # FT2232HL. ADBUS0..3 are TCK/TDI/TDO/TMS, UART B is independent.
 ft_names=('GND OSCI OSCO VPHY GND REF DM DP VPLL AGND GND VCORE TEST RESET_B GND ADBUS0 '
           'ADBUS1 ADBUS2 ADBUS3 VCCIO ADBUS4 ADBUS5 ADBUS6 ADBUS7 GND ACBUS0 ACBUS1 ACBUS2 ACBUS3 ACBUS4 VCCIO ACBUS5 '
@@ -125,6 +125,10 @@ bulk_and_io=[
 for i,(n,v,x,y,a) in enumerate(bulk_and_io,59):
     size='1210_3225' if i<=62 else '0603_1608'
     add('C'+str(i),v,'Capacitor_SMD:C_'+size+'Metric',x,y,[n,'GND'],codes[v],a)
+add('L4','CKCS4030-1uH/N','Inductor_SMD:L_Cenker_CKCS4030',4.85,13.8,'RAW5 EXT5','C5291823',180)
+add('C71','10u','Capacitor_SMD:C_0603_1608Metric',4.4,9.3,'RAW5 GND','C19702',180)
+add('R36','0R22','Resistor_SMD:R_0603_1608Metric',1.27,13.4,'EXT5 DAMP','C20686',90)
+add('C72','22u','Capacitor_SMD:C_0805_2012Metric',1.27,10.1,'DAMP GND','C307529',90)
 for i,(x,y) in enumerate([(4,4),(86,4),(86,68),(4,68)]):add('H'+str(i+1),'M2','MountingHole:MountingHole_2.2mm_M2',x,y,{})
 export('schematics/connections.csv','ref pad function net',((r,p,l.get(p,p),n) for r,(_,_,_,_,ns,_,_,l) in P.items() for p,n in ns.items()))
 # Keep the FTDI level shifters clear of the dense horizontal LVDS fanout.
@@ -132,7 +136,7 @@ moved=dict(U8=(51,5.6),U9=(64,5.6),R31=(56.7,5),R33=(57.2,7.4),R16=(58,9.4),
            R17=(66,11),R18=(66,13),R34=(66,15),R35=(71,14),R32=(58,2.5),
            C48=(35,41.8),C49=(23,28),C51=(26.6,28),C52=(31,42),
            C53=(48,1.6),C54=(54,1.6),C55=(61,1.6),C56=(67,1.6),
-           TP12=(12.5,24.5),TP13=(12.5,38.5),TP14=(4,11))
+           TP12=(12.5,24.5),TP13=(12.5,38.5),TP14=(2,18))
 moved.update({'TP'+str(i+1):(70+2.54*i,10) for i in range(6)})
 for ref,(x,y) in moved.items():
     P[ref]=(*P[ref][:2],x,y,*P[ref][4:])
@@ -169,14 +173,14 @@ for w,h,l in [(1.6,1.25,'F.Fab'),(2,1.7,'F.CrtYd')]:
     osc+=line(-w,-h,w,-h,l)+line(w,-h,w,h,l)+line(w,h,-w,h,l)+line(-w,h,-w,-h,l)
 osc+=line(-1.65,1.72,-.95,1.72)
 (lib/'HCI_1532H.kicad_mod').write_text(osc+')')
-mod='(footprint "3M_P50E_068P1_SR1" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
+mod='(footprint "HRS_FX2_68P_DSL" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
 for i in range(68):
-    col=i//2;x=20.955-1.27*col;y=-3.81+1.905*(col%2)+3.81*(i%2)
-    mod+=f'(pad "{i+1}" thru_hole {"rect" if i==0 else "circle"} (at {x:.3f} {y:.3f})(size 1.3 1.3)(drill 0.8)(layers "*.Cu" "*.Mask"))'
-for x in [-26.67,26.67]:mod+=f'(pad "" np_thru_hole circle (at {x} 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask"))'
-for w,t,b,la in [(29.155,-4.8,7.8,'F.Fab'),(29.65,-5.3,8.3,'F.CrtYd'),(29.155,-4.8,5.9,'F.SilkS')]:
+    col=i//2;x=20.955-1.27*((col-1)%34);y=-3.81+1.905*(col%2)+3.81*(i%2)
+    mod+=f'(pad "{i+1}" thru_hole {"rect" if i==2 else "circle"} (at {x:.3f} {y:.3f})(size 1.3 1.3)(drill 0.8)(layers "*.Cu" "*.Mask"))'
+for x in [-24.265,24.265]:mod+=f'(pad "" np_thru_hole circle (at {x} 0)(size 2.3 2.3)(drill 2.3)(layers "*.Cu" "*.Mask"))'
+for w,t,b,la in [(26.615,-4.8,11,'F.Fab'),(27.115,-5.3,11.5,'F.CrtYd'),(26.615,-4.8,5.9,'F.SilkS')]:
     mod+=line(-w,t,w,t,la)+line(-w,t,-w,b,la)+line(w,t,w,b,la)+line(-w,b,w,b,la)
-(lib/'3M_P50E_068P1_SR1.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
+(lib/'HRS_FX2_68P_DSL.kicad_mod').write_text(mod+line(20,-5.2,22,-5.2)+')')
 # Derived from the KiCad 10 library (CC BY-SA 4.0 with library exception).
 key='USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal'
 usb=(Path(k.__file__).parents[3]/'share/kicad/footprints/Connector_USB.pretty'/(key+'.kicad_mod')).read_text(encoding='utf8')
@@ -241,7 +245,7 @@ for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
     zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2));zone.SetMinThickness(k.FromMM(.15))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
-for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('J1  68    HR-TDC',45,58),('TEST',78,17)]:
+for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('A1',65,58.5),('J1  68    HR-TDC',45,58),('TEST',78,17)]:
     t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(150000);board.Add(t)
 from route import route
 route(board,fps,nets,pt)
@@ -274,6 +278,22 @@ def refined_routes(paths):
     replace_route('PG2',[11.95,31.2],[8.9,30.3],[(11.275,30.525),(9.125,30.525)],.05)
     replace_route('2V5',[37.9,34.4],[38.7,35.0],[(38.45,34.95),(38.65,34.95)],.05)
     replace_route('1V8',[48.25,34.1],[48.0,34.55],[(48.1,34.25),(48.1,34.45)],.05)
+    paths=[t for t in paths if not(t[0]=='EXT5' and t[2]<12)]
+    def route(n,pts,layer=0,r=.4):
+        paths.extend([n,*a,*b,layer,r] for a,b in zip(pts,pts[1:]))
+    def via(n,x,y):paths.append([n,x,y,x,y,'via',.2])
+    route('RAW5',[(12.5,10.7),(6.2,10.7),(6.2,13.8)])
+    route('RAW5',[(6.2,10.7),(6.2,10.325),(5.175,9.3)],r=.25)
+    route('EXT5',[(1.27,14.225),(3.075,14.225),(3.5,13.8)])
+    route('EXT5',[(3.5,13.8),(3.5,16.2),(2.45,18),(2,18)])
+    route('EXT5',[(3.5,13.8),(3.5,11.55),(3.8,11.25)])
+    for x in [3.8,4.45]:via('EXT5',x,11.25)
+    route('EXT5',[(3.8,11.25),(4.45,11.25)])
+    route('EXT5',[(3.8,11.25),(4.45,11.25),(6.1,12.9),(13.15,12.9),(13.15,18)],1,.5)
+    via('EXT5',10.15,12.9)
+    route('DAMP',[(1.27,12.575),(1.27,11.05)],r=.25)
+    route('GND',[(1.27,9.15),(2.5,9.15),(2.65,9.3),(3.625,9.3)],r=.25)
+    via('GND',2.5,9.15)
     return paths
 def rail_pt(x,y):
     # Match the absolute 1 um Excellon grid without truncating float sums.
@@ -358,7 +378,7 @@ def note(t,x,y,size=2):
     items.append(f'(text "{t}" {at(x,y)} {fx(size,"(justify left)")} (uuid {uid(t)}))')
 note('SG32    /    REV A     +     DEVELOPMENT ONLY',14,12,3)
 note('01   XC7S15   /   FTGB196',14,24)
-note('02   3M P50E   /   PINOUT UNVERIFIED',141,24)
+note('02   HRS FX2   /   PINOUT UNVERIFIED',141,24)
 note('03   USB CONTROL',244,24)
 note('04   CONFIG / CLOCK',363,24)
 note('05   BIAS  /  POWER  /  TEST POINTS',141,116)

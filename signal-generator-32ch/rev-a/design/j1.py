@@ -9,7 +9,7 @@ def contacts():
         net,x,y=pads[i+1]
         col=i//2
         expected='GND' if col<2 else 'CH%02d_%s'%(col-2,'PN'[i%2])
-        if (net!=expected or abs(x-(65.955-1.27*col))>1e-5 or
+        if (net!=expected or abs(x-(64.685-1.27*((col-1)%34)))>1e-5 or
             abs(y-(61.69+[0,3.81,1.905,5.715][i%4]))>1e-5):
             raise ValueError(f'Check J1 pin {i+1}')
         yield [str(i+1),net,str(x),str(y)]

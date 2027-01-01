@@ -1,6 +1,6 @@
 # signal-generator-32ch | AMANEQ HR-TDCメザニン32 ch試験器 構成案 Rev A
 
-[最新の電源修正・BGA解析・台数別コスト](rev-a/study/)　[第11版の3Mコネクタ実装・見積](rev-a/jlcpcba/quote-11.md)　J1調達・DFM確認待ち。発注保留。旧予算は比較用。
+**[第12版・2台分の見積と解析](rev-a/jlcpcba/quote-12.md)**　ヒロセ専用基板。[ケース](rev-a/case/)と[波形](rev-a/si32/)。発注保留。以下の旧版記載より第12版の記録を優先。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](rev-a/si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 

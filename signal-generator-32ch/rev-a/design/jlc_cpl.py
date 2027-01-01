@@ -6,7 +6,7 @@ bom={r:line['LCSC Part #'] for line in csv.DictReader(open('assembly/BOM-A-DRAFT
 # JLC model zero orientation relative to KiCad, based on QUOTE-03 pin-1 marks.
 adjust={'U4':'C398365','U5':'C398365','U6':'C398365','U3':'C2803050','U7':'C6164','U8':'C81461','U9':'C81461','D1':'C7519'}
 rows=list(csv.DictReader(open('assembly/CPL-A-DRAFT.csv')))
-assert len(rows)==len(bom)==126 and {r['Designator'] for r in rows}==bom.keys()
+assert len(rows)==len(bom)==130 and {r['Designator'] for r in rows}==bom.keys()
 for row in rows:
     ref=row['Designator']
     assert row['Layer']=='Top'
@@ -17,7 +17,7 @@ for row in rows:
         assert bom[ref]=='C23380830'
         row['Rotation']=180
     if ref=='J1':
-        assert bom[ref]=='C17320603'
+        assert bom[ref]=='C3140180'
         # Midpoint of four PTH rows. Verify model anchor and rotation on first supply.
         row['Mid Y']=round(float(row['Mid Y'])+0.9525,4)
     if ref=='J3':

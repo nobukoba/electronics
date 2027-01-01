@@ -23,7 +23,8 @@ for i in range(32):
         assert sorted(r for (r,p),v in pcb.items() if v==n)==['J1','U1']
 def verify(ref,expected):
     for p,n in expected.items():assert pcb[ref,str(p)]==n,(ref,p,n)
-verify('J3',{1:'EXT5',2:'GND',3:'-'})
+verify('L4',{1:'RAW5',2:'EXT5'})
+verify('J3',{1:'RAW5',2:'GND',3:'-'})
 assert b.FindFootprintByReference('J3').GetValue()=='PJ-102AH'
 for pad in b.FindFootprintByReference('J3').Pads():
     hole=pad.GetDrillSize()
