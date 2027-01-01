@@ -1,16 +1,18 @@
 # Y4G ｜ 裏面のみJLC実装・BT1とJ1は手元で取り付け
 
-[Y4G 最終検査と未解決点](final/) ・ [図面集 A4横 4枚](final/Y4G-A4.pdf) ・ [SMA片側0.20 mm](case/gap020/)　**製造保留**
+[Y4G 最終検査と未解決点](final/) ・ [図面集 A4横 4枚](final/Y4G-A4.pdf) ・ [水平分割・SMA片側0.20 mm](case/slim/)　**製造保留**
 
-**標準ケースは放熱スリットなし、SMA周囲は片側0.20 mm。必要に応じて開口を手仕上げする。** SMA用、34.35 × 28.70 × 11.85 mm（コネクタ突起を除く）。M2皿ねじとナット各4個で固定する。
+**標準ケースは水平分割・放熱スリットなし、SMA周囲は片側0.20 mm。必要に応じて開口を手仕上げする。** SMA用、34.35 × 28.70 × 11.85 mm（コネクタ突起を除く）。M2皿ねじとナット各4個で固定する。
 
-![スリットなしの標準仕様](case/gap020/closed.png)
+![スリットなしの標準仕様](case/slim/closed.png)
 
-[造形用STL](case/gap020/Y4G-SMA-020-STL.zip) ・ [組立STEPと上下ケース](case/gap020/Y4G-SMA-020-CAD.zip) ・ [開口の手仕上げ・強度検証](case/gap020/) ・ [旧ケースの電磁界解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
+[造形用STL](case/slim/Y4G-SMA-slim-STL.zip) ・ [組立STEPと上下ケース](case/slim/Y4G-SMA-slim-CAD.zip) ・ [開口の手仕上げ・組立確認](case/slim/) ・ [旧ケースの電磁界解析](validation/plain/grid.csv) ・ [スリット有無の比較](validation/)
 
 JLC3DPにはZIPを展開して lid-sma.stl と base-sma.stl を各5個、原寸mmで指定する。組立STEPは確認用。再生成はY4Gの作業用エクスポートを指定し、rev-y から python design/y4g_vent.py を実行する。標準の出力は Y3_WORK 配下の plain/compact/fit。
 
 **見積もり用。製造保留。** [両面版](../)と回路、パッド、ケース、A4回路図は共通。5枚、31.15 × 25.50 mm、2層FR-4、1.6 mm、1 oz、緑、白文字、ENIG。片面は部品の実装面を指す。銅箔は両面とも残す。
+
+表面シルクは SMA 側の上部に「NK by Codex」「Jan. 1, 2027」を2行で印刷し、J1は下に移動。基板を[表から確認](../top.png)。
 
 ## JLCPCBに渡す3ファイル
 

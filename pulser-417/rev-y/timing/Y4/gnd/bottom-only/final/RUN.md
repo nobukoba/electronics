@@ -22,7 +22,7 @@ python spice/y4_monitor.py
 
 出力の比較は元のrev-yから python design/y4g_compare.py <再生成したrev-yの絶対パス> を実行。BOM・CPL・回路図・測定点・検査結果とGerberを確認する。KiCadのバージョンやGerber命令が変われば検査器を再評価。監視試験の出力は timing/Y4/board/monitor.csv と照合。掲載在庫は確認時点の記録で、発注時に各行のSourceから再確認する。
 
-0.20 mm開口版には --compare を付けない。過去のスリット比較には別の作業場所を使う。強度は[ケース手順](../case/gap020/)を参照。局所容量はY4Gのlocal4.csvを再利用。基板や測定点が変わったら抽出し直す。
+本ページの旧分割での解析を再現する際は上の y4g_vent.py に --previous を付ける。現行の水平分割版を解析するときは別コピーに保存し、旧版の結果と区別する。0.20 mm開口版には --compare を付けない。過去のスリット比較には別の作業場所を使う。強度は[ケース手順](../case/gap020/)を参照。局所容量はY4Gのlocal4.csvを再利用。基板や測定点が変わったら抽出し直す。
 
 ~~~powershell
 $env:Y3_WORK="$env:Y3_WORK/plain"

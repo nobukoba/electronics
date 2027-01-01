@@ -1,12 +1,12 @@
 # pulser-417 の開発を引き継ぐAIへ
 
-[Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)　**製造保留**
+[Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [水平分割・SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/slim/)　**製造保留**
 
-[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/gap020/)。スリット付きは比較用に限定する。
+[Y4G SMA標準ケースは放熱スリットなし](rev-y/timing/Y4/gnd/bottom-only/case/slim/)。スリット付きは比較用に限定する。
 
 [裏面34点のみ実装する版](rev-y/timing/Y4/gnd/bottom-only/)　BT1とJ1は手元で取り付ける。Economic候補。両面36点版と区別し、変更時は design/y4g_bottom.py で再生成・照合する。製造保留。
 
-現行版では[裏面実装の確認票](rev-y/timing/Y4/gnd/bottom-only/DFM.md)を優先する。再生成と比較は[最終検査手順](rev-y/timing/Y4/gnd/bottom-only/final/RUN.md)。SMA片側0.20 mmが標準。旧スリット比較用の --compare を標準に使わない。変更前に全検証項目と残課題をまとめ、通常検査と拡張警告を分けて報告する。
+現行版では[裏面実装の確認票](rev-y/timing/Y4/gnd/bottom-only/DFM.md)を優先する。再生成と比較は[最終検査手順](rev-y/timing/Y4/gnd/bottom-only/final/RUN.md)。水平分割・SMA片側0.20 mmが標準。design/y4g_silk.inc の NK by Codex と Jan. 1, 2027、移動後のJ1を維持する。--previous は旧分割専用。水平分割の強度・電磁界は旧結果を流用しない。旧スリット比較用の --compare を標準に使わない。変更前に全検証項目と残課題をまとめ、通常検査と拡張警告を分けて報告する。
 
 ## Y4Gを変更したときの製造確認
 

@@ -3,7 +3,7 @@ both,hole_gap,0.63406,0.45,PASS
 both,text_height,1.0,1.0,PASS
 both,text_width,0.16,0.15,PASS
 t,silk_to_mask,0.69624,0.15,PASS
-t,silk_to_edge,1.32668,0.15,PASS
+t,silk_to_edge,1.16047,0.15,PASS
 t,green_mask_dam,1.09,0.1,PASS
 t,routed_edge,0.3,0.2,PASS
 t,different_nets,0.23035,0.1,PASS

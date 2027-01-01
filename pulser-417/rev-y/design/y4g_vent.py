@@ -8,7 +8,7 @@ assert not os.getenv('Y3_EM_CASE')
 src=root/'timing/Y4/gnd/bottom-only'
 # Use the Y4 post reliefs, without writing any Y4 reports.
 recipe=(root/'design/y4_fit.py').read_text()
-def generate(vent,legacy=False,tight=False):
+def generate(vent,legacy=False,tight=False,slim=False):
     dst=work/('vent' if vent else 'plain')
     dst.mkdir()
     for folder in ('compact','em','gerber','design'):
@@ -27,7 +27,12 @@ def generate(vent,legacy=False,tight=False):
     state={'root':root,'os':os}
     exec(recipe[recipe.index('s=(root/'):recipe.index("(dst/'build.py').write_text")],state)
     s=state['s']
-    p.write_text(slots(s) if vent else (s if legacy else close_fit(s,tight)))
+    s=slots(s) if vent else (s if legacy else close_fit(s,tight))
+    if slim:
+        from y4g_slim import horizontal
+        assert tight and not vent and not legacy
+        s=horizontal(s)
+    p.write_text(s)
     subprocess.run([sys.executable,'-c',"from build import make; make('sma')"],cwd=p.parent,check=True)
 
 def close_fit(s,tight=False):
@@ -65,8 +70,9 @@ if __name__=='__main__':
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--gap020',action='store_true',help='Default SMA opening with 0.20 mm nominal clearance.')
     group.add_argument('--gap030',action='store_true',help='Alternative SMA opening with 0.30 mm clearance.')
+    group.add_argument('--previous',action='store_true',help='Older split with 0.20 mm clearance.')
     group.add_argument('--compare',action='store_true',help='Reproduce the historical pair of enclosures for the EM comparison.')
     args=parser.parse_args()
-    generate(False,legacy=args.compare,tight=not args.gap030)
+    generate(False,legacy=args.compare,tight=not args.gap030,slim=not (args.gap030 or args.previous or args.compare))
     if args.compare:
         generate(True)

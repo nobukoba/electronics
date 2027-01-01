@@ -1,7 +1,10 @@
 silk('PP417 Y4G',9.6,2,'F')
 silk('CR2032',8.7,21.1,'F')
 silk('+ UP',6.6,23,'F')
-silk('J1',3.5,7.35,'F')
+silk('J1',3.5,17.55,'F')
+# KiCad font size is height then width. Match the tested signature.
+for text,y in [('NK by Codex',5.70),('Jan. 1, 2027',7.55)]:
+    b.append(f'(gr_text "{text}" (at 104.45 {y+80}) (layer "F.SilkS") (effects(font(size 1 0.8)(thickness .16))))')
 silk('G=0V   2=VEE -2.5V',15.0,1.24)
 silk('11:VIN B:BASE',9.84,3.1)
 silk('ON',14.35,20.47)

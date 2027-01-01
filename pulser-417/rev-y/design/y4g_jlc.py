@@ -65,7 +65,8 @@ edge=box(0,0,31.15,25.5).boundary
 pcb=(dst/'pulser-417.kicad_pcb').read_text('utf8')
 texts=re.findall(r'^\t\(gr_text .*?^\t\)$',pcb,re.M|re.S)
 assert texts
-check('both','text_height',min(float(re.search(r'\(size [\d.]+ ([\d.]+)',t)[1]) for t in texts),1.)
+# KiCad 10 writes (size height width). Also measure both signature rows in Gerber.
+check('both','text_height',min(float(re.search(r'\(size ([\d.]+) [\d.]+',t)[1]) for t in texts),1.)
 check('both','text_width',min(float(re.search(r'\(thickness ([\d.]+)',t)[1]) for t in texts),.15)
 with (order/(prefix+'CPL.csv')).open() as f:
  cpl=list(csv.DictReader(f))
@@ -76,6 +77,15 @@ for side in 'tb':
  cu=list(layer('g'+side+'l'))
  mask=unary_union([g for _,_,g,_ in layer('g'+side+'s')])
  silk=unary_union([g for _,_,g,_ in layer('g'+side+'o')])
+ if side=='t':
+  for title,yy in [('NK by Codex',19.80),('Jan. 1, 2027',17.95)]:
+   assert any(f'(gr_text "{title}"' in t and 'F.SilkS' in t for t in texts)
+   row=silk.intersection(box(0,yy-.88,10.1,yy+.88))
+   assert not row.is_empty
+   x0,y0,x1,y1=row.bounds
+   assert 1.15<y1-y0<1.70 and 7.4<x1-x0<8
+   assert row.distance(Point(18.5,13.25).buffer(10.2))>.50
+   print(title,'ink mm',x1-x0,y1-y0,'mask gap',row.distance(mask))
  check(side,'silk_to_mask',mask.distance(silk),.15)
  check(side,'silk_to_edge',silk.distance(edge),.15)
  check(side,'green_mask_dam',minsep(mask.geoms),.10)

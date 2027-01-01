@@ -1,13 +1,8 @@
-"""Trial slim finger opening for Y4G, default 0.20 mm SMA. Run on a fresh export."""
-from pathlib import Path
-from y4g_vent import generate, work
-import subprocess, sys
-generate(False,tight=True)
-p=work/'plain/compact/build.py'
-s=p.read_text()
-start=s.index('    bottom=2.13')
-end=s.index('    # No shallow engraving',start)
-s=s[:start]+'''    # Continuous seam near the PCB underside. Keep lower bosses at 3.50.
+"""Horizontal split, 0.20 mm SMA. Run on a fresh export."""
+def horizontal(s):
+    start=s.index('    bottom=2.13')
+    end=s.index('    # No shallow engraving',start)
+    s=s[:start]+'''    # Continuous seam near the PCB underside. Keep lower bosses at 3.50.
     base=cut(base,box(-1,-1,3.45,L+2,W+2,H))
     lid=cut(rounded(3.60,H+1.30-3.60),box(1.1,1.15,3.40,L-2.2,W-2.3,H-3.40))
     jack=box(-1,11.25,2.13,4,6.90,6.90)
@@ -25,7 +20,10 @@ s=s[:start]+'''    # Continuous seam near the PCB underside. Keep lower bosses a
     base=cut(base,opening)
     lid=cut(lid,opening)
 ''' +s[end:]
-s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.05,2,3+tip')
-s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.05, 0.90 mm lower lip')
-p.write_text(s)
-subprocess.run([sys.executable,'-c',"from build import make; make('sma')"],cwd=p.parent,check=True)
+    s=s.replace('probe=pin(sx+u,-3,zb-.75,2,3+tip','probe=pin(sx+u,-3,3.05,2,3+tip')
+    s=s.replace('4 mm gauge, relief depth 1.30 mm','4 mm gauge at Z=3.05, 0.90 mm lower lip')
+    return s
+
+if __name__=='__main__':
+    from y4g_vent import generate
+    generate(False,tight=True,slim=True)
