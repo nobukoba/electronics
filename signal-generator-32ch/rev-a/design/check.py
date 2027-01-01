@@ -37,6 +37,10 @@ verify('U1',{'M7':'2V5','M8':'GND','M9':'GND','B11':'D00','B12':'D01','A8':'CCLK
 verify('R31',{1:'TCK_SRC',2:'TCK'})
 refs=[f.GetReference() for f in b.GetFootprints() if not f.GetReference().startswith(('H','TP'))]
 bom=list(csv.DictReader(open('assembly/BOM-A-DRAFT.csv')))
+indexed={ref:r for r in bom for ref in r['Designator'].split(',')}
+for ref,part in zip('R19 R20 R22 R23 R25 R26'.split(),'C1730253 C190610 C1704732 C190610 C4022530 C190610'.split()):
+    assert indexed[ref]['LCSC Part #']==part
+    assert indexed[ref]['Comment']==b.FindFootprintByReference(ref).GetValue()+' 0.1%'
 assert sorted(refs)==sorted(r for row in bom for r in row['Designator'].split(','))==sorted(t['Designator'] for t in csv.DictReader(open('assembly/CPL-A-DRAFT.csv')))
 print('PASS',len(expected),'pin numbers;',len(refs),'BOM/CPL placements;',len(bom),'types;',len(b.GetTracks()),'track segments; open sourcing:',[r['Designator'] for r in bom if not r['LCSC Part #']])
 print('No physical polarity, timing, stock or signal integrity verification.')

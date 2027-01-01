@@ -136,8 +136,11 @@ moved=dict(U8=(51,5.6),U9=(64,5.6),R31=(56.7,5),R33=(57.2,7.4),R16=(58,9.4),
 moved.update({'TP'+str(i+1):(70+2.54*i,10) for i in range(6)})
 for ref,(x,y) in moved.items():
     P[ref]=(*P[ref][:2],x,y,*P[ref][4:])
+# BOM-only change. Nominal values, netlist, Gerber and placement are unchanged.
+precision={'R19':'C1730253','R20':'C190610','R22':'C1704732','R23':'C190610','R25':'C4022530','R26':'C190610'}
 groups={}
 for r,(v,f,x,y,ns,c,a,l) in P.items():
+    if r in precision:v+=' 0.1%';c=precision[r]
     if not r.startswith(('TP','H')):groups.setdefault((v,f,c),[]).append(r)
 export('assembly/BOM-A-DRAFT.csv','Comment Designator Footprint LCSC_Part_#',((v,','.join(rs),f,c) for (v,f,c),rs in groups.items()))
 

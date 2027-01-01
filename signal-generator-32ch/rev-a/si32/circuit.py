@@ -7,7 +7,16 @@ import sys
 here=Path(__file__).resolve().parent
 case,mask=sys.argv[1:3];g=1
 assert mask in ('all','even')
-outdir=here/'work'/f'{case}-{mask}-ac'
+work=here/'work'
+run=case
+if len(sys.argv)>3:
+    import json
+    params=json.loads(sys.argv[3])
+    assert case=='heavy' and mask=='all'
+    run=params.pop('label')
+    assert run.isalnum()
+    work=here.parent/'study/work'
+outdir=work/f'{run}-{mask}-ac'
 outdir.mkdir(parents=True,exist_ok=True)
 os.chdir(outdir)
 folder=Path(os.environ.get('NGDIR','C:/Program Files/KiCad/10.0/bin'))
@@ -24,6 +33,10 @@ amp,rt,rs,zc,rl,cl,cc,shrink,scale,ck={
     'base':(350,.30,500,100,100,2,.05,0,1,.75),
     'short_eye':(247,.45,500,100,100,3,.1,.15,1,1),
     'heavy':(247,.6,1000,110,95,5,.25,.2,1.10,1.5)}[case]
+if len(sys.argv)>3:
+    assert set(params)<=set('amp rt zc rl cl shrink scale ck'.split())
+    amp,rt,zc,rl,cl,shrink,scale,ck=[params.get(k,x) for k,x in zip(
+        'amp rt zc rl cl shrink scale ck'.split(),[amp,rt,zc,rl,cl,shrink,scale,ck])]
 for ch in range(32):
     id=f'{case}{g}_{ch}';out='r'+id
     checks.append((case,g,ch,out))
@@ -67,5 +80,5 @@ for g in (1,2):
     src=np.fft.rfft(y*amp*(.01+1/rs))[:1537]
     v=bias+np.fft.irfft(h*src,n=len(t))
     ix=(t>=12)&(t<44)
-    np.savez_compressed(here/'work'/f'{case}-{mask}-{g}.npz',t=t[ix]-12,v=v[:,ix])
+    np.savez_compressed(work/f'{run}-{mask}-{g}.npz',t=t[ix]-12,v=v[:,ix])
 print(case,mask,abs(h[:,0]).min(),abs(h[:,0]).max(),flush=True)

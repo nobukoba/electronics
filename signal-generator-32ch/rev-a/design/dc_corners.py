@@ -7,7 +7,7 @@ def rows(file):
 nets={(r['ref'],r['pad']):r['net'] for r in rows('schematics/connections.csv')}
 parts={r:t['Comment'] for t in rows('assembly/BOM-A-DRAFT.csv') for r in t['Designator'].split(',')}
 def kohm(r):
-    a,b=parts[r].split('k')
+    a,b=parts[r].split()[0].split('k')
     return float(a+'.'+b)
 def audit():
     tracks=read('rails')

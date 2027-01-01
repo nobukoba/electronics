@@ -4,7 +4,10 @@ No regulator loop or package model. Run with same KiCad DLL as circuit.py.
 import os,ctypes as c,numpy as np,csv
 from pathlib import Path
 here=Path(__file__).resolve().parent
-work=here/'work'/'supply'
+extra=int(os.environ.get('SG32_EXTRA','0'))
+if extra:
+    here=here.parent/'study'
+work=here/'work'/('supply'+str(extra) if extra else 'supply')
 work.mkdir(parents=True,exist_ok=True)
 os.chdir(work)
 folder=Path(os.environ.get('NGDIR','C:/Program Files/KiCad/10.0/bin'))
@@ -15,6 +18,7 @@ lib.ngSpice_Init(output,None,None,None,None,None,None)
 d=['SG32 rail sensitivity, not a converter model']
 rows=[]
 for rail,nom,load,r,margin,counts in [('1V0',1,43,41.0666,19.511,[1,1,3,5]),('1V8',1.8,69,48.0784,27.395,[0,1,1,3]),('2V5',2.496,460,33.3511,18.945,[0,1,6,12])]:
+    if rail!="2V5":counts[3]+=extra
     for gap in (1,2):
         for factor in (1,2):
             i=len(rows)
@@ -35,7 +39,7 @@ for cmd in ['source rail.cir','run','set wr_singlescale','wrdata rail.dat '+' '.
     lib.ngSpice_Command(cmd.encode())
 x=np.loadtxt('rail.dat').T
 assert x.shape[0]==len(rows)+1 and x[0,-1]>63.99e-9
-with (here/'supply.csv').open('w',newline='') as f:
+with (here/(f'supply{extra}.csv' if extra else 'supply.csv')).open('w',newline='') as f:
     w=csv.writer(f);w.writerow('rail gap_ns stress_factor drop_mV overshoot_mV prior_DC_margin_mV'.split())
     for row,v in zip(rows,x[1:]):
         w.writerow(row[:3]+[round((v[0]-min(v))*1e3,4),round((max(v)-v[0])*1e3,4),row[4]])
