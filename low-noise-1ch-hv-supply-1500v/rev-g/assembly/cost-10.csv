@@ -1,0 +1,18 @@
+﻿分類,項目,1台あたり数量・配賦率,単価またはロット額,通貨,1台あたり円_155円換算,出典,仮定・注意
+基板,FR4 144x148 mm 2-up,0.1,15.9,USD,246.45,https://cart.jlcpcb.com/quote,5パネル総額の1/10、鉛フリーHASL
+実装,Standard 片面,0.1,133.121968,USD,2063.3905,https://jlcpcb.com/help/article/pcb-assembly-price,仮定40フィーダ、300接合/台、QFN 2個/台、治具2個
+IC,STUSB4500QTR,1,2.5591,USD,396.6605,https://jlcpcb.com/partdetail/C2678061,JLCPCB 10個以上
+IC,TPS259470LRPWR,1,14.9103,USD,2311.0965,https://jlcpcb.com/partdetail/TPS259470LRPWR/C3662793,予約概算、在庫1個
+IC,TPS7A1601DGNR,1,2.8638,USD,443.889,https://jlcpcb.com/partdetail/TexasInstruments-TPS7A1601DGNR/C55770,確認時在庫12個、実装予備分注意
+IC,REF2030AIDDCR,2,4.8576,USD,1505.856,https://jlcpcb.com/partdetail/TexasInstruments-REF2030AIDDCR/C528704,JLCPCB 10個以上
+IC,OPA2192IDR,1,0.9306,USD,144.243,https://jlcpcb.com/partdetail/OPA2192IDR/C110074,JLCPCB 10個以上
+IC,AD9833BRMZ-REEL7,1,9.1893,USD,1424.3415,https://jlcpcb.com/partdetail/AnalogDevices-AD9833BRMZREEL7/C9652,JLCPCB 10個以上
+IC,AD835ARZ,1,21.7142,USD,3365.701,https://jlcpcb.com/partdetail/AnalogDevices-AD835ARZ/C26332,JLCPCB 10個以上
+IC,TLV3201AIDBVR,1,0.6898,USD,106.919,https://jlcpcb.com/partdetail/TexasInstruments-TLV3201AIDBVR/C105188,JLCPCB 10個以上
+IC,SN74LVC1G74DCTR,1,0.726,USD,112.53,https://www.ti.com/product/SN74LVC1G74/part-details/SN74LVC1G74DCTR,TI 1～99個参考単価
+別調達,OPA564AIDWD,2,1390.9,JPY,2781.8,https://www.digikey.jp/ja/products/detail/texas-instruments/OPA564AIDWD/2261902,10個単価、巻線と取付費なし
+別調達,3590S-2-103L,1,2500.2,JPY,2500.2,https://www.digikey.jp/ja/products/detail/bourns-inc/3590S-2-103L/1088586,10個単価、巻線と取付費なし
+別調達,B66311G0000X187,2,117.4,JPY,234.8,https://www.digikey.jp/ja/products/detail/tdk/B66311G0000X187/3914697,10個単価、巻線と取付費なし
+別調達,B66206B1110T001,1,280.4,JPY,280.4,https://www.digikey.jp/ja/products/detail/tdk/B66206B1110T001/3914548,10個単価、巻線と取付費なし
+本人取付・HV端子,ERA.3Y.415.CLL,1,154.8482,USD,24001.471,https://www.ic-components.com/products/LEMO/ERA.3Y.415.CLL.jsp,第三者参考値、正規販売店の再見積が必要
+本人取付・MON類似品参考,ERA.0S.250.CTL,1,17.675,USD,2739.625,https://www.digikey.com/en/products/detail/lemo/ERA-0S-250-CTL/2786334,指定のERA.0S.250.CLLは価格未確認。予算用に別品番を参照、変更未承認

@@ -1,0 +1,176 @@
+HV01 Rev H two20f
+.param rail=15 gain=9.827 kp=6 ki=700 ramp=0 dial=1 ratio=30 km=0.998 lp=288.12u rs=70 cpar=20p cx=0.001p
+.param ilim=1.2 step=80n tr=3e-5 load=1.5meg init=1500
+.param release=10 fault=10 protect=1 dump=1t vtrip=1.50
+.options reltol={tr} abstol=1e-10 vntol=1e-7 method=gear maxord=2
+* Contract and rail valid before t=0, BTL swing clipping + differential current limiter
+Vrail bus 0 {rail}
+* Low impedance proxies, no regulator dynamics
+Vaon va 0 3.3
+Raon va aon_3v3 1
+Vref vr 0 1.5
+Rref vr ref_set 1
+Rpot ref_set 0 10k
+Evm vx 0 bus 0 0.5
+Rvm vx vm 1
+Bset set 0 V=v(ref_set)*dial*(0.5-0.5*cos(3.141592654*min(time/max(1n,ramp),1)))
+Benv env 0 V=min(max(gain*v(set)/1.5+kp*(v(set)-v(fb))+v(integ),0),max(0,v(bus)-4))
+Vclk clk 0 PULSE(-1 1 0 20n 20n 4.98u 10u)
+Bsw sw 0 V=1.65+v(clk)*v(env)/11.410721876
+Rsw sw src 5
+Rf0 src f0 1k
+Cf0 f0 0 1n ic=1.65
+Ebuf0 z0 0 f0 0 1
+Rf1 z0 f1 1k
+Cf1 f1 0 1n ic=1.65
+Ebuf1 z1 0 f1 0 1
+Bcmd cmd 0 V=min(11,max(-11,12.5*(v(z1)-1.65)))
+Bint 0 integ I=ki*1u*(time>ramp)*(v(set)-v(fb))
+Cint integ 0 1u ic=0
+Rint integ 0 1g
+* Equivalent differential output Norton pair. 1 ohm aggregate series impedance
+Bbridge 0 drv I=min(1,max(0,10*(0.55-v(kill))))*max(-ilim,min(ilim,(v(cmd)-v(drv))/1))
+Cdriver drv 0 150p
+Roff drv 0 1meg
+* differential clamp path when bridge becomes high Z
+Dpa drv bus Dcl
+Bneg neg 0 V=-v(bus)
+Dna neg drv Dcl
+.model Dcl D(Is=1n Rs=0.2)
+Cblock drv pri 10u
+Rp pri dot 0.08
+Lp dot 0 {lp}
+Ls sd 0 {lp*ratio*ratio}
+K1 Lp Ls {km}
+Rsec sd acin {rs}
+Csec acin 0 {cpar}
+C1 acin a 47n
+D1 0 a DH
+D2 a b DH
+C2 b 0 47n
+C3 a c 47n
+D3 b c DH
+D4 c d DH
+C4 d b 47n
+C5 c e 47n
+D5 d e DH
+D6 e raw DH
+C6 raw d 47n
+.model DH D(Is=5n N=1.8 Rs=3 Cjo=4p Vj=0.7 M=0.35 Tt=25n BV=1000 IBV=10u)
+R7 raw mid 10k
+C7 mid 0 6.8n
+R8 mid hv 10k
+C8 hv 0 6.8n
+Cem1 hv a 0.0735977f
+Cem2 hv acin 0.4744895f
+Cem3 hv aon_3v3 0.0045264f
+Cem4 hv b 0.1333136f
+Cem5 hv buf 0.0086967f
+Cem6 hv bus 0.0577829f
+Cem7 hv c 1.0243607f
+Cem8 hv d 7.2601741f
+Cem9 hv drv 0.1745548f
+Cem10 hv e 2.4324384f
+Cem11 hv fb 0.2441805f
+Cem12 hv kill 0.0173813f
+Cem13 hv mid 181.5218622f
+Cem14 hv mon 13.2264818f
+Cem15 hv ov 0.0806924f
+Cem16 hv raw 16.4718511f
+Cem17 hv ref_set 0.0056909f
+Cem18 hv 0 3466.6955387f
+Cem19 hv set 0.0064526f
+Cem20 hv vm 0.0059085f
+Cem21 fb a 0.1059362f
+Cem22 fb acin 2.1609194f
+Cem23 fb aon_3v3 0.1464852f
+Cem24 fb b 0.1980802f
+Cem25 fb buf 0.6489584f
+Cem26 fb bus 1.2396564f
+Cem27 fb c 0.0064148f
+Cem28 fb d 0.0062009f
+Cem29 fb drv 8.6943928f
+Cem30 fb e 0.0095364f
+Cem31 fb kill 10.9467316f
+Cem32 fb mid 0.013471f
+Cem33 fb mon 39.2060261f
+Cem34 fb ov 25.3307108f
+Cem35 fb raw 0.0133533f
+Cem36 fb ref_set 0.214905f
+Cem37 fb 0 2546.3175889f
+Cem38 fb set 0.3099441f
+Cem39 fb vm 0.2506233f
+Cem40 ov a 0.0283317f
+Cem41 ov acin 0.3548351f
+Cem42 ov aon_3v3 0.4359819f
+Cem43 ov b 0.0394512f
+Cem44 ov buf 2.5475763f
+Cem45 ov bus 1.5943874f
+Cem46 ov c 0.0022636f
+Cem47 ov d 0.0020552f
+Cem48 ov drv 3.9097301f
+Cem49 ov e 0.003323f
+Cem50 ov kill 1.3689754f
+Cem51 ov mid 0.0044775f
+Cem52 ov mon 4.7196227f
+Cem53 ov raw 0.004508f
+Cem54 ov ref_set 0.5167408f
+Cem55 ov 0 2064.932535f
+Cem56 ov set 2.0085176f
+Cem57 ov vm 0.4283014f
+Cem58 mon a 0.7161297f
+Cem59 mon acin 21.5633211f
+Cem60 mon aon_3v3 0.2696088f
+Cem61 mon b 2.853253f
+Cem62 mon buf 8.4588767f
+Cem63 mon bus 2.3799541f
+Cem64 mon c 0.065524f
+Cem65 mon d 0.1109274f
+Cem66 mon drv 103.2056227f
+Cem67 mon e 0.1139263f
+Cem68 mon kill 4.950296f
+Cem69 mon mid 0.3927731f
+Cem70 mon raw 0.2452064f
+Cem71 mon ref_set 0.6470492f
+Cem72 mon 0 3837.8286141f
+Cem73 mon set 0.6287001f
+Cem74 mon vm 1.6357041f
+Cem75 acin a 26.5356759f
+Cem76 acin aon_3v3 0.037729f
+Cem77 acin b 38.752487f
+Cem78 acin buf 0.0760885f
+Cem79 acin bus 0.807675f
+Cem80 acin c 0.0622102f
+Cem81 acin d 0.0310105f
+Cem82 acin drv 5.8759641f
+Cem83 acin e 0.0710047f
+Cem84 acin kill 0.2311573f
+Cem85 acin mid 0.0449714f
+Cem86 acin raw 0.064741f
+Cem87 acin ref_set 0.0547173f
+Cem88 acin 0 3468.0174247f
+Cem89 acin set 0.0468019f
+Cem90 acin vm 0.0663599f
+Rbleed hv 0 150meg
+Bload hv 0 I=v(hv)/load*min(1,max(0,(release+10u-time)/10u))
+Cextra acin hv 20.0f
+Ccable hv 0 100p
+Bhi hv fb I=(v(hv)-v(fb))/99.9meg*(time<fault)
+Rlo fb 0 100k
+Cfb fb 0 1n
+Ebuf buf 0 fb 0 1
+Rmon buf mon 100
+Rmeter mon 0 10meg
+* Separate OVP chain and set-dominant trip, latched for entire transient
+Roh hv ov 100.9meg
+Rol ov 0 100k
+Cov ov 0 22p
+Bdet 0 kill I=protect*min(1,max(0,((v(ov)-vtrip)*1e5)))*max(0,1-v(kill))*1.386m
+Bhold 0 kill I=(v(kill)>0.5)*max(0,1-v(kill))*5m
+Ckill kill 0 1n ic=0
+Rkill kill 0 1t
+Bdump hv 0 I=(v(kill)>0.5)*v(hv)/dump
+.ic v(a)={init/6+4} v(b)={init/3+7} v(c)={init/2+11} v(d)={2*init/3+14} v(e)={5*init/6+18} v(raw)={init+20.8} v(mid)={init+10.4} v(hv)={init} v(fb)={init/1000} v(ov)={init/1010}
+.save v(hv) v(mon) v(kill) v(ov) v(drv) i(Lp) v(acin)
+.tran 40n 105m 0 40n uic
+.end

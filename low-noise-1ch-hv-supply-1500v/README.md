@@ -1,6 +1,27 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
-[現行の開発指示とRev Iの設計方針](AGENTS.md) ｜ USB-C 5 V入力、HV用LEMO 1個、MONは基板パッド。以下のRev F以前の記録には旧仕様を含む。製造・通電は保留。
+**現行案はRev I。製造・通電は保留。** USB-C 5 V入力、HV出力は本人取付けのLEMO 1個、1/1000モニターは基板パッド。旧版では給電方式と端子が異なる。
+
+[開発指示](AGENTS.md) ｜ [開発ガイド](DEVELOPMENT.md) ｜ [閉ループ解析](rev-i/loop/README.md) ｜ [ケースとシルク](rev-i/case/README.md)
+
+|版|設計資料と検証範囲|
+|---|---|
+|[Rev I.2](rev-i/loop/README.md)|5 Vゼロ起動、閉ループ、ソフトスタート、過電流遮断。[80 ms起動回路](rev-i/loop/gentle.cir)・[8条件の結果](rev-i/loop/summary.csv)|
+|[Rev I](rev-i/README.md)|位相シフト駆動の比較。[組立STEP](rev-i/case/HV01-I.step)・[カラーGLB](rev-i/case/HV01-I.glb)・[KiCad配置図](rev-i/case/MON-study.kicad_pcb)・[ケース一式](rev-i/HV01-I-case.zip)|
+|[Rev H](rev-h/README.md)|低コスト駆動、RC段数、[費用の前提と除外項目](rev-h/COST.md)|
+|[Rev G](rev-g/README.md)|JLCPCB実装性、低圧計測点15点、回路11条件、三次元全波20条件。[再現手順](rev-g/REPRODUCE.md)|
+
+![Rev I ケースとMON配置](rev-i/case/overview.png)
+
+80 ms起動モデルの定常末尾2 msで同期成分0.605 mVpp、全変動0.627 mVpp。実機の5 mVpp達成は未確認。Rev Iの基板は配置検討用で、最終組立版の全波解析も未実施。MONの表示で放電完了を判断しない。
+
+## Rev G の資料
+
+[外注範囲・面付け](rev-g/assembly/README.md) ｜ [追加端子](rev-g/bench/README.md) ｜ [三次元解析ビューア](rev-g/em/fields.html) ｜ [再計算](rev-g/REPRODUCE.md)
+
+簡略モデルでの再計算。全回路の実装と実機の5 mVpp判定は未完了。製造・通電保留。
+
+## 旧Rev F
 
 **Rev F　仮配置の三次元全波・静電界解析、寄生容量を反映した回路解析、低圧計測点12か所を追加。製造・通電保留。**
 

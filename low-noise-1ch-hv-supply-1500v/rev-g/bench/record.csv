@@ -1,0 +1,17 @@
+board_rev,serial,date,operator,supply,load,cable,probe,input_impedance,bandwidth,point,reference,value,unit,uncertainty,result,notes
+,,,,,,,,,,TP01,,,,,,
+,,,,,,,,,,TP02,TP01,,,,,
+,,,,,,,,,,TP03,TP01,,,,,
+,,,,,,,,,,TP04,TP01,,,,,
+,,,,,,,,,,TP05,TP01,,,,,
+,,,,,,,,,,TP06,TP01,,,,,
+,,,,,,,,,,TP07,,,,,,
+,,,,,,,,,,TP08,TP07,,,,,
+,,,,,,,,,,TP09,TP07,,,,,
+,,,,,,,,,,TP10,TP07,,,,,
+,,,,,,,,,,TP11,TP07,,,,,
+,,,,,,,,,,TP12,,,,,,
+,,,,,,,,,,TP13,TP07,,,,,
+,,,,,,,,,,TP14,TP07,,,,,
+,,,,,,,,,,TP15,TP07,,,,,
+,,,,,,,,,,HV_OUT,HV_RETURN,,mVpp,,,External guarded measurement only

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HV 01｜三次元電磁界の水平断面</title>
+<style>body{margin:3% auto;padding:0 3%;max-width:1160px;background:#eff4f5;color:#18334a;font:16px/1.6 system-ui}header{color:#007368;font-weight:700}h1{font-size:clamp(22px,3vw,32px);margin:.4em 0}section{display:flex;flex-wrap:wrap;gap:22px}article{flex:1;min-width:min(310px,100%)}select{padding:8px;color:inherit;border-radius:4px;font:inherit}canvas{width:100%;cursor:crosshair;image-rendering:pixelated}label{margin-right:20px;display:inline-block}b,output{display:block}aside{margin-top:24px;background:white;padding:16px;border-left:5px solid #137671}#bar{height:14px;background:linear-gradient(90deg,#0a1b34,#204e81,#11998f,#f2cd60,#fe6c3e);margin-top:18px}p{margin:.4em 0}small{color:#42566a}</style>
+<header>HV 01　 /　 REV F　・　仮配置の解析</header><h1>三次元電磁界の水平断面</h1>
+<label>表示 <select id="mode"><option value="DC">静電界</option><option value="E100" selected>電界 100 MHz</option><option value="H100">磁界 100 MHz</option><option value="E500">電界 500 MHz</option><option value="H500">磁界 500 MHz</option></select></label>
+<label>底面からの高さ <select id="z"></select></label>
+<section><article><h3>隔壁なし</h3><canvas id="a" width="81" height="61"></canvas></article><article><h3>接地隔壁あり　x = 108 mm</h3><canvas id="b" width="81" height="61"></canvas></article></section>
+<div id="bar"></div><b id="scale"></b><output id="read">図の上を指すと同じ位置の値を比較できます。</output>
+<aside><p>上が背面、下が前面。横160 mm × 奥行120 mm。原点は左手前。表示は2 mm間隔のサンプルです。</p>
+<p>静電界は仮の電位と導体形状で計算した値です。導体内部と表面の格子点は表示上0にしています。絶縁の合否には使えません。</p>
+<p>交流は二次側ACINポートから励振した全波解析です。同じ種類・周波数の両モデルと全表示断面を通じた最大振幅を0 dBにそろえました。異なる周波数や電界と磁界の絶対強度は比較できません。</p></aside>
+<script>
+const raw=VALUES, heights=HEIGHTS, el=id=>document.getElementById(id), plots=[el('a'),el('b')], m=el('mode'), z=el('z');
+const palette=[[10,27,52],[32,78,129],[17,153,143],[242,205,96],[254,108,62]];
+heights.forEach((v,i)=>z.add(new Option(v+' mm',i))); z.value='2';
+let dat;
+function paint(){dat=atob(raw[m.value]);plots.forEach((canvas,g)=>{
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(81,61);
+ for(let i=0;i<4941;i++){let v=dat.charCodeAt((6*g+Number(z.value))*4941+i)*4/255,j=Math.min(3,Math.floor(v)),p=(60-Math.floor(i/81))*81+i%81;
+ for(let d=0;d<3;d++)im.data[4*p+d]=palette[j][d]+(v-j)*(palette[j+1][d]-palette[j][d]);im.data[4*p+3]=255}ctx.putImageData(im,0,0)});
+ el('scale').textContent=m.value==='DC'?'0 → 600 V/mm':'−90 → 0 dB（相対振幅）';el('read').textContent='図の上を指すと両モデルの同じ位置を比較できます。'}
+plots.forEach(c=>c.onpointermove=e=>{let r=c.getBoundingClientRect(),x=Math.min(80,Math.max(0,Math.floor((e.clientX-r.left)/r.width*81))),y=60-Math.min(60,Math.max(0,Math.floor((e.clientY-r.top)/r.height*61)));
+ let v=plots.map((_,g)=>dat.charCodeAt((g*6+Number(z.value))*4941+y*81+x)/255).map(a=>m.value==='DC'?(a*600).toFixed(1)+' V/mm':(90*a-90).toFixed(1)+' dB');
+ el('read').textContent='x '+2*x+' mm　y '+2*y+' mm　｜　なし '+v[0]+'　あり '+v[1]});
+m.onchange=z.onchange=paint;paint()
+</script></html>

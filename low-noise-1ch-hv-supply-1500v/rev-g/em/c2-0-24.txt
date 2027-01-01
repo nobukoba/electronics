@@ -1,0 +1,1 @@
+nodes (105, 85, 53)   DC residual 3.08e-11   peak sample 392.4998 V/mm at [140, 80, 10] mm

@@ -1,0 +1,2 @@
+46 valid parts, 1035 pairs screened. Intersections > 1e-5 mm3: []
+Guide to pad axial gap 0.36 mm, radial margin 0.50 mm nominal.

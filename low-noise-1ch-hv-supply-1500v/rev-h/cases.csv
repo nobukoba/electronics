@@ -1,0 +1,17 @@
+case,poles,step_ns,duration_ms,kind,extra_fF
+sine,0,40,105,rated,0
+two,2,40,105,rated,0
+four,4,40,105,rated,0
+two20,2,20,105,rated,0
+four20,4,20,105,rated,0
+twoOpen,2,40,7,open,0
+fourOpen,4,40,7,open,0
+twoBreak,2,40,7,broken,0
+fourBreak,4,40,7,broken,0
+twoStart,2,80,230,start,0
+fourStart,4,80,230,start,0
+twoStray,2,40,105,rated,100
+fourStray,4,40,105,rated,100
+two20f,2,40,105,rated,20
+four20f,4,40,105,rated,20
+sineStray,0,40,105,rated,100

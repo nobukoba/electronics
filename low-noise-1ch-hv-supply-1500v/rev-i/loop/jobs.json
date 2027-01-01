@@ -1,0 +1,10 @@
+{
+  "base": {},
+  "tight": {"dt":20},
+  "gentle": {"ramp":80,"ms":120},
+  "couple": {"extra":20},
+  "unload": {"rel":0.09},
+  "fault": {"ms":3,"stuck":0.002},
+  "rush": {"ms":7,"ramp":1},
+  "no_fold": {"ms":7,"ramp":1,"limit":20}
+}

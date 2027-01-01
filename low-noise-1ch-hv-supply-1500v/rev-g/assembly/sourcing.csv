@@ -1,0 +1,20 @@
+function,mpn,house_id,package,route,notes,source
+USB-C PD,STUSB4500QTR,C2678061,QFN-24-EP,JLC-SMT,write and verify 15 V PDO separately,https://jlcpcb.com/partdetail/C2678061
+eFuse,TPS259470LRPWR,C3662793,VQFN-10-HR,JLC-SMT,review exposed pad and pitch,https://jlcpcb.com/partdetail/TPS259470LRPWR/C3662793
+always-on LDO,TPS7A1601DGNR,C55770,MSOP-8-EP,JLC-SMT,adjustable version needs 3.3 V divider and thermal review,https://jlcpcb.com/partdetail/TexasInstruments-TPS7A1601DGNR/C55770
+setting and independent OVP references,REF2030AIDDCR,C528704,SOT-23-5,JLC-SMT,separate two devices,https://jlcpcb.com/partdetail/TexasInstruments-REF2030AIDDCR/C528704
+buffer,OPA2192IDR,C110074,SOIC-8,JLC-SMT,output swing and loading review,https://jlcpcb.com/partdetail/OPA2192IDR/C110074
+DDS,AD9833BRMZ-REEL7,C9652,MSOP-10,JLC-SMT,clock and configuration missing,https://jlcpcb.com/partdetail/AnalogDevices-AD9833BRMZREEL7/C9652
+multiplier,AD835ARZ,C26332,SOIC-8,JLC-SMT,assembly fixture indicated on part page,https://jlcpcb.com/partdetail/AnalogDevices-AD835ARZ/C26332
+comparator,TLV3201AIDBVR,C105188,SOT-23-5,JLC-SMT,check offset and common mode,https://jlcpcb.com/partdetail/TexasInstruments-TLV3201AIDBVR/C105188
+latch,SN74LVC1G74DCTR,C840104,MSOP-8,JLC-SMT,check asynchronous shutdown and polarity,https://jlcpcb.com/partdetail/TexasInstruments-SN74LVC1G74DCTR/C840104
+BTL pair,OPA564AIDWD,,,RFQ,LCSC C1347199 only - check thermal pad orientation and procurement before layout,https://www.lcsc.com/product-detail/C1347199.html
+T1,custom 14T:420T,,,CUSTOM,insulation approval and supplier drawing required,../../rev-e/hardware.md
+HV rectifier and capacitors,TBD,,,HOLD,working voltage derating leakage and cleaning,../../rev-e/bridge.cir
+HV resistor strings,TBD,,,HOLD,voltage coefficient pulse and creepage review,../../rev-e/hardware.md
+HV OUT,ERA.3Y.415.CLL,,panel mount,OWNER-INSTALL,1 per unit - exclude from JLCPCB BOM and CPL - verify cable return and mating protection,../../README.md
+MON OUT,ERA.0S.250.CLL,,panel mount,OWNER-INSTALL,1 per unit - exclude from JLCPCB BOM and CPL - confirm CLL before purchase,../../README.md
+adjustment,10k 10-turn,,,PANEL,verify mounting and open wiper response,../../rev-e/hardware.md
+TP01-TP15,bare pads,,,PCB,no paste or assembly position,../bench/points.csv
+USB receptacle and protection,TBD,,,HOLD,mechanical fit to panel and rail,../../rev-e/hardware.md
+auxiliary supplies and control,TBD,,,HOLD,power sequencing and interlocks,../../rev-e/hardware.md
