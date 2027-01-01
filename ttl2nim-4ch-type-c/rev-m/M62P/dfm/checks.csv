@@ -1,0 +1,27 @@
+analysis,check,danger,warning,good
+PCB,Sharp trace corner,0,0,0
+PCB,Trace width,0,0,61
+PCB,Pad to board edge,0,0,8
+PCB,Unnamed row after board edge,0,0,56
+PCB,Pad spacing,0,0,87
+PCB,Unnamed surface clearance,0,0,132
+PCB,Plated through-hole to trace clearance,0,0,3
+PCB,Annular ring,0,0,200
+PCB,tht to smd,0,30,20
+PCB,Via to pad,0,0,4
+PCB,Soldermask bridge,0,0,34
+PCB,Solder mask opening exposing trace,0,0,8
+PCB,Negative soldermask expansion,0,0,0
+PCB,Silkscreen line width,0,0,50
+PCB,Slot width check,0,6,3
+SMT,Component collision warning,0,0,2
+SMT,Component spacing,0,0,50
+SMT,Component clipped by board outline,0,2,0
+SMT,Pin inner edge,0,0,0
+SMT,Pin left edge,0,0,0
+SMT,Pin right edge,0,0,0
+SMT,Pin without pad,0,0,0
+SMT,Pin outer edge,0,0,0
+SMT,Lead area overlapping pad,0,0,0
+SMT,Component through-hole alignment,0,0,0
+SMT,Missing hole for component pin,0,0,0
