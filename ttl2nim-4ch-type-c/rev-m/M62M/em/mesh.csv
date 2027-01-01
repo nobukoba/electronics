@@ -1,0 +1,5 @@
+a,b,peak_delta_dB,max_through_delta_dB,max_complex_adj_delta,max_pointwise_adj_envelope_delta_dB
+full3,fine3,0.3934498,0.0811388,0.0174743,18.5301387
+full3,../ref1/full3,0.3756849,0.154722,0.0091916,5.3410492
+../ref1/full3,../ref2/full3,0.4197036,0.0687074,0.0076451,2.5580811
+full3,../ref2/full3,0.0440187,0.2201687,0.0091159,6.5642058
