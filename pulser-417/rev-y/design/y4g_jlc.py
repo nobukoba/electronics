@@ -86,6 +86,15 @@ for side in 'tb':
    assert 1.15<y1-y0<1.70 and 7.4<x1-x0<8
    assert row.distance(Point(18.5,13.25).buffer(10.2))>.50
    print(title,'ink mm',x1-x0,y1-y0,'mask gap',row.distance(mask))
+ if side=='b':
+  # Gerber coordinates, board viewed from the top. Bottom legend reads mirrored.
+  for title,left,right in [('OFF',4.0,7.7),('ON',13.85,15.96)]:
+   assert any(f'(gr_text "{title}"' in t and 'B.SilkS' in t for t in texts)
+   row=silk.intersection(box(left,4.1,right,5.9))
+   assert not row.is_empty and row.distance(mask)>=.15
+   x0,y0,x1,y1=row.bounds
+   assert y1-y0>=1 and x1-x0>=1.7
+   print(title,'mask gap',row.distance(mask))
  check(side,'silk_to_mask',mask.distance(silk),.15)
  check(side,'silk_to_edge',silk.distance(edge),.15)
  check(side,'green_mask_dam',minsep(mask.geoms),.10)
