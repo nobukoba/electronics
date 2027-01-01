@@ -35,8 +35,8 @@ def horizontal(s):
             opening=join(opening,pin(sx+dx1,-.5,z1,1.45,3.2,(0,1,0)))
     base=cut(base,opening)
     lid=cut(lid,opening)
-    # Prototype: 0.50 mm recess below the JLC3DP 0.8 mm guideline.
-    tool_depth=.10+.50  # cutter begins outside the face at -0.10
+    # JLC3DP SLA: minimum 0.80 mm recess, 0.85 mm stroke.
+    tool_depth=.10+.80  # cutter begins outside the face at -0.10
     # The outside stays at Y=0. The interior rib stops short of the PCB.
     lid=join(lid,box(1.55,1.0,6.10,21.55,.95,4.55))
     def bar(x,z,w,h):
