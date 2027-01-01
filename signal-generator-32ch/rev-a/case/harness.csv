@@ -1,0 +1,7 @@
+item,qty,candidate,connection,status
+DC1,1,PJ-005A,1 center / 2 sleeve / 3 insulated,verify plug fit
+Housing,1,XHP-2,J3,verify mating
+Contact,2,SXH-001T-P0.6,XHP-2,verify wire and crimp
+Red,1,insulated wire,DC1.1 to J3.1 EXT5,length and gauge TBD
+Black,1,insulated wire,DC1.2 to J3.2 GND,length and gauge TBD
+Insulation,3,heat shrink,individual DC1 terminals,size TBD

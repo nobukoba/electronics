@@ -26,8 +26,29 @@ Path('pcb/placement.svg').write_text(a+'</svg>',encoding='utf8')
 a=start+label(45,-9,'SG32    /    LID STUDY     •     2.4 mm PA12',s=2.45)+rect(45,36,95,77,'#cad7df',2)+holes()
 for x in [41.15,48.85]:
     for i in range(8):a+=rect(x,16.55+4.7*i,6,3.2,'#12354c',1.6)
-a+=rect(14.25,6,10,9,'#12354c')+label(14.25,14,'J3 cable clearance')
-a+=label(29.5,3,'USB-C on rear wall')+label(45,70,'KEL opening in front wall')+label(45,79,'16 slots    /    6 × 3.2 mm    /    pitch 4.7 mm    /    clearance study only')
+# Panel mount accessory, external rear view reverses the PCB x axis.
+dc_x=72.5
+rear_x=95-(dc_x+2.5)
+usb_x=95-(29.5+2.5)
+assert abs(dc_x-86)>7+3 and abs(dc_x-29.5)>7+8
+a+=label(29.5,3,'USB-C on rear wall')+label(dc_x,3,'5 V DC on rear wall')
+a+=label(45,70,'KEL opening in front wall')+label(45,79,'16 slots    /    6 × 3.2 mm    /    pitch 4.7 mm    /    clearance study only')
 Path('case/lid.svg').write_text(a+'</svg>',encoding='utf8')
-
-
+a=start.replace('-10 -14 110 97','-7.5 -14 110 97').replace('x="-10"','x="-7.5"')
+a+=label(47.5,-8,'SG32    /    REAR PANEL     •     EXTERNAL VIEW',s=2.65)
+a+=rect(47.5,15,95,30,'#1a2f40',2)
+def ring(x,y,r,c):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+for r,c in [(5.45,'#bac7cf'),(4.9,'#788d99'),(3.97,'#d9e0e3'),(2.85,'#09131a'),(1,'#dfb468')]:
+    a+=ring(rear_x,11,r,c)
+a+=label(rear_x,21,'5 V DC ONLY','#ffffff',2.25)+label(rear_x,25,'CENTER +','#ffca7e',1.95)
+a+=rect(usb_x,21,11,5,'#101923',2)+rect(usb_x,21,9,3.4,'#c4cfd6',1.6)+rect(usb_x,21,8,2.6,'#071621',1.2)+rect(usb_x,21,5.8,.55,'#86aeb8')
+a+=label(usb_x,13,'USB-C','#ffffff',2.25)+label(usb_x,16.5,'JTAG  /  UART','#95e0dd',1.7)
+a+=label(47.5,36,'95 × 30 mm    /    height provisional    /    DC axis 20 mm from left, 19 mm above base',s=1.85)
+a+=label(47.5,46,'INTERNAL HARNESS     •     5.5 × 2.1 mm plug',s=2.4)
+for x,t in [(13,'PJ-005A'),(82,'J3   /   XH-2')]:
+    a+=rect(x,59,26,16,'#dae6ec',1)+label(x,54.5,t,s=2)
+for y,n,m,c in [(59,'1   CENTER','1   EXT5','#c44839'),(63,'2   SLEEVE','2   GND','#142837')]:
+    a+=rect(47.5,y,43,.55,c)+label(13,y+.55,n,c,1.8)+label(82,y+.55,m,c,1.8)
+a+=label(47.5,72,'Pin 3 isolated    /    no parallel supply    /    verify polarity before connection',s=1.8)
+a+=label(47.5,78,'MECHANICAL STUDY     •     NOT FOR FABRICATION','#a74736',1.9)
+Path('case/rear.svg').write_text(a+'</svg>',encoding='utf8')
