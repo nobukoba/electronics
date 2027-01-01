@@ -1,0 +1,20 @@
+domain,issue,danger,warning,good
+PCB,sharp trace corner,0,2,0
+PCB,trace spacing,0,0,2
+PCB,trace width,0,0,135
+PCB,pad to trace,0,0,124
+PCB,pad spacing,0,13,90
+PCB,unlabelled pour,0,0,100
+PCB,plated through-hole to trace,0,0,88
+PCB,annular ring,0,200,0
+PCB,tht to smd,0,25,37
+PCB,mask bridge,0,6,13
+PCB,mask opening exposing trace,0,3,47
+PCB,mask opening multiple segments,0,6,0
+PCB,silk to pad,0,0,6
+PCB,silk line width,0,50,50
+PCB,slot width,4,0,0
+SMT,collision R9 U5,0,1,0
+SMT,component spacing,0,0,50
+SMT,board edge J1,0,1,0
+SMT,lead overlap U6 U7,0,2,0

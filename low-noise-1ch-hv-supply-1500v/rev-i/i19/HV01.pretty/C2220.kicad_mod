@@ -1,0 +1,129 @@
+(footprint "C2220"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "95c2257d-f735-4837-a4de-ed38101124d0")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.11)
+			)
+		)
+	)
+	(property "Value" "C2220"
+		(at 0 -1.3 180)
+		(layer "F.Fab")
+		(uuid "23524f87-4fcc-4b6f-9b8d-88a6bf4019fb")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.11)
+			)
+		)
+	)
+	(property "Datasheet" "https://jlcpcb.com/partdetail/C22466087"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2b501338-ef80-4e65-82fa-9c9e97658127")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "387f8e78-b570-41fb-998e-7e2a72a2b118")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify mirror)
+		)
+	)
+	(property "MPN" "FV55X473K102EFG"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c8abbac2-2fd3-4032-958e-adcacd143e52")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
+	(property "LCSC" "C22466087"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3207e19e-343d-4444-9144-4b454e062938")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.55 2.8)
+		(end 3.55 -2.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "6be6f041-0a33-4fff-a178-78b75d8bd89d")
+	)
+	(fp_rect
+		(start -3.45 2.7)
+		(end 3.45 -2.7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f750a2bd-d5b3-40a2-a7e6-f75a1dfcfd1b")
+	)
+	(pad "1" smd roundrect
+		(at -2.55 0)
+		(size 1.8 5.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.138889)
+		(uuid "de3889d4-dfc9-4f9a-95dc-b09aa0c8f7ef")
+	)
+	(pad "2" smd roundrect
+		(at 2.55 0)
+		(size 1.8 5.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.138889)
+		(uuid "9b751535-dcba-4d7d-8fa2-765c34e5edbc")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_2220_5750Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

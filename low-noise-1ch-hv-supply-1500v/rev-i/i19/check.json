@@ -1,0 +1,2971 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2027-01-02T04:18:34",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [],
+    "source": "HV01-I19.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.8620 mm)",
+            "items": [
+                {
+                    "description": "パッド 1 [/CC2] - R2 ( B.Cu 上)",
+                    "pos": {
+                        "x": 36.825,
+                        "y": 14.15
+                    },
+                    "uuid": "927a3c2d-1c82-4203-a7de-0e526591e40e"
+                },
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 37.32,
+                        "y": 10.78
+                    },
+                    "uuid": "fb19e514-8021-4ed5-8f70-7a75f042baca"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.1236 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 10.78
+                    },
+                    "uuid": "540c3275-713c-4f66-af26-a8583eec7769"
+                },
+                {
+                    "description": "パッド 1 [/USB5] - C42 ( B.Cu 上)",
+                    "pos": {
+                        "x": 27.05,
+                        "y": 8.775
+                    },
+                    "uuid": "7c7b69de-604e-4724-b40a-f5469099c2c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.3503 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 6.6
+                    },
+                    "uuid": "4ced9aab-7ea8-46dc-9c14-51fb14576005"
+                },
+                {
+                    "description": "パッド 1 [/USB5] - C42 ( B.Cu 上)",
+                    "pos": {
+                        "x": 27.05,
+                        "y": 8.775
+                    },
+                    "uuid": "7c7b69de-604e-4724-b40a-f5469099c2c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 0.6550 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 6.6
+                    },
+                    "uuid": "4ced9aab-7ea8-46dc-9c14-51fb14576005"
+                },
+                {
+                    "description": "パッド 2 [/LV_GND] - C42 ( B.Cu 上)",
+                    "pos": {
+                        "x": 27.05,
+                        "y": 7.225
+                    },
+                    "uuid": "7cc3bd1a-67d6-42e2-a094-a8c684e0ab63"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.9050 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 6.6
+                    },
+                    "uuid": "4ced9aab-7ea8-46dc-9c14-51fb14576005"
+                },
+                {
+                    "description": "パッド 2 [/LV_GND] - C41 ( B.Cu 上)",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 7.225
+                    },
+                    "uuid": "7b1d01d5-98f6-4101-9682-ef3954d4bcdc"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.7358 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 10.78
+                    },
+                    "uuid": "540c3275-713c-4f66-af26-a8583eec7769"
+                },
+                {
+                    "description": "パッド 2 [/LV_GND] - R1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 29.825,
+                        "y": 13.85
+                    },
+                    "uuid": "8e7aad09-d2db-413b-958e-4dd79f9a7a2d"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "クリアランス違反 (ルール 'HV01 DFM THT-SMD review' クリアランス 2.0300 mm; 現状 1.5656 mm)",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 10.78
+                    },
+                    "uuid": "540c3275-713c-4f66-af26-a8583eec7769"
+                },
+                {
+                    "description": "パッド 1 [/CC1] - R1 ( B.Cu 上)",
+                    "pos": {
+                        "x": 28.175,
+                        "y": 13.85
+                    },
+                    "uuid": "be1123fe-4881-417b-b38c-fc9926694309"
+                }
+            ],
+            "severity": "warning",
+            "type": "clearance"
+        },
+        {
+            "description": "アサーション失敗 (ルール 'HV01 DFM slot review')",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 37.32,
+                        "y": 6.6
+                    },
+                    "uuid": "dc0a4b85-ba5d-423d-98d0-daa3863e929a"
+                }
+            ],
+            "severity": "warning",
+            "type": "assertion_failure"
+        },
+        {
+            "description": "アサーション失敗 (ルール 'HV01 DFM slot review')",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 6.6
+                    },
+                    "uuid": "4ced9aab-7ea8-46dc-9c14-51fb14576005"
+                }
+            ],
+            "severity": "warning",
+            "type": "assertion_failure"
+        },
+        {
+            "description": "アサーション失敗 (ルール 'HV01 DFM slot review')",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 37.32,
+                        "y": 10.78
+                    },
+                    "uuid": "fb19e514-8021-4ed5-8f70-7a75f042baca"
+                }
+            ],
+            "severity": "warning",
+            "type": "assertion_failure"
+        },
+        {
+            "description": "アサーション失敗 (ルール 'HV01 DFM slot review')",
+            "items": [
+                {
+                    "description": "PTHパッド SH [/LV_GND] (J1)",
+                    "pos": {
+                        "x": 28.68,
+                        "y": 10.78
+                    },
+                    "uuid": "540c3275-713c-4f66-af26-a8583eec7769"
+                }
+            ],
+            "severity": "warning",
+            "type": "assertion_failure"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '02' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 17.0,
+                        "y": 28.0
+                    },
+                    "uuid": "a27e8ec9-f435-424a-abb9-74744fba84e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '08' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 39.0
+                    },
+                    "uuid": "317f90de-fecd-44da-b367-18f8ad9d9b38"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '05' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 32.0
+                    },
+                    "uuid": "b9ad4915-f918-413f-8267-7f2544e5b2e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '06' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.0
+                    },
+                    "uuid": "f50901e5-4c0b-4673-9af2-1dcdaa85e6af"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '04' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 29.4,
+                        "y": 30.0
+                    },
+                    "uuid": "3cb3de11-b229-4163-aa33-2bdc8efcbff3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '11' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 59.0
+                    },
+                    "uuid": "08e16aea-34c2-4ea2-8b0a-7710b77c1174"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '09' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 26.0
+                    },
+                    "uuid": "65c88f05-308f-4978-9b2d-f08a2d2cf350"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '01' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 40.0
+                    },
+                    "uuid": "a24284d8-7dca-4ad8-b6aa-ac6eeb17f938"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8600 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '03' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 31.0
+                    },
+                    "uuid": "b2f6ff5d-4b45-4d6b-a59a-950928add738"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.9500 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'J8 RTN' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 71.0,
+                        "y": 66.0
+                    },
+                    "uuid": "953d6fad-8419-43ad-bf79-51007ac41204"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.9500 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'J6 HV +' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 69.0
+                    },
+                    "uuid": "5b844972-362e-4956-a6a0-1e0b74cb8c83"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R100' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 43.0
+                    },
+                    "uuid": "bb6aeb6b-3525-47e6-b5f8-3936520eba6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R110' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 47.0
+                    },
+                    "uuid": "566f0330-aea8-401d-9625-2dafbb0b91ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R120' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 51.0
+                    },
+                    "uuid": "10ae0f28-facd-4494-b6fa-42d37ee0b013"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R101' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 43.0
+                    },
+                    "uuid": "38e0c245-28e2-4145-8591-a7a2e8763ac3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R111' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 47.0
+                    },
+                    "uuid": "b90d9128-e2b2-41b0-87c6-5f7cfcf7a578"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R121' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 51.0
+                    },
+                    "uuid": "10a87c96-f5f5-4967-bf2d-22cd66b55ff9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R102' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 43.0
+                    },
+                    "uuid": "42a080d2-12eb-4373-9919-c92b6b283bd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R112' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 47.0
+                    },
+                    "uuid": "598d353c-e257-4423-be02-d559885ae39d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R122' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 51.0
+                    },
+                    "uuid": "06f24ec4-a2a0-463f-9fe8-1039a6b6c3fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R103' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 43.0
+                    },
+                    "uuid": "28af4db1-21e9-4db5-8568-8a019b5ab40f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R113' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 47.0
+                    },
+                    "uuid": "fffefa88-2295-48f3-a1bf-162ed109a206"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R123' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 51.0
+                    },
+                    "uuid": "96f85956-9a8b-4d2f-839d-b2b8c8add79e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R104' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 43.0
+                    },
+                    "uuid": "a0402e3f-9709-4e4b-abbd-b84ee4362cc5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R114' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 47.0
+                    },
+                    "uuid": "e2c5d003-edb0-43da-9318-f0e11c40da26"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R124' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 51.0
+                    },
+                    "uuid": "e4a37cf5-5e2b-40eb-ad72-edb8f088cfb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R105' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 43.0
+                    },
+                    "uuid": "c1c10a21-650f-4ef1-ad40-4cba00e48b1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R115' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 47.0
+                    },
+                    "uuid": "57636aff-28af-4cce-aed4-aafb66d4c32c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R125' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 51.0
+                    },
+                    "uuid": "2731e5fb-3df2-4100-8137-6d1e7e1ee2e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R106' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 43.0
+                    },
+                    "uuid": "fe2e895f-b72e-4ac2-b19d-fcc17313ea7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R116' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 47.0
+                    },
+                    "uuid": "f1c33ae7-526e-4f96-8187-276f643492b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R126' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 51.0
+                    },
+                    "uuid": "ca75fe04-7a5e-4995-a35c-1997c0f30d25"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R107' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 43.0
+                    },
+                    "uuid": "38fba8f1-ab08-4267-bddd-cc5bdb2db937"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R117' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 47.0
+                    },
+                    "uuid": "baf6f525-80a4-40a0-9fce-5c20a6757b73"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R127' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 51.0
+                    },
+                    "uuid": "9ea3820e-1c9f-431b-9c0a-c4bf4b8dd8de"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R108' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 43.0
+                    },
+                    "uuid": "80e01bd2-d4c8-4a1d-8a4a-96720291040c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R118' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 47.0
+                    },
+                    "uuid": "839a1dd6-ccad-470f-b49d-2c1f06244ed2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R128' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 51.0
+                    },
+                    "uuid": "83a47b5b-1828-41b4-8b8a-331e07ab768e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R109' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 43.0
+                    },
+                    "uuid": "ea21b5cc-16fc-4588-9f03-8c9036d76122"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R119' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 47.0
+                    },
+                    "uuid": "d6d0f094-515b-4a41-9b0a-88d8ef808c57"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8400 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R129' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 51.0
+                    },
+                    "uuid": "f5c0aa42-94d2-43b1-a84b-12f0f3d7db04"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D1' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 13.4
+                    },
+                    "uuid": "854fc3f1-1383-4088-897c-d62b95e0dc00"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D2' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 81.4,
+                        "y": 13.4
+                    },
+                    "uuid": "431a9d8c-2c00-4558-a2d8-40adcc7418ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D3' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 88.8,
+                        "y": 13.4
+                    },
+                    "uuid": "2bfff503-741b-4ec1-b96a-0dae3a2193b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D4' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 13.4
+                    },
+                    "uuid": "a0d3114c-3c5f-4ace-b5d1-92cf41cbf092"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D5' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 13.4
+                    },
+                    "uuid": "b91e70a9-0c69-4153-8836-1d1a21dcaea4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.8700 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D6' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 13.4
+                    },
+                    "uuid": "a992f8e9-fa6c-4d70-af0c-b1ab442dda0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.9000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'J8 RTN' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 71.0,
+                        "y": 66.0
+                    },
+                    "uuid": "9fc4f411-cc1e-48c8-b9b2-aeb7bd15b7c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "文字の高さが許容範囲外 (ルール 'JLC front and back legend text' 最小高さ 1.0000 mm; 現状 0.9000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'J6 HV +' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 69.0
+                    },
+                    "uuid": "5796e7fa-e1ea-4846-a0eb-94d3fc4b5d4b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1012 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '08' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 39.0
+                    },
+                    "uuid": "317f90de-fecd-44da-b367-18f8ad9d9b38"
+                },
+                {
+                    "description": "TP08の値フィールド ( GND )",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 38.3
+                    },
+                    "uuid": "03796747-b604-4bb9-9251-e77c4bfb190e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '03' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 31.0
+                    },
+                    "uuid": "b2f6ff5d-4b45-4d6b-a59a-950928add738"
+                },
+                {
+                    "description": "TP03の値フィールド ( V5 )",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 30.3
+                    },
+                    "uuid": "d869af25-14b5-49eb-9b26-9d98be193e09"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '08' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 39.0
+                    },
+                    "uuid": "317f90de-fecd-44da-b367-18f8ad9d9b38"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '06' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.0
+                    },
+                    "uuid": "f50901e5-4c0b-4673-9af2-1dcdaa85e6af"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0296 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '06' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.0
+                    },
+                    "uuid": "f50901e5-4c0b-4673-9af2-1dcdaa85e6af"
+                },
+                {
+                    "description": "配線 [/PWM_Y] ( F.Cu 上、長さ: 1.8000 mm )",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.2
+                    },
+                    "uuid": "a725289e-06cc-4edb-a0ba-db696446802b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0296 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '06' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.0
+                    },
+                    "uuid": "f50901e5-4c0b-4673-9af2-1dcdaa85e6af"
+                },
+                {
+                    "description": "配線 [/PWM_Y] ( F.Cu 上、長さ: 3.1113 mm )",
+                    "pos": {
+                        "x": 30.2,
+                        "y": 33.0
+                    },
+                    "uuid": "c3a5c364-036a-43c5-8734-1b32468464bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0836 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '01' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 40.0
+                    },
+                    "uuid": "a24284d8-7dca-4ad8-b6aa-ac6eeb17f938"
+                },
+                {
+                    "description": "配線 [/VBUS] ( F.Cu 上、長さ: 12.6000 mm )",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 29.4
+                    },
+                    "uuid": "9e457f0c-8669-4449-b849-7b4a427e2e13"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0150 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '01' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 32.0,
+                        "y": 40.0
+                    },
+                    "uuid": "a24284d8-7dca-4ad8-b6aa-ac6eeb17f938"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'GND' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 15.6,
+                        "y": 43.6
+                    },
+                    "uuid": "54288a1e-fbca-4144-8c15-461a0c380663"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '02' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 17.0,
+                        "y": 28.0
+                    },
+                    "uuid": "a27e8ec9-f435-424a-abb9-74744fba84e9"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1017 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '05' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 32.0
+                    },
+                    "uuid": "b9ad4915-f918-413f-8267-7f2544e5b2e4"
+                },
+                {
+                    "description": "配線 [/PWM_X] ( F.Cu 上、長さ: 7.0000 mm )",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 27.0
+                    },
+                    "uuid": "49484218-9148-467b-afda-e25a7a7d8f1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '05' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 32.0
+                    },
+                    "uuid": "b9ad4915-f918-413f-8267-7f2544e5b2e4"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1227 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '04' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 29.4,
+                        "y": 30.0
+                    },
+                    "uuid": "3cb3de11-b229-4163-aa33-2bdc8efcbff3"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0571 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '04' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 29.4,
+                        "y": 30.0
+                    },
+                    "uuid": "3cb3de11-b229-4163-aa33-2bdc8efcbff3"
+                },
+                {
+                    "description": "配線 [/PWM_Y] ( F.Cu 上、長さ: 1.2000 mm )",
+                    "pos": {
+                        "x": 27.6,
+                        "y": 29.6
+                    },
+                    "uuid": "4681c25e-336c-4c48-8217-04421d2e7926"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0288 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '04' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 29.4,
+                        "y": 30.0
+                    },
+                    "uuid": "3cb3de11-b229-4163-aa33-2bdc8efcbff3"
+                },
+                {
+                    "description": "配線 [/PWM_Y] ( F.Cu 上、長さ: 1.9799 mm )",
+                    "pos": {
+                        "x": 28.8,
+                        "y": 29.6
+                    },
+                    "uuid": "9b497d0e-3ce5-47d6-8258-27059efb225d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '09' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 26.0
+                    },
+                    "uuid": "65c88f05-308f-4978-9b2d-f08a2d2cf350"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0196 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '03' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 31.0
+                    },
+                    "uuid": "b2f6ff5d-4b45-4d6b-a59a-950928add738"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '03' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 31.0
+                    },
+                    "uuid": "b2f6ff5d-4b45-4d6b-a59a-950928add738"
+                },
+                {
+                    "description": "配線 [/V5] ( F.Cu 上、長さ: 4.3000 mm )",
+                    "pos": {
+                        "x": 38.6,
+                        "y": 29.6
+                    },
+                    "uuid": "cbf9cd6e-954d-45f7-9ad5-b2a88ed539de"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'MON+' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 39.4,
+                        "y": 35.8
+                    },
+                    "uuid": "427b1ff4-15d0-4412-81b2-ff0bce2f74a3"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0359 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'MON+' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 39.4,
+                        "y": 35.8
+                    },
+                    "uuid": "427b1ff4-15d0-4412-81b2-ff0bce2f74a3"
+                },
+                {
+                    "description": "配線 [/Y] ( F.Cu 上、長さ: 2.1213 mm )",
+                    "pos": {
+                        "x": 36.4,
+                        "y": 35.8
+                    },
+                    "uuid": "59872394-b1e1-4032-b62b-d165fdd66e59"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト '11' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 59.0
+                    },
+                    "uuid": "08e16aea-34c2-4ea2-8b0a-7710b77c1174"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'MON   1/1000' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 21.6,
+                        "y": 60.4
+                    },
+                    "uuid": "fee316f8-030c-4f46-a2cc-823a305cce52"
+                },
+                {
+                    "description": "ゾーン [/LV_GND] F.Cu 上, 優先度 0",
+                    "pos": {
+                        "x": 12.6,
+                        "y": 4.6
+                    },
+                    "uuid": "0e7357a8-a75a-4c9c-89df-93457f62b436"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'MON   1/1000' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 21.6,
+                        "y": 60.4
+                    },
+                    "uuid": "fee316f8-030c-4f46-a2cc-823a305cce52"
+                },
+                {
+                    "description": "配線 [/SET] ( F.Cu 上、長さ: 3.1113 mm )",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 58.8
+                    },
+                    "uuid": "b502e3db-a368-4f8d-b451-d52d6ed6bd18"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1426 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'MON   1/1000' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 21.6,
+                        "y": 60.4
+                    },
+                    "uuid": "fee316f8-030c-4f46-a2cc-823a305cce52"
+                },
+                {
+                    "description": "配線 [/SET] ( F.Cu 上、長さ: 4.8000 mm )",
+                    "pos": {
+                        "x": 25.2,
+                        "y": 61.0
+                    },
+                    "uuid": "e0a4856f-3002-4a94-9c53-633efdac831d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0256 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'DANGER  +1500 V' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 93.0,
+                        "y": 58.0
+                    },
+                    "uuid": "e6a2de3a-eb95-4e40-a878-ee6dbbc0c7e1"
+                },
+                {
+                    "description": "配線 [/HV] ( F.Cu 上、長さ: 2.8284 mm )",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 58.0
+                    },
+                    "uuid": "bc15a12c-0eda-4e13-9734-c4a84bf34521"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'DANGER  +1500 V' ( F.Silkscreen 上)",
+                    "pos": {
+                        "x": 93.0,
+                        "y": 58.0
+                    },
+                    "uuid": "e6a2de3a-eb95-4e40-a878-ee6dbbc0c7e1"
+                },
+                {
+                    "description": "配線 [/HV] ( F.Cu 上、長さ: 13.0000 mm )",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 58.0
+                    },
+                    "uuid": "c171dc22-36fb-44aa-8f58-143192acdc51"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 14.4
+                    },
+                    "uuid": "86483538-3f91-4da9-b106-8b0d76f5ef03"
+                },
+                {
+                    "description": "矩形 of D4 、B.Courtyard 上",
+                    "pos": {
+                        "x": 99.55,
+                        "y": 16.5
+                    },
+                    "uuid": "04ddfdc5-7658-409f-9612-6ba0198ba2f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 92.4,
+                        "y": 14.4
+                    },
+                    "uuid": "9cdfdeba-e796-49f6-b938-980e78bb7751"
+                },
+                {
+                    "description": "矩形 of D3 、B.Courtyard 上",
+                    "pos": {
+                        "x": 92.15,
+                        "y": 16.5
+                    },
+                    "uuid": "33202cb9-e07e-43f0-8ac2-9f5f7d6eaf17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1452 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C4' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 19.0
+                    },
+                    "uuid": "27f4e6f1-0c28-4fdb-9c24-73f9d67a1235"
+                },
+                {
+                    "description": "矩形 of C4 、B.Courtyard 上",
+                    "pos": {
+                        "x": 92.65,
+                        "y": 19.7
+                    },
+                    "uuid": "c2e8cac4-f86f-4ed2-8696-2c9c68691655"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 14.4
+                    },
+                    "uuid": "d0414c9b-e545-4b0f-a1c0-878151b02770"
+                },
+                {
+                    "description": "矩形 of D5 、B.Courtyard 上",
+                    "pos": {
+                        "x": 106.95,
+                        "y": 16.5
+                    },
+                    "uuid": "5f92d3ad-22cd-4570-bb3a-71a9973019d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1024 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C5' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 12.0
+                    },
+                    "uuid": "6a373475-89f5-41d4-95e6-e8b8a99a5452"
+                },
+                {
+                    "description": "矩形 of C5 、B.Courtyard 上",
+                    "pos": {
+                        "x": 100.05,
+                        "y": 5.7
+                    },
+                    "uuid": "40ca7fe6-ada1-4539-ac65-25a585df2b4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 114.6,
+                        "y": 14.4
+                    },
+                    "uuid": "13d12b09-8a06-4ee6-b38b-ad28d9a9e2ee"
+                },
+                {
+                    "description": "矩形 of D6 、B.Courtyard 上",
+                    "pos": {
+                        "x": 114.35,
+                        "y": 16.5
+                    },
+                    "uuid": "7bb36bed-5342-4733-9e92-4b0b8d1c7cfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1452 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C6' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 19.0
+                    },
+                    "uuid": "4107f7b8-b7e6-4a7e-b77f-95b6bb0ccd84"
+                },
+                {
+                    "description": "矩形 of C6 、B.Courtyard 上",
+                    "pos": {
+                        "x": 107.45,
+                        "y": 19.7
+                    },
+                    "uuid": "57dae926-feae-4c68-bb74-d221735e0bc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1452 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C2' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 81.4,
+                        "y": 19.0
+                    },
+                    "uuid": "1ed2a403-2767-4c55-af95-bd1f5459d188"
+                },
+                {
+                    "description": "矩形 of C2 、B.Courtyard 上",
+                    "pos": {
+                        "x": 77.85,
+                        "y": 19.7
+                    },
+                    "uuid": "c9f5f308-79fa-411a-baea-c259f8093a71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.6,
+                        "y": 14.4
+                    },
+                    "uuid": "02742281-e818-4104-9d8d-d173b1b22f4c"
+                },
+                {
+                    "description": "矩形 of D1 、B.Courtyard 上",
+                    "pos": {
+                        "x": 77.35,
+                        "y": 16.5
+                    },
+                    "uuid": "9cfeac47-baa6-41f2-8b25-bab28741e021"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 14.4
+                    },
+                    "uuid": "b48f4533-3b19-4982-9ac6-225f25a7f4ce"
+                },
+                {
+                    "description": "矩形 of D2 、B.Courtyard 上",
+                    "pos": {
+                        "x": 84.75,
+                        "y": 16.5
+                    },
+                    "uuid": "467f511c-c2d2-4902-909d-9e7d6c6ad827"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1024 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C1' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 12.0
+                    },
+                    "uuid": "fd75cd26-12f1-46d3-9c6e-df593141396f"
+                },
+                {
+                    "description": "矩形 of C1 、B.Courtyard 上",
+                    "pos": {
+                        "x": 70.45,
+                        "y": 5.7
+                    },
+                    "uuid": "6ef9e48a-9147-49a5-a18f-6c315fbf3486"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1024 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C3' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 88.8,
+                        "y": 12.0
+                    },
+                    "uuid": "87df30c2-80d6-4a24-a309-603605e3a843"
+                },
+                {
+                    "description": "矩形 of C3 、B.Courtyard 上",
+                    "pos": {
+                        "x": 85.25,
+                        "y": 5.7
+                    },
+                    "uuid": "a1da6ad9-9c0b-486c-9241-d7ef57e57759"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0233 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R110' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 47.0
+                    },
+                    "uuid": "566f0330-aea8-401d-9625-2dafbb0b91ff"
+                },
+                {
+                    "description": "R100の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 46.3
+                    },
+                    "uuid": "a21ced9a-62d0-49e7-8301-c442fb4b943f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0537 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R120' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 51.0
+                    },
+                    "uuid": "10ae0f28-facd-4494-b6fa-42d37ee0b013"
+                },
+                {
+                    "description": "R110の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 73.0,
+                        "y": 50.3
+                    },
+                    "uuid": "23ac70aa-75b6-4aaa-8f54-d15f6cd18213"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R111' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 47.0
+                    },
+                    "uuid": "b90d9128-e2b2-41b0-87c6-5f7cfcf7a578"
+                },
+                {
+                    "description": "R101の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 46.3
+                    },
+                    "uuid": "418f2469-9f8b-4021-a7ec-23422fb9fc2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R121' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 51.0
+                    },
+                    "uuid": "10a87c96-f5f5-4967-bf2d-22cd66b55ff9"
+                },
+                {
+                    "description": "R111の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 50.3
+                    },
+                    "uuid": "71294a4c-1dc2-494f-93e4-49a240e6ef1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0233 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R112' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 47.0
+                    },
+                    "uuid": "598d353c-e257-4423-be02-d559885ae39d"
+                },
+                {
+                    "description": "R102の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 46.3
+                    },
+                    "uuid": "97002f35-eb03-4d82-b394-5a647aa98775"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0537 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R122' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 51.0
+                    },
+                    "uuid": "06f24ec4-a2a0-463f-9fe8-1039a6b6c3fa"
+                },
+                {
+                    "description": "R112の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 82.4,
+                        "y": 50.3
+                    },
+                    "uuid": "b638b0f7-caa5-4124-8a30-080324017dfd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R113' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 47.0
+                    },
+                    "uuid": "fffefa88-2295-48f3-a1bf-162ed109a206"
+                },
+                {
+                    "description": "R103の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 46.3
+                    },
+                    "uuid": "3cfe2948-a2f4-4a67-be56-4bb2e7ab09f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R123' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 51.0
+                    },
+                    "uuid": "96f85956-9a8b-4d2f-839d-b2b8c8add79e"
+                },
+                {
+                    "description": "R113の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 87.1,
+                        "y": 50.3
+                    },
+                    "uuid": "186599b8-088a-4fcb-bb6f-7e440b1512d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R114' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 47.0
+                    },
+                    "uuid": "e2c5d003-edb0-43da-9318-f0e11c40da26"
+                },
+                {
+                    "description": "R104の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 46.3
+                    },
+                    "uuid": "9e917161-1f17-431d-97e4-2b289a662995"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R124' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 51.0
+                    },
+                    "uuid": "e4a37cf5-5e2b-40eb-ad72-edb8f088cfb3"
+                },
+                {
+                    "description": "R114の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 91.8,
+                        "y": 50.3
+                    },
+                    "uuid": "7a0cfdfd-46f2-48d9-bb48-4b6afef9786e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R115' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 47.0
+                    },
+                    "uuid": "57636aff-28af-4cce-aed4-aafb66d4c32c"
+                },
+                {
+                    "description": "R105の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 46.3
+                    },
+                    "uuid": "dc91d96a-f5ce-4b90-8177-ca196c45501f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0537 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R125' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 51.0
+                    },
+                    "uuid": "2731e5fb-3df2-4100-8137-6d1e7e1ee2e8"
+                },
+                {
+                    "description": "R115の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 50.3
+                    },
+                    "uuid": "2ee56afd-8ab7-48a2-949c-dfe933c40b27"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0233 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R116' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 47.0
+                    },
+                    "uuid": "f1c33ae7-526e-4f96-8187-276f643492b2"
+                },
+                {
+                    "description": "R106の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 46.3
+                    },
+                    "uuid": "c5d781e3-c22a-4226-9849-46f8403a2b17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0537 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R126' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 51.0
+                    },
+                    "uuid": "ca75fe04-7a5e-4995-a35c-1997c0f30d25"
+                },
+                {
+                    "description": "R116の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 101.2,
+                        "y": 50.3
+                    },
+                    "uuid": "a1143dbb-fc83-4455-b582-65da23d5527a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R117' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 47.0
+                    },
+                    "uuid": "baf6f525-80a4-40a0-9fce-5c20a6757b73"
+                },
+                {
+                    "description": "R107の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 46.3
+                    },
+                    "uuid": "101f7f0c-37a7-4881-a5d3-566bc1d21a9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R127' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 51.0
+                    },
+                    "uuid": "9ea3820e-1c9f-431b-9c0a-c4bf4b8dd8de"
+                },
+                {
+                    "description": "R117の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 105.9,
+                        "y": 50.3
+                    },
+                    "uuid": "a707633a-59d3-4a1c-9975-e98a55b41306"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R118' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 47.0
+                    },
+                    "uuid": "839a1dd6-ccad-470f-b49d-2c1f06244ed2"
+                },
+                {
+                    "description": "R108の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 46.3
+                    },
+                    "uuid": "b25c7e52-da93-486a-b188-c73e3c4fbdb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0728 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R128' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 51.0
+                    },
+                    "uuid": "83a47b5b-1828-41b4-8b8a-331e07ab768e"
+                },
+                {
+                    "description": "R118の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 110.6,
+                        "y": 50.3
+                    },
+                    "uuid": "8d018874-9656-4b75-a524-9231e16667e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0233 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R119' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 47.0
+                    },
+                    "uuid": "d6d0f094-515b-4a41-9b0a-88d8ef808c57"
+                },
+                {
+                    "description": "R109の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 46.3
+                    },
+                    "uuid": "17014d3f-be3d-4a8d-98c2-4e6d6d3e7c1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0537 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'R129' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 51.0
+                    },
+                    "uuid": "f5c0aa42-94d2-43b1-a84b-12f0f3d7db04"
+                },
+                {
+                    "description": "R119の値フィールド ( 10M )",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 50.3
+                    },
+                    "uuid": "3b0fc650-441a-4f2f-bed0-07ed441c7364"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0845 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D4' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 13.4
+                    },
+                    "uuid": "a0d3114c-3c5f-4ace-b5d1-92cf41cbf092"
+                },
+                {
+                    "description": "D4の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 96.2,
+                        "y": 14.2
+                    },
+                    "uuid": "996bbe76-588f-4998-86c0-efed061e8951"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1123 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D6' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 13.4
+                    },
+                    "uuid": "a992f8e9-fa6c-4d70-af0c-b1ab442dda0b"
+                },
+                {
+                    "description": "D6の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 14.2
+                    },
+                    "uuid": "65744202-d624-4151-a439-048ed832f253"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0845 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D5' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 13.4
+                    },
+                    "uuid": "b91e70a9-0c69-4153-8836-1d1a21dcaea4"
+                },
+                {
+                    "description": "D5の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 14.2
+                    },
+                    "uuid": "51c4493e-e6ae-47a8-a972-48f2d0a5b44b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1298 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C5' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 12.0
+                    },
+                    "uuid": "6a373475-89f5-41d4-95e6-e8b8a99a5452"
+                },
+                {
+                    "description": "矩形 of C5 、B.Fab 上",
+                    "pos": {
+                        "x": 100.15,
+                        "y": 5.8
+                    },
+                    "uuid": "a74187ac-b992-4106-838f-24d108c04d1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1123 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D1' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 13.4
+                    },
+                    "uuid": "854fc3f1-1383-4088-897c-d62b95e0dc00"
+                },
+                {
+                    "description": "D1の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 14.2
+                    },
+                    "uuid": "fc862e67-2d5f-40b7-b504-0bd1411f9b38"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0574 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D3' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 88.8,
+                        "y": 13.4
+                    },
+                    "uuid": "2bfff503-741b-4ec1-b96a-0dae3a2193b3"
+                },
+                {
+                    "description": "D3の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 88.8,
+                        "y": 14.2
+                    },
+                    "uuid": "394ef69d-4e35-44ce-a3c3-2be46afb4b8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1123 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'D2' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 81.4,
+                        "y": 13.4
+                    },
+                    "uuid": "431a9d8c-2c00-4558-a2d8-40adcc7418ae"
+                },
+                {
+                    "description": "D2の値フィールド ( US1M 1kV )",
+                    "pos": {
+                        "x": 81.4,
+                        "y": 14.2
+                    },
+                    "uuid": "d9b6279c-188a-48bf-b2a7-4fd89f2df208"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1298 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C1' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 74.0,
+                        "y": 12.0
+                    },
+                    "uuid": "fd75cd26-12f1-46d3-9c6e-df593141396f"
+                },
+                {
+                    "description": "矩形 of C1 、B.Fab 上",
+                    "pos": {
+                        "x": 70.55,
+                        "y": 5.8
+                    },
+                    "uuid": "b0726563-8c00-4513-b58d-3cd3da153251"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.1298 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'C3' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 88.8,
+                        "y": 12.0
+                    },
+                    "uuid": "87df30c2-80d6-4a24-a309-603605e3a843"
+                },
+                {
+                    "description": "矩形 of C3 、B.Fab 上",
+                    "pos": {
+                        "x": 85.35,
+                        "y": 5.8
+                    },
+                    "uuid": "d8ca708e-8c68-4e48-bda6-aff9bcdaf913"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'HV01  I.19   HOLD' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 59.0
+                    },
+                    "uuid": "dbf4a90e-0828-4dc7-91c1-5db93c32eaac"
+                },
+                {
+                    "description": "配線 [/CLR_N] ( B.Cu 上、長さ: 14.0000 mm )",
+                    "pos": {
+                        "x": 48.9,
+                        "y": 59.0
+                    },
+                    "uuid": "5580aaf9-1e99-4dca-8d74-ea8c7afa3742"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "基板上のテキスト 'HV01  I.19   HOLD' ( B.Silkscreen 上)",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 59.0
+                    },
+                    "uuid": "dbf4a90e-0828-4dc7-91c1-5db93c32eaac"
+                },
+                {
+                    "description": "配線 [/CLR_N] ( B.Cu 上、長さ: 8.3104 mm )",
+                    "pos": {
+                        "x": 42.9,
+                        "y": 53.25
+                    },
+                    "uuid": "7f6e3c2e-ced9-4f2f-b820-a8e4090d7103"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 14.4
+                    },
+                    "uuid": "86483538-3f91-4da9-b106-8b0d76f5ef03"
+                },
+                {
+                    "description": "配線 [/D] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 99.9,
+                        "y": 15.5
+                    },
+                    "uuid": "6ded0eaf-9a9a-4e06-bf0b-02d534ad5aa9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 14.4
+                    },
+                    "uuid": "86483538-3f91-4da9-b106-8b0d76f5ef03"
+                },
+                {
+                    "description": "配線 [/D] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 99.9,
+                        "y": 15.5
+                    },
+                    "uuid": "a8cc955e-2063-416e-87fb-92a9055aef2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 99.8,
+                        "y": 14.4
+                    },
+                    "uuid": "86483538-3f91-4da9-b106-8b0d76f5ef03"
+                },
+                {
+                    "description": "配線 [/D] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 98.2,
+                        "y": 15.5
+                    },
+                    "uuid": "bfc195b6-421c-47cc-a53a-1cf0a791ad51"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 92.4,
+                        "y": 14.4
+                    },
+                    "uuid": "9cdfdeba-e796-49f6-b938-980e78bb7751"
+                },
+                {
+                    "description": "配線 [/C] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 90.8,
+                        "y": 15.5
+                    },
+                    "uuid": "f367556f-a5ca-452f-afdf-95ed0523ff4c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 92.4,
+                        "y": 14.4
+                    },
+                    "uuid": "9cdfdeba-e796-49f6-b938-980e78bb7751"
+                },
+                {
+                    "description": "配線 [/C] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 15.5
+                    },
+                    "uuid": "40fe579a-c600-4427-9c2a-b3df5503c7e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 92.4,
+                        "y": 14.4
+                    },
+                    "uuid": "9cdfdeba-e796-49f6-b938-980e78bb7751"
+                },
+                {
+                    "description": "配線 [/C] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 92.5,
+                        "y": 15.5
+                    },
+                    "uuid": "f86eec6e-4abb-4bbf-8502-482ddb351b34"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 14.4
+                    },
+                    "uuid": "d0414c9b-e545-4b0f-a1c0-878151b02770"
+                },
+                {
+                    "description": "配線 [/E] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 15.5
+                    },
+                    "uuid": "32a6d467-0d2b-45db-b33f-070aac1d4bfe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 14.4
+                    },
+                    "uuid": "d0414c9b-e545-4b0f-a1c0-878151b02770"
+                },
+                {
+                    "description": "配線 [/E] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 105.6,
+                        "y": 15.5
+                    },
+                    "uuid": "72397bcc-6bb3-4609-b9e1-3934812ade88"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 14.4
+                    },
+                    "uuid": "d0414c9b-e545-4b0f-a1c0-878151b02770"
+                },
+                {
+                    "description": "配線 [/E] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 107.3,
+                        "y": 15.5
+                    },
+                    "uuid": "bc130242-f2ec-4a34-95f7-0f9d0b9ef254"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 114.6,
+                        "y": 14.4
+                    },
+                    "uuid": "13d12b09-8a06-4ee6-b38b-ad28d9a9e2ee"
+                },
+                {
+                    "description": "配線 [/RAW] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 15.5
+                    },
+                    "uuid": "11605997-4d10-4faa-9ca2-30ce49f08e4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 114.6,
+                        "y": 14.4
+                    },
+                    "uuid": "13d12b09-8a06-4ee6-b38b-ad28d9a9e2ee"
+                },
+                {
+                    "description": "配線 [/RAW] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 114.7,
+                        "y": 15.5
+                    },
+                    "uuid": "6b6c3483-983b-45b1-96b9-c59a73874141"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.6,
+                        "y": 14.4
+                    },
+                    "uuid": "02742281-e818-4104-9d8d-d173b1b22f4c"
+                },
+                {
+                    "description": "配線 [/A] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 15.5
+                    },
+                    "uuid": "b5c0641a-510a-4d5f-9027-276ff42c1814"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.6,
+                        "y": 14.4
+                    },
+                    "uuid": "02742281-e818-4104-9d8d-d173b1b22f4c"
+                },
+                {
+                    "description": "配線 [/A] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 15.5
+                    },
+                    "uuid": "613c230c-67dc-4c8f-a3ba-3216f4e9a91a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 77.6,
+                        "y": 14.4
+                    },
+                    "uuid": "02742281-e818-4104-9d8d-d173b1b22f4c"
+                },
+                {
+                    "description": "配線 [/A] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 77.7,
+                        "y": 15.5
+                    },
+                    "uuid": "afda1cd5-a501-4bc4-9388-b2df69e910af"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 14.4
+                    },
+                    "uuid": "b48f4533-3b19-4982-9ac6-225f25a7f4ce"
+                },
+                {
+                    "description": "配線 [/B] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 15.5
+                    },
+                    "uuid": "141d28f5-c37a-4a83-b8f8-1130027ef98e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 14.4
+                    },
+                    "uuid": "b48f4533-3b19-4982-9ac6-225f25a7f4ce"
+                },
+                {
+                    "description": "配線 [/B] ( B.Cu 上、長さ: 7.0045 mm )",
+                    "pos": {
+                        "x": 85.1,
+                        "y": 15.5
+                    },
+                    "uuid": "944db6e5-3f67-4189-85c7-ad84c14f2fca"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "シルクスクリーンのクリアランス (ルール 'JLC legend to mask review' クリアランス 0.1500 mm; 現状 0.0000 mm)",
+            "items": [
+                {
+                    "description": "セグメント (B.Silkscreen 上)",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 14.4
+                    },
+                    "uuid": "b48f4533-3b19-4982-9ac6-225f25a7f4ce"
+                },
+                {
+                    "description": "配線 [/B] ( B.Cu 上、長さ: 1.7000 mm )",
+                    "pos": {
+                        "x": 83.4,
+                        "y": 15.5
+                    },
+                    "uuid": "df6e25f1-1b8f-4174-ae53-d120290c45e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

@@ -1,5 +1,7 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
+[I.19 基板とJLCDFMの教訓](rev-i/i19/DRC.md) ｜ [KiCadプロジェクト](rev-i/i19/HV01-I19.kicad_pro)　DRCエラー0、警告146。製造・通電保留。
+
 [JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)　高圧部は本機の絶縁要件を優先する。
 
 **現行案はRev I。製造・通電は保留。** USB-C 5 V入力、HV出力は本人取付けのLEMO 1個、1/1000モニターは基板パッド。旧版では給電方式と端子が異なる。
