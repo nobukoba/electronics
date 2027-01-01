@@ -1,10 +1,10 @@
 # SG32 Rev A　設計中・発注不可
 
-[最新の電源修正・BGA解析・台数別コスト](study/)　[JLCPCB自動見積とDFM結果](jlcpcba/quote-02.md)　欠品・配置警告あり。発注保留。旧予算は比較用。
+[最新の電源修正・BGA解析・台数別コスト](study/)　[第4版の自動見積とDFM結果](jlcpcba/quote-04.md)　J1調達・DFM確認待ち。発注保留。旧予算は比較用。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 
-[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第2版](jlcpcba/SG32-RevA-QUOTE-02.zip)
+[基板直付けDCジャックの背面図](case/rear.svg) ｜ [見積もり第4版](jlcpcba/SG32-RevA-QUOTE-04.zip)
 
 AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可は32 bit。目標は第1パルスの下降から第2パルスの上昇までのLow幅1 nsまたは2 ns。PCは事前設定のみ。[UART受信とマスク更新の論理試験済み](../spartan7/fit.md)。
 
@@ -17,7 +17,7 @@ AMANEQ HR-TDCメザニン試験用。32対は共通パターン、出力許可�
 |[design](design/README.md)|設計判断、生成スクリプト、検証条件|
 |[schematics](schematics/sg32.kicad_sch)|[回路図PDF](schematics/sg32.pdf)、[論理端子表](schematics/connections.csv)、[ERC](schematics/erc.txt)|
 |[pcb](pcb/sg32.kicad_pcb)|[表層銅箔・シルクPDF](pcb/top.pdf)、外形、配置、[電源配線図](pcb/power.pdf)、[DC概算](pcb/drop.csv)、[DRC](pcb/drc.txt)|
-|[assembly](assembly/BOM-A-DRAFT.csv)|暫定BOMと[CPL](assembly/CPL-A-DRAFT.csv)|
+|[assembly](assembly/BOM-A-DRAFT.csv)|暫定BOMと[JLC用CPL](assembly/CPL-JLC-DRAFT.csv)|
 |[jlcpcba](jlcpcba/README.md)|部品手配、実装、製造可否の確認リスト|
 |[case](case/README.md)|従来のMG57を参考にした新規筐体の寸法検討|
 |[spice](spice/README.md)|受端波形の検証条件|

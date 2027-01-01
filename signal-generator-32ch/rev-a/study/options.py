@@ -14,7 +14,7 @@ def balls(model):
 b=balls(6)
 assert len(b)==196 and b==balls(15)=={x['pad']:x['function'] for x in read(a/'design/balls.csv')}
 parts=read(a/'assembly/BOM-A-DRAFT.csv')
-codes={'R19':'C1730253','R20':'C190610','R22':'C1704732','R23':'C190610','R25':'C4022530','R26':'C190610'}
+codes={'R19':'C861536','R20':'C190610','R22':'C723637','R23':'C190610','R25':'C705766','R26':'C190610'}
 for model in [15,6]:
     groups={}
     for item in parts:

@@ -1,6 +1,6 @@
 # signal-generator-32ch | AMANEQ HR-TDCメザニン32 ch試験器 構成案 Rev A
 
-[最新の電源修正・BGA解析・台数別コスト](rev-a/study/)　[JLCPCB自動見積とDFM結果](rev-a/jlcpcba/quote-02.md)　欠品・配置警告あり。発注保留。旧予算は比較用。
+[最新の電源修正・BGA解析・台数別コスト](rev-a/study/)　[第4版の自動見積とDFM結果](rev-a/jlcpcba/quote-04.md)　J1調達・DFM確認待ち。発注保留。旧予算は比較用。
 
 [32ch同時駆動の回路解析・J1の3D FDTD・全波形判定](rev-a/si32/README.md)　重負荷では1 nsが全ch未達。実測は2 nsから。
 

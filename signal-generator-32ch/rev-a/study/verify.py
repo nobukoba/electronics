@@ -3,7 +3,12 @@ import csv,zipfile,re,hashlib
 root=Path(__file__).resolve().parent
 def table(name):
     return list(csv.DictReader((root/name).open()))
+# Verify the study geometry against the original version, then check current artifacts.
 for l in (root.parent/'jlcpcba/SG32-RevA-QUOTE-02.sha256').read_text().splitlines():
+    h,f=l.split()
+    if f=='pcb/geometry.json' or f.endswith('.zip'):
+        assert hashlib.sha256((root.parent/f).read_bytes()).hexdigest()==h
+for l in (root.parent/'jlcpcba/SG32-RevA-QUOTE-04.sha256').read_text().splitlines():
     h,f=l.split()
     assert hashlib.sha256((root.parent/f).read_bytes()).hexdigest()==h
 assert len(table('sweep.csv'))==22 and all(int(r['pass'])==32 for r in table('sweep.csv') if r['gap_ns']=='2')

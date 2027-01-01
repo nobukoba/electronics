@@ -38,7 +38,7 @@ verify('R31',{1:'TCK_SRC',2:'TCK'})
 refs=[f.GetReference() for f in b.GetFootprints() if not f.GetReference().startswith(('H','TP'))]
 bom=list(csv.DictReader(open('assembly/BOM-A-DRAFT.csv')))
 indexed={ref:r for r in bom for ref in r['Designator'].split(',')}
-for ref,part in zip('R19 R20 R22 R23 R25 R26'.split(),'C1730253 C190610 C1704732 C190610 C4022530 C190610'.split()):
+for ref,part in zip('R19 R20 R22 R23 R25 R26'.split(),'C861536 C190610 C723637 C190610 C705766 C190610'.split()):
     assert indexed[ref]['LCSC Part #']==part
     assert indexed[ref]['Comment']==b.FindFootprintByReference(ref).GetValue()+' 0.1%'
 assert sorted(refs)==sorted(r for row in bom for r in row['Designator'].split(','))==sorted(t['Designator'] for t in csv.DictReader(open('assembly/CPL-A-DRAFT.csv')))
@@ -48,3 +48,23 @@ print('No physical polarity, timing, stock or signal integrity verification.')
 
 from fpga_check import check_fpga
 check_fpga(b,pcb,k)
+
+origin=b.GetDesignSettings().GetAuxOrigin()
+assert (origin.x,origin.y)==(100000000,132000000)
+for row in csv.DictReader(open('assembly/CPL-A-DRAFT.csv')):
+    f=b.FindFootprintByReference(row['Designator'])
+    v=f.GetPosition()-origin
+    assert abs(v.x/1e6-float(row['Mid X']))<.00001 and abs(-v.y/1e6-float(row['Mid Y']))<.00001,row
+    assert row['Layer']=='Top' and f.GetLayer()==k.F_Cu and (f.GetOrientationDegrees()-float(row['Rotation']))%360==0,row
+print('CPL coordinates and KiCad rotations OK')
+
+conn=b.GetConnectivity()
+from collections import Counter
+counts=Counter()
+for v in b.GetTracks():
+    if not isinstance(v,k.PCB_VIA): continue
+    layers=[l for l in [k.F_Cu,k.In1_Cu,k.In2_Cu,k.In3_Cu,k.In4_Cu,k.B_Cu] if conn.IsConnectedOnLayer(v,l)]
+    counts[len(layers)]+=1
+    if len(layers)<2:print('VIA REVIEW',v.GetNetname(),v.GetPosition(),layers)
+print('Connected layers per via',counts)
+assert counts and min(counts)>=2

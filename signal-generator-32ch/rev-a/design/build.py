@@ -37,7 +37,7 @@ assert len(set(kel[4:]))==64
 add('U1','XC7S15-2FTGB196C','Package_BGA:Xilinx_FTGB196',45,33,u,'C1521909',names=balls)
 add('J1','8831E-068-170L-F','SG32:KEL_8831E_068',45,65.5,kel)
 add('J2','USB4105-GF-A','SG32:USB4105_SG32',29.5,3.675,{**{side+str(i):n for side in 'AB' for i,n in zip([1,4,5,6,7,8,9,12],['GND','VBUS','CC'+side,'USB_P','USB_N','-','VBUS','GND'])},'SH':'GND'},'C3020560',180)
-add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'EXT5 GND -','C9900001188',0,'CENTER SLEEVE SHUNT')
+add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'EXT5 GND -','C3096093',0,'CENTER SLEEVE SHUNT')
 # FT2232HL. ADBUS0..3 are TCK/TDI/TDO/TMS, UART B is independent.
 ft_names=('GND OSCI OSCO VPHY GND REF DM DP VPLL AGND GND VCORE TEST RESET_B GND ADBUS0 '
           'ADBUS1 ADBUS2 ADBUS3 VCCIO ADBUS4 ADBUS5 ADBUS6 ADBUS7 GND ACBUS0 ACBUS1 ACBUS2 ACBUS3 ACBUS4 VCCIO ACBUS5 '
@@ -48,8 +48,8 @@ ft_map=dict(GND='GND',AGND='GND',TEST='GND',OSCI='XI',OSCO='XO',VPHY='VPHY',VPLL
             ADBUS2='FT_TDO',ADBUS3='FT_TMS',BDBUS0='FT_TX',BDBUS1='FT_RX',PWREN_B='PWREN_B',EEDATA='EE_DI',EECLK='EE_CLK',EECS='EE_CS')
 add('U2','FT2232HL-REEL','Package_QFP:LQFP-64_10x10mm_P0.5mm',29,19.9,[ft_map.get(t,'-') for t in ft_names.split()],'C27882',-90,ft_names)
 add('D1','USBLC6-2SC6','Package_TO_SOT_SMD:SOT-23-6',29.5,10.65,'USB_N GND USB_P USB_P VBUS USB_N','C7519',-90)
-add('U3','MX25V8035FM1I','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',56,18,'FCS_B D01 D02 GND D00 CCLK D03 2V5','C152592',0,'CS_B SO WP_B GND SI CLK HOLD_B VCC')
-add('Y1','SIT8209AI-22-25S-125.000000T','Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm',62,32,'2V5 GND OSC 2V5','C1223464',180,'OE GND OUT VDD')
+add('U3','MX25V8035FM1ITR','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',56,18,'FCS_B D01 D02 GND D00 CCLK D03 2V5','C2803050',0,'CS_B SO WP_B GND SI CLK HOLD_B VCC')
+add('Y1','1532H-125.000J33DTSTL','Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm',62,32,'2V5 GND OSC 2V5','C7503571',180,'OE GND OUT VDD')
 codes={'12k':'C22790','2k2':'C4190','18p':'C1647','22k1':'C1730883','47k5':'C2845143','6k65':'C3016441','31k6':'C325743','1k':'C21190','4k7':'C23162','33':'C23140','330':'C23138','22u':'C307529','5k1':'C23186','4u7':'C19666','1u':'C15849','10u':'C19702','20k':'C4184','10k':'C25804','100n':'C14663'}
 cnt=Counter()
 def rc(t,v,x,y,n,m='GND',a=0):
@@ -102,7 +102,7 @@ for x,y,n in [(38,16,'VPHY'),(38,18,'VPLL'),(38,20,'FT1V8'),(35.6,46,'USB3V3'),(
     C('100n',x,y,n)
 C('1u',40,5,'VPHY');C('1u',44,5,'VPLL')
 # UG483 Table 2-1, combined rails. Population pending regulator review.
-codes.update({'100u':'C12077','47u':'C397312','470n':'C86019'})
+codes.update({'100u':'C49066','47u':'C5189825','470n':'C86019'})
 for i in [*range(14,34),38,39]:
     r='C'+str(i)
     _,f,x,y,ns,_,a,l=P[r]
@@ -137,7 +137,7 @@ moved.update({'TP'+str(i+1):(70+2.54*i,10) for i in range(6)})
 for ref,(x,y) in moved.items():
     P[ref]=(*P[ref][:2],x,y,*P[ref][4:])
 # BOM-only change. Nominal values, netlist, Gerber and placement are unchanged.
-precision={'R19':'C1730253','R20':'C190610','R22':'C1704732','R23':'C190610','R25':'C4022530','R26':'C190610'}
+precision={'R19':'C861536','R20':'C190610','R22':'C723637','R23':'C190610','R25':'C705766','R26':'C190610'}
 groups={}
 for r,(v,f,x,y,ns,c,a,l) in P.items():
     if r in precision:v+=' 0.1%';c=precision[r]
@@ -180,6 +180,7 @@ for dr in ['pcb','schematics']:
     Path(dr+'/fp-lib-table').write_text('(fp_lib_table\n (version 7)\n'+''.join('(lib (name "'+cat+'") (type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/'+cat+'.pretty")(options "")(descr ""))' for cat in sorted({part[1].split(':')[0] for part in P.values()}-{'SG32'}))+'(lib (name "SG32")(type "KiCad")(uri "${KIPRJMOD}/../pcb/SG32.pretty")(options "")(descr "SG32 local")))')
 board=k.BOARD();board.SetCopperLayerCount(6)
 def pt(x,y):return k.VECTOR2I(k.FromMM(x+100),k.FromMM(y+60))
+board.GetDesignSettings().SetAuxOrigin(pt(0,72))
 def segment(x,y,X,Y):
     s=k.PCB_SHAPE(board);s.SetShape(k.SHAPE_T_SEGMENT);s.SetLayer(k.Edge_Cuts);s.SetWidth(k.FromMM(.05));s.SetStart(pt(x,y));s.SetEnd(pt(X,Y));board.Add(s)
 for e in [(0,0,90,0),(90,0,90,72),(90,72,0,72),(0,72,0,0)]:segment(*e)
@@ -229,7 +230,7 @@ for pin,x,s in [('B6',28.75,-1),('B7',30.25,1)]:
     a=x+.20*s;z=29.5+.25*s
     path_track('J2',pin,[(x,8.36),(a,8.56),(a,9.5125),(a,11.7875),(a,12.5),(z,13.2),(z,14.225)])
 for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
-    zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2))
+    zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2));zone.SetMinThickness(k.FromMM(.15))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
 for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('KEL 68    HR-TDC',45,58),('TEST',78,17)]:
@@ -256,6 +257,31 @@ for net,x,y,u,v,layer,r in json.loads(Path('design/rails.json').read_text()):
     else:
         t=k.PCB_TRACK(board);t.SetLayer([k.F_Cu,k.B_Cu,k.In3_Cu][layer]);t.SetWidth(k.FromMM(2*r));t.SetStart(pt(x,y));t.SetEnd(pt(u,v))
     t.SetNet(nets[net]);board.Add(t)
+# QUOTE-03: avoid narrow mask-edge slivers on same-net rail entries.
+for t in list(board.GetTracks()):
+    if isinstance(t,k.PCB_VIA) or t.GetLayer()!=k.F_Cu: continue
+    if t.GetNetname()=='/USB3V3' and xy(t.GetStart())==(22.2,27.3):
+        t.SetStart(pt(22.35,27.3))
+        extra=k.PCB_TRACK(board);extra.SetLayer(k.F_Cu);extra.SetNet(t.GetNet())
+        extra.SetStart(pt(22.2,27.15));extra.SetEnd(pt(22.35,27.3));extra.SetWidth(k.FromMM(.4));board.Add(extra)
+    if t.GetNetname()=='/BUF_OE_B' and xy(t.GetStart())==(53.85,4.3):
+        t.SetStart(pt(53.85,4.6));t.SetEnd(pt(54.9,4.6))
+        extra=k.PCB_TRACK(board);extra.SetLayer(k.F_Cu);extra.SetNet(t.GetNet())
+        extra.SetStart(pt(54.9,4.6));extra.SetEnd(pt(55.2,4.3));extra.SetWidth(k.FromMM(.1));board.Add(extra)
+        extra=k.PCB_TRACK(board);extra.SetLayer(k.F_Cu);extra.SetNet(t.GetNet())
+        extra.SetStart(pt(55.2,4.3));extra.SetEnd(pt(56.3,4.3));extra.SetWidth(k.FromMM(.1));board.Add(extra)
+    for get,put in [(t.GetStart,t.SetStart),(t.GetEnd,t.SetEnd)]:
+        pos=xy(get())
+        replacement={
+          ('/VBUS',20.2,6.5):(20.2,6.65),
+          ('/GND',55.3,23.15):(55.3,23.25),
+          ('/USB3V3',20.4,20.8):(20.5,20.8),
+          ('/USB3V3',20.4,22.0):(20.5,22.0),
+          ('/USB3V3',20.4,22.3):(20.5,22.3),
+          ('/2V5',55.55,13.2):(55.4,13.2),
+
+        }.get((t.GetNetname(),*pos))
+        if replacement:put(pt(*replacement))
 k.SaveBoard(str(Path('pcb/sg32.kicad_pcb').resolve()),board)
 print('PCB',len(P),len(nets))
 
