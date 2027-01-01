@@ -1,0 +1,4 @@
+folder,trace_samples,last_energy_step,sampled_peak_J,last_J,solver_dB,common_peak_dB,identical_u_i_prefix,adj5000_dB,peak_MHz
+tp_high/short7,4187,179955,1.1e-15,2.18e-20,-47.04,-47.02936,True,-32.823834,4532
+tp_high/long7,7907,339528,1.03e-15,1.87e-20,-47.43,-47.69551,True,-32.823499,4532
+tp_high,13954,599721,7.47e-16,1.85e-20,-46.07,-47.74221,True,-32.8235,4532

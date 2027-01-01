@@ -1,0 +1,17 @@
+grid,ref,net,x,y,grid_x,grid_y,connected
+tp_high,TP20,IN1,14.87,15.5,14.94,15.5,True
+tp_high,TP22,NIM1,34.65,15.5,34.56,15.5,True
+tp_high,TP30,IN2,14.87,25.5,14.94,25.5,True
+tp_high,TP32,NIM2,34.65,25.5,34.56,25.5,True
+tp_high,TP40,IN3,14.87,35.5,14.94,35.5,True
+tp_high,TP42,NIM3,34.65,35.5,34.56,35.5,True
+tp_high,TP50,IN4,14.87,45.5,14.94,45.5,True
+tp_high,TP52,NIM4,34.65,45.5,34.56,45.5,True
+tp_extra,TP20,IN1,14.87,15.5,14.94,15.5,True
+tp_extra,TP22,NIM1,34.65,15.5,34.56,15.5,True
+tp_extra,TP30,IN2,14.87,25.5,14.94,25.5,True
+tp_extra,TP32,NIM2,34.65,25.5,34.56,25.5,True
+tp_extra,TP40,IN3,14.87,35.5,14.94,35.5,True
+tp_extra,TP42,NIM3,34.65,35.5,34.56,35.5,True
+tp_extra,TP50,IN4,14.87,45.5,14.94,45.5,True
+tp_extra,TP52,NIM4,34.65,45.5,34.56,45.5,True

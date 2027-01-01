@@ -1,0 +1,4 @@
+source,worst_point_delta_dB,MHz,band_max_delta_dB,through_delta_dB,high_window_dB,extra_window_dB
+IN2_cable,19.035303,3809,1.2095886,0.2570269,0.7975044,0.6747086
+IN3_cable,8.1629275,3662,0.295881,0.2579973,0.6543101,0.642857
+NIM2_board,8.0616964,3817,0.4993493,0.1108417,0.6550732,0.6787874
