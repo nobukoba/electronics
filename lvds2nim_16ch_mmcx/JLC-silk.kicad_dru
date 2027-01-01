@@ -1,0 +1,10 @@
+(version 1)
+# Optional pre-plot checks. Run on a copy with the main rules, one version line only.
+(rule "JLC legend to mask review"
+  (constraint silk_clearance (min 0.15mm))
+  (severity warning))
+(rule "JLC front and back legend text"
+  (condition "A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen'")
+  (constraint text_height (min 1mm))
+  (constraint text_thickness (min 0.15mm))
+  (severity warning))

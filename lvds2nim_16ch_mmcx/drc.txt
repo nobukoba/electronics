@@ -1,8 +1,24 @@
 ** Drc report for lvds16.kicad_pcb **
-** Created on 2027-01-02T03:40:19 **
+** Created on 2027-01-02T03:59:57 **
 ** Report includes: Errors, Warnings **
 
-** Found 0 DRC violations **
+** Found 4 DRC violations **
+[clearance]: クリアランス違反 (ルール 'JLCDFM THT to SMD other footprint' クリアランス 2.0300 mm; 現状 1.1300 mm)
+    Rule: JLCDFM THT to SMD other footprint; warning
+    @(97.9000 mm, 53.8750 mm): Pad 1 [/VM1] of C14 on F.Cu
+    @(95.3200 mm, 53.8250 mm): PTH pad SH [/GND] of J3
+[clearance]: クリアランス違反 (ルール 'JLCDFM THT to SMD other footprint' クリアランス 2.0300 mm; 現状 1.9731 mm)
+    Rule: JLCDFM THT to SMD other footprint; warning
+    @(95.3200 mm, 53.8250 mm): PTH pad SH [/GND] of J3
+    @(97.9000 mm, 51.8750 mm): Pad 2 [/VM1] of R12 on F.Cu
+[clearance]: クリアランス違反 (ルール 'JLCDFM THT to SMD other footprint' クリアランス 2.0300 mm; 現状 1.5550 mm)
+    Rule: JLCDFM THT to SMD other footprint; warning
+    @(95.3200 mm, 50.0250 mm): PTH pad SH [/GND] of J3
+    @(97.9000 mm, 50.2250 mm): Pad 1 [/RAW1] of R12 on F.Cu
+[clearance]: クリアランス違反 (ルール 'JLCDFM THT to SMD other footprint' クリアランス 2.0300 mm; 現状 1.9212 mm)
+    Rule: JLCDFM THT to SMD other footprint; warning
+    @(95.3200 mm, 50.0250 mm): PTH pad SH [/GND] of J3
+    @(97.9000 mm, 51.8750 mm): Pad 2 [/VM1] of R12 on F.Cu
 
 ** Found 0 unconnected pads **
 
