@@ -1,8 +1,10 @@
 # 基板単体の見積もり
 
-[QUOTE-01.zip](SG32-RevA-QUOTE-01.zip) ・ [照合用SHA256](SG32-RevA-QUOTE-01.sha256) ・ [FPGA設計確認](../design/README.md#fpga-review)
+[QUOTE-02.zip](SG32-RevA-QUOTE-02.zip) ・ [照合用SHA256](SG32-RevA-QUOTE-02.sha256) ・ [FPGA設計確認](../design/README.md#fpga-review)
 
-90 × 72 mm、6層、1.6 mm。Gerber 11枚とExcellon 2本。PTHは長穴を含む458レコード、NPTHは8レコード。BOM、CPL、ペースト、ネットリストを含めない。ローカル作成のみ。価格取得とCAM判定は未実施。
+90 × 72 mm、6層、1.6 mm。Gerber 11枚とExcellon 2本。PTHは長穴を含む459レコード、NPTHは8レコード。BOM、CPL、ペースト、ネットリストを含めない。ローカル作成のみ。価格取得とCAM判定は未実施。
+
+旧QUOTE-01はXH仕様。基板直付け版はQUOTE-02を使用する。[J3のJLCPCB候補](https://jlcpcb.com/partdetail/CUIDEVICES-PJ102AH/C9900001188)は波はんだ対象。実在庫、端子番号、めっき長穴1.6 × 1.0 mmの加工公差、実装方向を確認する。
 
 ## 修正と再見積もり
 
@@ -18,7 +20,7 @@
 
 - [BOM](../assembly/BOM-A-DRAFT.csv)は35種類126点。34種類125点に候補コードを設定。候補コードは在庫、互換性、価格、実装承認を意味しない。抵抗・コンデンサの一部はttl2nim-4ch-type-cの部品表を流用。電圧、精度、実効容量、温度特性を再照合する。
 - J1の8831E-068-170L-Fは調達未確定。正規品と[支給条件](https://jlcpcb.com/help/article/consignment-part-terms-conditions)、TH実装、固定治具と波はんだ／手付けの可否を一括確認。別シリーズの同極数品に置換しない。J3もTH、J2はシールド脚を要確認。
-- [CPL](../assembly/CPL-A-DRAFT.csv)は左下原点、mm、部品面、KiCad角度の暫定値。フットプリント原点を使用しており、特にJ1/J3は実装中心と異なる。見積用GerberはKiCad絶対原点で、左下はX100 Y−132 mm。CPLとは原点が異なる。JLC側で必ず1番ピン、角度、中心、極性を突合する。TPと固定穴は除外。
+- [CPL](../assembly/CPL-A-DRAFT.csv)は左下原点、mm、部品面、KiCad角度の暫定値。フットプリント原点を使用しており、J1は実装中心と異なる。J3は樹脂本体中心を原点とし、0°で背面向き。見積用GerberはKiCad絶対原点で、左下はX100 Y−132 mm。CPLとは原点が異なる。JLC側で必ず1番ピン、角度、中心、極性を突合する。TPと固定穴は除外。
 - J2は[KiCadライブラリ](https://gitlab.com/kicad/libraries/kicad-footprints)のConnector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontalから派生。[CC BY-SA 4.0とKiCad例外](https://www.kicad.org/libraries/license/)を適用。NPTHから0.1944 mmだった重複GNDパッドA1/B12とB1/A12をローカルY -3.68から-3.76 mmへ移動。寸法維持。推奨ランドとの差と接合余裕、重複開口のCAM処理を確認。
 - [基板製造条件](https://jlcpcb.com/capabilities/pcb-capabilities)に合わせ積層、インピーダンス、穴公差、ビアとソルダーマスク、BGA X線検査を確認。配線変更のたびにERC、DRC、端子照合を再実行し、表示確認済みのGerber、ドリル、BOM、CPLのみ発注候補とする。
 

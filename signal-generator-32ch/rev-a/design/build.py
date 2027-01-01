@@ -37,7 +37,7 @@ assert len(set(kel[4:]))==64
 add('U1','XC7S15-2FTGB196C','Package_BGA:Xilinx_FTGB196',45,33,u,'C1521909',names=balls)
 add('J1','8831E-068-170L-F','SG32:KEL_8831E_068',45,65.5,kel)
 add('J2','USB4105-GF-A','SG32:USB4105_SG32',29.5,3.675,{**{side+str(i):n for side in 'AB' for i,n in zip([1,4,5,6,7,8,9,12],['GND','VBUS','CC'+side,'USB_P','USB_N','-','VBUS','GND'])},'SH':'GND'},'C3020560',180)
-add('J3','B2B-XH-A','Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',13,6,'EXT5 GND','C158012')
+add('J3','PJ-102AH','SG32:PJ-102AH_Rear',12.5,4.2,'EXT5 GND -','C9900001188',0,'CENTER SLEEVE SHUNT')
 # FT2232HL. ADBUS0..3 are TCK/TDI/TDO/TMS, UART B is independent.
 ft_names=('GND OSCI OSCO VPHY GND REF DM DP VPLL AGND GND VCORE TEST RESET_B GND ADBUS0 '
           'ADBUS1 ADBUS2 ADBUS3 VCCIO ADBUS4 ADBUS5 ADBUS6 ADBUS7 GND ACBUS0 ACBUS1 ACBUS2 ACBUS3 ACBUS4 VCCIO ACBUS5 '
@@ -132,7 +132,7 @@ moved=dict(U8=(51,5.6),U9=(64,5.6),R31=(56.7,5),R33=(57.2,7.4),R16=(58,9.4),
            R17=(66,11),R18=(66,13),R34=(66,15),R35=(71,14),R32=(58,2.5),
            C48=(35,41.8),C49=(23,28),C51=(26.6,28),C52=(31,42),
            C53=(48,1.6),C54=(54,1.6),C55=(61,1.6),C56=(67,1.6),
-           TP12=(12.5,24.5),TP13=(12.5,38.5),TP14=(13,11))
+           TP12=(12.5,24.5),TP13=(12.5,38.5),TP14=(4,11))
 moved.update({'TP'+str(i+1):(70+2.54*i,10) for i in range(6)})
 for ref,(x,y) in moved.items():
     P[ref]=(*P[ref][:2],x,y,*P[ref][4:])
@@ -144,6 +144,20 @@ export('assembly/BOM-A-DRAFT.csv','Comment Designator Footprint LCSC_Part_#',((v
 lib=Path('pcb/SG32.pretty');lib.mkdir(exist_ok=True)
 def line(x,y,X,Y,layer='F.SilkS'):
     return f'(fp_line (start {x} {y})(end {X} {Y})(stroke(width 0.15)(type solid))(layer "{layer}"))'
+# Same Sky PJ-102AH p.2, component view facing the rear edge.
+# Footprint origin at plastic body centre. Three plated 1.60 x 1.00 mm slots.
+jack='(footprint "PJ-102AH_Rear" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
+for pin,x,y,w,h in [(1,0,6.5,1.6,1),(2,0,.5,1.6,1),(3,-4.7,3.5,1,1.6)]:
+    shape='rect' if pin==1 else 'oval'
+    jack+=f'(pad "{pin}" thru_hole {shape} (at {x} {y})(size {w+1} {h+1})(drill oval {w} {h})(layers "*.Cu" "*.Mask"))'
+for layer,l,t,r,bottom in [('F.Fab',-4.5,-7.2,4.5,7.2)]:
+    jack+=line(l,t,r,t,layer)+line(r,t,r,bottom,layer)+line(r,bottom,l,bottom,layer)+line(l,bottom,l,t,layer)
+# Maintain 0.5 mm around the body and protruding shunt pad.
+outline=[(-5,-7.7),(5,-7.7),(5,8.2),(-5,8.2),(-5,5.3),(-6.2,5.3),(-6.2,1.7),(-5,1.7),(-5,-7.7)]
+for start,end in zip(outline,outline[1:]):jack+=line(*start,*end,'F.CrtYd')
+jack+=line(-4.65,-3.5,-4.65,1.7)+line(-4.65,5.3,-4.65,7.4)+line(4.65,-3.5,4.65,7.4)
+jack+=line(-4.65,7.4,-1.8,7.4)+line(1.8,7.4,4.65,7.4)
+(lib/'PJ-102AH_Rear.kicad_mod').write_text(jack+')',encoding='utf8')
 mod='(footprint "KEL_8831E_068" (version 20240108)(generator pcbnew)(layer "F.Cu")(attr through_hole)'
 for i in range(68):
     col=i//2;x=20.955-1.27*col;y=-3.81+1.905*(col%2)+3.81*(i%2)
@@ -160,7 +174,7 @@ usb,count=re.subn(r'(\(pad "(?:A1|B1|A12|B12)" smd roundrect\s+\(at -?3\.2 )-3\.
 assert count==4
 (lib/'USB4105_SG32.kicad_mod').write_text(usb,encoding='utf8')
 for dr in ['pcb','schematics']:
-    Path(dr+'/fp-lib-table').write_text('(fp_lib_table\n (version 7)\n'+''.join('(lib (name "'+cat+'") (type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/'+cat+'.pretty")(options "")(descr ""))' for cat in sorted({part[1].split(':')[0] for part in P.values()}-{'SG32'}))+'(lib (name "SG32")(type "KiCad")(uri "${KIPRJMOD}/../pcb/SG32.pretty")(options "")(descr "Draft KEL")))')
+    Path(dr+'/fp-lib-table').write_text('(fp_lib_table\n (version 7)\n'+''.join('(lib (name "'+cat+'") (type "KiCad")(uri "${KICAD10_FOOTPRINT_DIR}/'+cat+'.pretty")(options "")(descr ""))' for cat in sorted({part[1].split(':')[0] for part in P.values()}-{'SG32'}))+'(lib (name "SG32")(type "KiCad")(uri "${KIPRJMOD}/../pcb/SG32.pretty")(options "")(descr "SG32 local")))')
 board=k.BOARD();board.SetCopperLayerCount(6)
 def pt(x,y):return k.VECTOR2I(k.FromMM(x+100),k.FromMM(y+60))
 def segment(x,y,X,Y):
@@ -215,7 +229,7 @@ for i in [k.In1_Cu,k.In2_Cu,k.In4_Cu]:
     zone=k.ZONE(board);zone.SetLayer(i);zone.SetNet(nets['GND']);zone.SetLocalClearance(k.FromMM(.2))
     for x,y in [(.35,.35),(89.65,.35),(89.65,71.65),(.35,71.65)]:zone.AppendCorner(pt(x,y),-1)
     board.Add(zone)
-for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V   GND',14,10.6),('USB JTAG',40,2),('1',66,58.5),('KEL 68    HR-TDC',45,58),('TEST',78,17)]:
+for txt,x,y in [('SG32   REV A   EVT',76,6.5),('5V +',3.5,8),('USB JTAG',40,2),('1',66,58.5),('KEL 68    HR-TDC',45,58),('TEST',78,17)]:
     t=k.PCB_TEXT(board);t.SetText(txt);t.SetPosition(pt(x,y));t.SetLayer(k.F_SilkS);t.SetTextSize(k.VECTOR2I(900000,900000));t.SetTextThickness(150000);board.Add(t)
 from route import route
 route(board,fps,nets,pt)
@@ -264,7 +278,7 @@ note('03   USB CONTROL',244,24)
 note('04   CONFIG / CLOCK',363,24)
 note('05   BIAS  /  POWER  /  TEST POINTS',141,116)
 note('J1 polarity and pairing are provisional. Do not connect to HR-TDC.',14,344,1.55)
-note('J3 regulated external 5 V only. J2 VBUS powers separate USB bridge. All passives shown by net.',14,350,1.55)
+note('J3 regulated 5 V only, center positive. J2 VBUS powers separate USB bridge. All passives shown by net.',14,350,1.55)
 layout={'U1':(68,38,32),'J1':(185,38,10),'J2':(262,38,10),'U2':(322,38,12),'D1':(267,78,12),'U3':(383,38,12),'Y1':(399,65,12)}
 note('06   USB JTAG + UART   /   TRANSLATION',466,24)
 layout.update(U7=(495,38,12),U8=(572,38,12),U9=(572,70,12),U10=(493,70,12),Y2=(390,90,12))
