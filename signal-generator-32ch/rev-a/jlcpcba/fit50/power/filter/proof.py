@@ -14,6 +14,15 @@ with tempfile.TemporaryDirectory() as td:
    holes.append(box(x,y,X,Y))
   elif type(o).__name__=='Region':shapes.append(Polygon(o.outline).buffer(0))
   else:shapes.append(LineString([(o.x1,o.y1),(o.x2,o.y2)]).buffer(o.aperture.diameter/2))
+ logo=sorted([p for p in shapes if isinstance(p,Polygon) and p.area>1],key=lambda p:-p.centroid.x)
+ assert len(logo)==5
+ assert sorted(len(p.interiors) for p in logo)==[0,0,1,1,6]
+ for p in logo:
+  for d in [-.08,.08]:
+   q=p.buffer(d)
+   assert not q.is_empty and q.geom_type=='Polygon' and len(q.interiors)==len(p.interiors)
+ print('ink area',sum(p.area for p in logo))
+ print('gap',min(p.distance(q) for i,p in enumerate(logo) for q in logo[i+1:]))
  ink=unary_union(shapes)
  vias=[Point(float(x),-float(y)).buffer(.15) for x,y in re.findall(r'\(via\s+\(at ([\d.]+) ([\d.]+)',Path('sg32.kicad_pcb').read_text(encoding='utf8'))]
  print('min mask, via drill gap mm',ink.distance(unary_union(holes)),ink.distance(unary_union(vias)))

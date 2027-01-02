@@ -1,10 +1,10 @@
-"""Back silkscreen, viewed from the back. Use R8's actual engraved logo."""
+"""Back silkscreen, viewed from the back. Use the PCB artwork from silk_logo.py."""
 import json,uuid
 from pathlib import Path
 import pcbnew as k
 
 def markings():
-    groups=json.loads(Path('../../../../case/R8/marks.json').read_text())[0]
+    groups=json.loads(Path('silk_logo.json').read_text())
     out=['''	(gr_text "By NK & Codex"
 		(at 137.5 85.5 0)
 		(layer "B.SilkS")
@@ -22,7 +22,7 @@ def markings():
             hole=poly.NewHole() if j else -1
             assert ring[0]==ring[-1]
             for x,y in ring[:-1]:
-                poly.Append(round((137.5-(x-40)*.34)*1e6),round((75.1-(y-32.81)*.34)*1e6),0,hole)
+                poly.Append(round((137.5-x)*1e6),round((75.1+y)*1e6),0,hole)
         poly.Fracture()
         assert poly.OutlineCount()==1 and poly.HoleCount(0)==0
         path=poly.Outline(0)

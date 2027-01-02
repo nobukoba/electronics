@@ -25,6 +25,12 @@ ngspiceの集中定数感度試験。ACは5 Ω負荷、100 Hz～30 MHzで200点/
 
 ## 裏面シルク
 
-R8ケースの marks.json からRCNPロゴを取り込み、その下に「By NK & Codex」と「Jan. 2, 2027」を配置。下図は裏面シルクGerberを基板裏から見た拡大図。緑は表示用。KiCad 10、gerbonara、Shapelyを使って proof.py を実行し、続いてMatplotlibで render.py を実行すると再生成できる。
+R6の rcnp-header.svg から基板用にRCNPロゴを生成し、その下に「By NK & Codex」と「Jan. 2, 2027」を配置。下図は裏面シルクGerberを基板裏から見た拡大図。緑は表示用。KiCad 10、gerbonara、Shapelyを使って proof.py を実行し、続いてMatplotlibで render.py を実行すると再生成できる。
 
 ![裏面シルクの拡大図](rear-silk.png)
+
+### 基板用ロゴの調整
+
+- 必須の変更はケース用の太字補正を外すこと。silk_logo.py（fontTools、Shapely）で元SVGの図形の輪郭を0.09 mm内側に寄せ、細いセリフを残すため文字だけ0.02 mm外に広げた。生成済みの silk_logo.json を markings.py から読む。幅13.56 mm、図形の代表線幅0.54 mm。インク面積は54.65から40.14 mm²に減少。
+- 細線の欠けや太りに対し、Gerberの各輪郭を±0.08 mm動かしても5図形と内部の抜き8か所を保つことを追加確認。マスク開口とビア穴までの最短距離はそれぞれ2.37、0.56 mmで検討基準0.15 mm以上。実際の印刷精度は未確認。
+- 署名、日付、配線は維持。造形条件の異なるケースは変更対象外。KiCadの違反・回路図との差異は各0件。未配線417件の検討版。
