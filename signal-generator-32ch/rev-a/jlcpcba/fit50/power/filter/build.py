@@ -66,4 +66,6 @@ wire('FB1',.18,(12.1375,15.0551),(13.375,13.45),(14.925,13.45))
 g={f.GetReference():k.SHAPE_POLY_SET(f.GetCourtyard(k.F_CrtYd)) for f in b.GetFootprints()}
 print(len(g),[(n,m) for n in g for m in g if n<m and g[n].Collide(g[m],0)])
 assert len(g)==155
+from reroute import route
+route(b)
 k.SaveBoard('sg32.kicad_pcb',b)
