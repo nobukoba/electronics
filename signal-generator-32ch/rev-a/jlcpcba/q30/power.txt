@@ -1,0 +1,16 @@
+../q29
+/SW1 1 segments, mm 4.6149 widths {0.45}
+/SW2 1 segments, mm 4.6149 widths {0.45}
+/SW3 5 segments, mm 11.5964 widths {0.45}
+J1 vs SMD box mm (2.1000000000000085, 'C59')
+U4 VIN-Cin pad centers mm 2.088
+U5 VIN-Cin pad centers mm 2.088
+U6 VIN-Cin pad centers mm 2.088
+.
+/SW1 1 segments, mm 4.6149 widths {0.45}
+/SW2 1 segments, mm 4.6149 widths {0.45}
+/SW3 1 segments, mm 3.4125 widths {0.65}
+J1 vs SMD box mm (2.0900000000000034, 'C59')
+U4 VIN-Cin pad centers mm 2.088
+U5 VIN-Cin pad centers mm 2.088
+U6 VIN-Cin pad centers mm 2.088
