@@ -1,0 +1,5 @@
+case,gap_ns,changed_split,min_valid_low_ns_fine,max_abs_delta_ps_paired
+base,1,0,0.7293,0.01
+base,2,0,1.80032,0.01
+heavy,1,0,0.07544,0.02
+heavy,2,0,1.48111,0.01

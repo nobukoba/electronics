@@ -1,0 +1,19 @@
+sg32.kicad_pcb e4a2df82cd82e41f02eb4686b3d1f7a702da485b30c2a2313b60fb0032959d3d
+SG32-ROUTE8B-QUOTE.zip 7be737709dfc0146996c5cf36dcac30354183f270da834cc058a462c588fccb5
+BOM-without-J1.csv d1181855e2fe86e33ca2ea2fcfd65fb00066c0eeaa6d3f959e145a41d8249306
+CPL-FIT50.csv 7937a957f7654f81ae40359e81d8f8a33dce7dcee520c568432ed1cab5fe05f6
+KiCad re-export matches simulation input
+sg32-F_Cu.gtl 491
+sg32-In1_Cu.g1 491
+sg32-In2_Cu.g2 491
+sg32-In3_Cu.g3 491
+sg32-In4_Cu.g4 491
+sg32-B_Cu.gbl 491
+64 polarity / connector endpoint checks
+sg32-F_Cu.gtl 196 0.4
+sg32-F_Mask.gts 196 0.5
+sg32-F_Paste.gtp 196 0.4
+base 1 0 0.7293 0.01
+base 2 0 1.80032 0.01
+heavy 1 0 0.07544 0.02
+heavy 2 0 1.48111 0.01
