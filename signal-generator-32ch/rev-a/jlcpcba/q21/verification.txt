@@ -1,0 +1,9 @@
+added tracks/vias: Counter({('/GND', 'PCB_TRACK'): 7, ('/GND', 'PCB_VIA'): 6, ('/EXT5', 'PCB_TRACK'): 2, ('/DAMP', 'PCB_TRACK'): 1})
+152 existing footprints unchanged, board outline bounds unchanged, no LVDS changes
+(105250000, 80750000) inside all 3 GND fills, via copper to nearest pad mm 0.32000000000000006
+(116550000, 92650000) inside all 3 GND fills, via copper to nearest pad mm 0.16412057650583503
+(116550000, 78650000) inside all 3 GND fills, via copper to nearest pad mm 0.16412057650583503
+(104450000, 86300000) inside all 3 GND fills, via copper to nearest pad mm 0.3450000000000001
+(104000000, 81800000) inside all 3 GND fills, via copper to nearest pad mm 0.3450000000000001
+(116550000, 106650000) inside all 3 GND fills, via copper to nearest pad mm 0.16412057650583503
+38 BOM codes, 135 placements, original transforms preserved, C75/C76 checked
