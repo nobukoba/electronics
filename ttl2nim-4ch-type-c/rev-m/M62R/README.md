@@ -21,7 +21,7 @@ PCBはDanger 0、Warning 36。LEMO周辺の近接30組と長穴幅6件は[M62Q�
 
 ## ケースとプラグ着座
 
-**[USB-C開口拡大版（推奨）・プラグ寸法と組立図](case/wide/)** ｜ 未加工基板用。USB-Cの肩距離とDCプラグ寸法を確認する。以下は従来ケースの記録。
+**[USB-C開口拡大版（推奨）・プラグ寸法と組立図](case/wide/)** ｜ 未加工基板用。USB-CとDCはどちらか一方を接続し、使うプラグの肩距離と外形を確認する。以下は従来ケースの記録。
 
 [従来の上下ケース STEP / STL](case/M62R-case.zip) ・ [組立確認用STEP](case/M62R-fit.zip) ・ [干渉検査](case/fit.log) ・ [再読込検査](case/verify.log)
 
