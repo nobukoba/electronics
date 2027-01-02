@@ -1,6 +1,7 @@
 (version 1)
 # Optional pre-plot checks. Run on a copy with the main rules, one version line only.
-(rule "JLC legend to mask review"
+(rule "JLC same side printed legend and mask"
+  (condition "(A.existsOnLayer('F.SilkS') && (B.existsOnLayer('F.SilkS') || B.existsOnLayer('F.Mask'))) || (A.existsOnLayer('B.SilkS') && (B.existsOnLayer('B.SilkS') || B.existsOnLayer('B.Mask')))")
   (constraint silk_clearance (min 0.15mm))
   (severity warning))
 (rule "JLC front and back legend text"
