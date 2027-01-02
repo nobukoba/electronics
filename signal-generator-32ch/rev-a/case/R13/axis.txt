@@ -1,0 +1,5 @@
+{'base': (0.0, 9.1, 80.0, 55.0), 'lid': (8.2, 31.50000000000067, 80.0, 55.0), 'pcb': (6.9, 8.5, 75.0, 50.0), 'screw': (1.0, 31.000000000000448, 4.0, 4.0), 'nut': (2.6, 4.2, 4.618802153518001, 4.000000000000142)}
+6.5 6.5 seats, driver and nut access OK
+6.5 48.5 seats, driver and nut access OK
+73.5 6.5 seats, driver and nut access OK
+73.5 48.5 seats, driver and nut access OK

@@ -1,0 +1,4 @@
+13 lid 32 724.605 mm2 16.47 percent
+clearances mm {'web': 1.5, 'boss': 2.407, 'wall': 1.4, 'engraving': 1.652}
+13 base 24 747.933 mm2 17.0 percent
+clearances mm {'web': 2.6, 'boss': 4.432, 'wall': 9.3}
