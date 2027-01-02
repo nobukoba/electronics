@@ -1,0 +1,75 @@
+case halves: 0.0000000 mm3
+cover approach +0.1: 0.0000000 mm3
+cover approach +0.5: 0.0000000 mm3
+cover approach +0.95: 0.0000000 mm3
+cover approach +1.2: 0.0000000 mm3
+cover approach +2.0: 0.0000000 mm3
+cover approach +6.0: 0.0000000 mm3
+cover approach +20.0: 0.0000000 mm3
+M2 shaft 6.5,6.5: 0.0000000 mm3
+M2 PCB 6.5,6.5: 0.0000000 mm3
+nut 6.5,6.5: 0.0000000 mm3
+seat 6.5,6.5: 0.0000000 mm3
+access 6.5,6.5: 0.0000000 mm3
+driver 6.5,6.5: 0.0000000 mm3
+M2 shaft 6.5,70.5: 0.0000000 mm3
+M2 PCB 6.5,70.5: 0.0000000 mm3
+nut 6.5,70.5: 0.0000000 mm3
+seat 6.5,70.5: 0.0000000 mm3
+access 6.5,70.5: 0.0000000 mm3
+driver 6.5,70.5: 0.0000000 mm3
+M2 shaft 88.5,6.5: 0.0000000 mm3
+M2 PCB 88.5,6.5: 0.0000000 mm3
+nut 88.5,6.5: 0.0000000 mm3
+seat 88.5,6.5: 0.0000000 mm3
+access 88.5,6.5: 0.0000000 mm3
+driver 88.5,6.5: 0.0000000 mm3
+M2 shaft 88.5,70.5: 0.0000000 mm3
+M2 PCB 88.5,70.5: 0.0000000 mm3
+nut 88.5,70.5: 0.0000000 mm3
+seat 88.5,70.5: 0.0000000 mm3
+access 88.5,70.5: 0.0000000 mm3
+driver 88.5,70.5: 0.0000000 mm3
+nominal PCB: 0.0000000 mm3
+PCB edge allowance: 0.0000000 mm3
+KEL worst assembled: 0.0000000 mm3
+KEL lowered into base: 0.0000000 mm3
+KEL lid lowered: 0.0000000 mm3
+DC worst assembled: 0.0000000 mm3
+DC lowered into base: 0.0000000 mm3
+DC lid lowered: 0.0000000 mm3
+USB worst assembled: 0.0000000 mm3
+USB lowered into base: 0.0000000 mm3
+USB lid lowered: 0.0000000 mm3
+KEL ejectors sweep: 0.0000000 mm3
+DC grip sweep: 0.0000000 mm3
+USB grip sweep: 0.0000000 mm3
+KEL ejectors swept distance to resin 0.200 mm
+DC grip swept distance to resin 0.400 mm
+USB grip swept distance to resin 0.210 mm
+simultaneous rear plugs: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+KiCad USB STEP: 0.0000000 mm3
+USB BoundBox (27.53, 66.72, 7.55, 36.47, 74.5, 11.81)
+mark 0: verified full 1.00 mm engraving; remaining wall 1.4 mm
+mark 1: verified full 1.00 mm engraving; remaining wall 1.0 mm
+hardware 0: 0.0000000 mm3
+board vs hardware 0: 0.0000000 mm3
+hardware 1: 0.0000000 mm3
+board vs hardware 1: 0.0000000 mm3
+hardware 2: 0.0000000 mm3
+board vs hardware 2: 0.0000000 mm3
+hardware 3: 0.0000000 mm3
+board vs hardware 3: 0.0000000 mm3
+hardware 4: 0.0000000 mm3
+board vs hardware 4: 0.0000000 mm3
+hardware 5: 0.0000000 mm3
+board vs hardware 5: 0.0000000 mm3
+hardware 6: 0.0000000 mm3
+board vs hardware 6: 0.0000000 mm3
+hardware 7: 0.0000000 mm3
+board vs hardware 7: 0.0000000 mm3
+nominal M2x30 90 deg D4 head Z29.90; nut AF4 Z0.65..2.25; engagement 1.60, tip Z-0.10; fit feet
+base BoundBox (0, 0, 0, 95, 77, 8.6) solid, 19.986 cm3
+lid BoundBox (0, 0, 7.7, 95, 77, 30) solid, 26.329 cm3
