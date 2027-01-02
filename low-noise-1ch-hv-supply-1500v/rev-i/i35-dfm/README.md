@@ -26,7 +26,7 @@ PCB 35行、実装18行のStatistics合計。重複や表示上限の可能性�
 
 ## 再検証
 
-Windows、KiCad 10.0.9、Python 3.13.18、Shapely 2.2.0。ローカルI.35 R3のコピーで基板と同名の[専用ルール](HV01-I35.kicad_dru)を適用。[一時コピー試験](test_drc.py)はこのフォルダのルールを読み、[出力照合](check.py)は保存済みのBOM-with-CT.csv、CPL-with-CT.csvとZIPを読む。作業ディレクトリは本資料のフォルダ。入力原本は別途必要。
+Windows、KiCad 10.0.9、Python 3.13.18、Shapely 2.2.0。ローカルI.35 R3のコピーで基板と同名の[専用ルール](HV01-I35.kicad_dru)を適用。[一時コピー試験](test_drc.py)はこのフォルダのルールを読み、[出力照合](check.py)は保存済みのBOM-with-CT.csv、CPL-with-CT.csvとZIPを読む。作業ディレクトリは本資料のフォルダ。入力原本は別途必要。ローカルの検査用ZIPを展開した場合は、下記の ../../I35/i35/dfm を ../dfm、../../I35/i35 を ../HV01-I35、../../first.zip を first.zip に読み替える。
 
 ~~~powershell
 python test_drc.py ../../I35/i35

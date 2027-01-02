@@ -74,4 +74,3 @@ if __name__=='__main__':
     folder = Path(sys.argv[1])
     assembly(folder)
     plot(folder/(sys.argv[2] if len(sys.argv)>2 else 'HV01-I35-R3.zip'))
-
