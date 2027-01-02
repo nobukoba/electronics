@@ -1,0 +1,7 @@
+196 vias 169 GND, all on 3 planes
+C77 /SOFT5 via land gap mm 0.9512
+C77 /GND via land gap mm 0.24
+R19 /FB1 via land gap mm 1.995
+R19 /1V0 via land gap mm 0.345
+R20 /GND via land gap mm 0.24
+R20 /FB1 via land gap mm 1.0894

@@ -1,0 +1,40 @@
+sg32.json 342 segments 196 vias
+via-SMD same (0.205402, 'Y2.4')
+via-SMD different (0.2075, 'D1.5')
+illegal angles 0
+near /1V0 In3.Cu [(48.4, 22.4), (52.0, 22.4)] [(43.575, 22.0), (48.0, 22.0)]
+near /1V8 In3.Cu [(12.2, 31.56), (17.0, 31.56)] [(17.3, 31.26), (22.0, 31.26)]
+/1V0 sense 9.511
+/1V8 sense 9.7193
+/2V5 sense 15.8898
+net total_mm outside_mm outside_squares
+/1V0 94.271 88.996 146.69
+/1V8 76.837 72.912 122.519
+/2V5 77.19 71.865 162.948
+/CCA 7.778 6.674 39.261
+/CCB 6.784 5.68 33.414
+/CT 1.762 0.625 3.125
+/DAMP 3.801 1.701 3.093
+/EXT5 52.1 40.763 65.518
+/FB1 3.82 2.067 11.483
+/FB2 5.794 4.38 25.767
+/FB3 4.113 2.472 14.539
+/GND 176.223 95.297 465.848
+/RAW5 19.841 16.176 49.283
+/SOFT5 7.354 4.859 8.732
+/START 9.179 7.092 33.085
+/SW1 3.936 1.387 2.667
+/SW2 4.195 1.753 3.371
+/SW3 3.236 1.624 3.123
+/USB_N 8.359 4.306 34.449
+/USB_P 9.407 4.209 33.676
+sum 575.98 434.838 1262.591
+wide /1V0 In3.Cu mm, squares 53.253 58.118
+wide /1V0 B.Cu mm, squares 21.053 25.617
+wide /1V8 In3.Cu mm, squares 60.009 65.145
+wide /2V5 In3.Cu mm, squares 8.35 12.846
+wide /2V5 B.Cu mm, squares 41.165 45.739
+SMD different-net min (0.2, 'J2.A1', 'J2.A4')
+min trace width 0.125
+min via drill spacing 0.58018
+J1 vs SMD (2.14, 'J1.1', 'C61.1')
