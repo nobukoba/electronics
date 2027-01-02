@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560">
+<rect width="940" height="560" fill="#f6f9fa"/>
+<g font-family="sans-serif" font-size="16" fill="#17394b">
+<text x="36" y="39" font-size="23" font-weight="bold">M62R　USB-C 側の後加工案</text>
+<text x="904" y="38" text-anchor="end">部品面・左端基準　単位 mm　寸法優先</text>
+<g transform="translate(52 190) scale(31)">
+<path d="M0 4V0H3.3L4.65 -1.35H18.375V-2.45H27V4" fill="#d4ebe6" stroke="#1a7062" stroke-width=".055"/>
+<path d="M4.65 -1.35L5.5 -2.2H18.1L18.35 -2.45H18.375V-1.35Z" fill="#fdcc99" stroke="#b5490a" stroke-width=".045"/>
+<path d="M4.65 -1.35H18.375V-2.45" fill="none" stroke="#b54609" stroke-width=".10"/>
+<circle cx="2.25" cy="2.25" r="1.25" fill="white" stroke="#1a7062" stroke-width=".055"/>
+<path d="M0 0H27M0 0V-3.6M18.375 -2.45V-3.6" stroke="#517987" stroke-width=".035" stroke-dasharray=".18 .12"/>
+<path d="M0 -3.15H18.375M0 -3.35V-2.95M18.375 -3.35V-2.95" fill="none" stroke="#17394b" stroke-width=".045"/>
+<path d="M5.98 3.8V-1.25H14.92V3.8M20.8 3.8V-1.5H26.8V3.8" fill="#254962"/>
+</g>
+<text x="338" y="82" text-anchor="middle">18.375　段差位置</text>
+<text x="377" y="141" text-anchor="middle" font-size="15" fill="#8c3400">削り幅 0.85</text>
+<g fill="white" text-anchor="middle"><text x="376" y="226" font-size="20">J9　USB-C</text><text x="795" y="226">J10　DC側は維持</text></g>
+<text x="52" y="342">橙色が除去部。左の斜辺との交点は X = 4.65。右端の段差は 1.10。</text>
+<path d="M40 364H900" stroke="#cadbe0"/>
+<text x="52" y="397" font-weight="bold">側面拡大　挿入時の位置関係</text>
+<rect x="52" y="423" width="306" height="57" rx="4" fill="#254962"/>
+<rect x="52" y="480" width="331" height="45" fill="#d4ebe6" stroke="#1a7062"/>
+<rect x="458" y="416" width="120" height="109" rx="4" fill="#657786"/>
+<g fill="white"><text x="76" y="458">USB-C 金属シェル</text><text x="476" y="475">プラグ樹脂</text></g>
+<text x="76" y="508">加工後の基板</text>
+<path d="M358 423V410H383V480M383 504H458" stroke="#b54609" stroke-width="2" fill="none"/>
+<text x="371" y="401" text-anchor="middle">0.10</text><text x="420" y="494" text-anchor="middle">0.30</text>
+<text x="612" y="444">ケース・端子の位置は変更なし</text>
+<text x="612" y="478">端面からシェルまでの余裕は小さい。</text>
+<text x="612" y="512" fill="#a03d07">試作検証用。発注時は未加工外形を使用。</text>
+</g></svg>
