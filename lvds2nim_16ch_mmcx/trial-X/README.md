@@ -1,5 +1,7 @@
 # Trial X　LVDS差動対の引き回し
 
+[波形・ジッター再評価](timing-X/)　標準負荷で両エッジ1 ns以内。可変間隔でジッター100 psピーク間を超える試行あり。
+
 2027-01-03 JST　[KiCad一式](TrialX-KiCad.zip) ／ [チャンネル別の間隔](gap.csv) ／ [断面計算](odd.csv) ／ [DRC](drc.txt) ／ [機器別要件](../REQUIREMENTS.md)
 
 ![同一縮尺でのCH10〜14の比較](pairs.png)
