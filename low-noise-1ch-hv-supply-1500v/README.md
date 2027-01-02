@@ -1,5 +1,7 @@
 # PMT用 1 ch 低ノイズ高圧電源 ｜ ＋1,500 V・1 mA
 
+**別のWindows PCで電磁界解析を再開する場合は [Rev I.27 引き継ぎと設計データ](rev-i/i27-windows/README.md) から開始。** 基板105×65 mm。解析の基準は同梱ZIPのI.27。以下の旧版の現行案・寸法・検証値は各版当時の記録。全組立全波解析は未完了。製造・通電保留。
+
 [I.19 基板とJLCDFMの教訓](rev-i/i19/DRC.md) ｜ [KiCadプロジェクト](rev-i/i19/HV01-I19.kicad_pro)　DRCエラー0、警告146。製造・通電保留。
 
 [JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [パルサーの検査・修正例](../pulser-417/design/jlcdfm/)　高圧部は本機の絶縁要件を優先する。
