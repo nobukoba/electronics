@@ -1,17 +1,43 @@
 # 16CH LVDS to Fast NIM 引き継ぎ　2027-01-02
 
-**次のPCで開くのは Stock H / Rev L-H / ケース R10。試作評価中、未発注。** このページの3ファイルで再開できる。親ディレクトリ直下に残した KiCad ファイルは旧 Stock F。HV電源や level_adapter は別案件。旧PCで進行中の本機の解析はない。
+**最新の作業版は Trial L / Rev L-L。115 × 39 mm、未発注・実機未試験。** ケース未設計。親ディレクトリの基板は旧 Stock F。
+
+[Trial L 設計・検証記録・Codex診断ツール一式](TrialL-39mm-review.zip) と [復元スクリプト](restore.py) を同じ場所に保存する。Python 3.9 以上を使用。Windows PowerShell でそのフォルダから次を実行する。
+
+~~~powershell
+python restore.py LVDS16-work
+cd LVDS16-work/trial-L
+Get-Content -Encoding UTF8 README.md
+Get-Content -Encoding UTF8 debug/README.md
+python -X utf8 debug/diagnose.py debug/simulated.json
+~~~
+
+復元先は新しいフォルダ名を指定する。復元時にSHA-256、CRC、診断の自己試験11件を確認する。trial-L/lvds16.kicad_pro を KiCad 10 で開く。最後の模擬試験はCH05〜08の異常に対してVM2とTP7/TP16を示し終了コード6となる。実機には接続しない。
+
+![Trial L 部品面](TrialL-top.png)
+
+- 四隅はM2.5用φ2.7 mm、中心間109 × 26.8 mmで対称。両面φ7 mmを確保。対辺5 mmの金具は板端まで公称0.113 mmのため公差を確認する。stack-16mm.step は2枚重ねの参考モデル。
+- テストパッドは電源9点とGND9点。debug/channels.csv と debug/plan.json にJ1からMMCXまでの経路と測定箇所を記載。Codexは実機試験前に debug/README.md を読む。計測器、治具、保護設定と実機規格は未確定。
+- 試作採否は保留。3次元フルウェーブ解析、熱、CH1の配線変更と電源ノイズの影響、JLCDFM、実装・実測は未確認。共通AGENTS.mdのコネクタ1番ピン三角印も全端子で再確認する。
+- 比較用 trial-K と再生成用 dev-H、stock-J は必要なファイルだけを収録。閲覧・ログ診断に再生成は不要。再生成時は複製先で KiCad 10 付属の python.exe と kicad-cli.exe の絶対パスをそれぞれ $py、$cli に設定する。通常の Python 環境には Shapely、NumPy、OCP、vtkmodules が必要。再生成後は debug/build_plan.py で照合・更新する。
+- 公開用にXMLのローカルパスを相対化し、検証用ハッシュを更新した。基板、回路図、製造データはTrial L検証時と同一。
+
+---
+
+## 旧版 Stock H / R10 の記録
+
+以下は旧版を再確認する場合だけ使用する。復元時は --legacy を付ける。
 
 ## 1　復元する
 
-[最新設計 Stock H](StockH-R10-review.zip)・[比較用 Stock G](StockG-baseline.zip)・[復元スクリプト](restore.py) を同じ場所にダウンロードして下記の最後のコマンドを実行。あるいは Windows の PowerShell で新しい作業フォルダから次の全行を実行する。Git、Python 3.9 以降、KiCad 10（標準ライブラリと3Dモデル含む）を使用。
+[旧設計 Stock H](StockH-R10-review.zip)・[比較用 Stock G](StockG-baseline.zip)・[復元スクリプト](restore.py) を同じ場所にダウンロードして下記の最後のコマンドを実行。あるいは Windows の PowerShell で新しい作業フォルダから次の全行を実行する。Git、Python 3.9 以降、KiCad 10（標準ライブラリと3Dモデル含む）を使用。
 
 ~~~powershell
 git clone --filter=blob:none --sparse https://github.com/nobukoba/electronics.git electronics
 cd electronics
 git sparse-checkout set lvds2nim_16ch_mmcx/handoff
 cd lvds2nim_16ch_mmcx/handoff
-python restore.py ../LVDS16-work
+python restore.py --legacy ../LVDS16-work-H
 ~~~
 
 SHA-256、ZIPのCRCと必須ファイルを確認し、新規フォルダだけに展開する。既存の作業は上書きしない。ZIP2個の展開と比較スクリプトは別の空フォルダで確認済み。手動展開なら stock-G と stock-H を兄弟フォルダにする。作業用フォルダはコミットせず、公開対象のみ選ぶ。
