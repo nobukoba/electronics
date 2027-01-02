@@ -1,5 +1,7 @@
 # 携帯型パルサー 417
 
+[R269-I2 MMCX 評価試作・検証結果](r269-i2/)　発注保留。再トリガー、温度、製造、受入試験の記録。R269-Iは不採用。見積もりでL2・R14が未選択になるのでC23140の数量も確認。
+
 [JLCDFM・KiCad 共通手順](../JLCDFM.md) ｜ [JLCDFM の指摘履歴と KiCad DRC 設定](design/jlcdfm/)　2層・MMCX 版 R269-H の設計時と製造前に参照。以下の SMA 版とは別設計。
 
 [Y4G 最終検査と未解決点](rev-y/timing/Y4/gnd/bottom-only/final/) ・ [図面集 A4横 4枚](rev-y/timing/Y4/gnd/bottom-only/final/Y4G-A4.pdf) ・ [水平分割・SMA片側0.20 mm](rev-y/timing/Y4/gnd/bottom-only/case/slim/)　**製造保留**
