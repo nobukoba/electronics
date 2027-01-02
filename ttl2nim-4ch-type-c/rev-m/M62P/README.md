@@ -8,6 +8,7 @@
 
 M62Pの電気設計を固定し、欠けていたロゴと指定日付を追加。旧版の[検査対象Gerber](https://github.com/nobukoba/electronics/blob/745013164456edbe80d324d9bc41dc25d780cd5e/ttl2nim-4ch-type-c/rev-m/M62P/dfm/M62P-gerber.zip)と区別する。**更新後のJLCDFMと現物の印刷確認は未実施。**
 
+- RCNPロゴと日付の間に「By NK & Codex」を中央揃えで追加。文字設定高1 mm、線幅0.18 mm。最終Gerberで署名からビア穴縁まで最小0.247 mm、既存表示まで2.881 mm。既存のシルク形状は維持。
 - 入出力の識別を改善。裏面から見て右の入力列に「TTL / LVCMOS」、左の出力列に「NIM」を追加。「IN1」～「IN4」に対応する出力を「N1」～「N4」から「OUT1」～「OUT4」に変更。文字設定高1 mm、線幅0.18 mm。RCNPロゴ、日付、既存の入力表示と版名を維持。
 - 変更文字とビア穴縁の最小間隔は0.381 mm、裏面マスク開口外接矩形まで1.117 mm、四隅の半径3 mm仮座面まで1.730 mm。検査コピーに同面シルク間・マスク開口との間隔0.15 mmの補助ルールを適用。DRC違反・未配線・回路図照合の問題は各0件。最終Gerberで文字の向き、端子順と穴位置を照合。印刷公差は未加算。
 - [RCNP公式SVG](https://www.rcnp.osaka-u.ac.jp/ja/common/img/head_logo.svg)の先頭パス（dのSHA-256は `4157b58f16cf6c9282b6249975bfab602241d683877bad3246b591a26b8b67d7`）を[SG32の抽出方法](../../../signal-generator-32ch/rev-a/jlcpcba/fit50/power/filter/silk_logo.py)で照合。太さは塗り形状に含まれるため、線を足さずシンボルと文字を一緒に等比変換。公式の固定線幅指定は確認していない。
