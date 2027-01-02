@@ -1,0 +1,7 @@
+base shell True 1
+base True 1 BoundBox (-7.215, -10.25, 0, 50.965, 56.5, 10.145) volume mm3 8902 12049
+base mesh closed True
+lid shell True 1
+lid True 1 BoundBox (-7.215, -10.25, 7.1, 50.965, 56.5, 18) volume mm3 12144 12788
+lid mesh closed True
+generated

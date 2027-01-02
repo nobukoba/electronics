@@ -1,0 +1,6 @@
+tracks incl vias 854 unchanged footprints 160
+CPL shift verified 115
+H1 closest other pad (4.2897, 'TP1')
+H2 closest other pad (8.5602, 'J4')
+H3 closest other pad (4.425, 'R75')
+H4 closest other pad (8.5602, 'J8')

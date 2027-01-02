@@ -1,0 +1,12 @@
+gto 24
+gbo 24
+Matched top/bottom hex outlines, 24 strokes per layer.
+edge 0.73462
+POINT (4 58.6) across flats 5.5
+POINT (4 4) across flats 5.5
+POINT (51.8 58.6) across flats 5.5
+POINT (51.8 4) across flats 5.5
+silk inside radius 2.66
+via drill 1.22
+gts mask bounds 0.33776
+gbs mask bounds 0.33776
