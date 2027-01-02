@@ -1,5 +1,7 @@
 # LVDS to Fast NIM 16ch　Trial U / Rev L-U・ケースR20
 
+**シムなしで組む場合は[ケースR21](case-R21/README.md)を使用。** 下記の基板ZIPに含まれるR20とは上下を混用しない。
+
 2027-01-02 JST。**検討版、製造保留**。[設計・検査一式](TrialU-review.zip) を展開して trial-U/lvds16.kicad_pcb を開く。実機試験の入口は debug/README.md。試験用データは模擬値。Standard PCBA・OSP、TLV3601、OPA695、6層120×39 mm、Jan. 2, 2027を維持。
 
 ## 変更と判定
