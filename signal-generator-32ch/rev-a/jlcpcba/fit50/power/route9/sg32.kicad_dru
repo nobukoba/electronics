@@ -17,3 +17,6 @@
 (rule "PG2 centred SOT23 escape 0.1225 effective"
   (condition "A.NetName == '/PG2' && A.Type == 'Track' && B.Type == 'Pad' && B.memberOfFootprint('U5')")
   (constraint clearance (min 0.12mm)))
+(rule "M2 spacer seating area excluding the NPTH mounting hole"
+  (condition "A.Type == 'Pad' && !A.memberOfFootprint('H1') && !A.memberOfFootprint('H2') && !A.memberOfFootprint('H3') && !A.memberOfFootprint('H4') && A.intersectsArea('M2 spacer*')")
+  (constraint disallow pad))

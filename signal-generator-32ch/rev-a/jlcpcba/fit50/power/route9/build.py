@@ -54,3 +54,4 @@ k.SaveBoard('sg32.kicad_pcb',b)
 for name,extra in [('CPL-FIT50.csv','R38,7.545,43.2275,Top,90.0\nC78,7.65,47.025,Top,90.0'),('BOM-without-J1.csv','1R,R38,SG32:R_1206_3216Metric_plain,C17928')]:
  Path(name).write_text(Path('../route8',name).read_text().rstrip().replace('C36,C77','C36,C77,C78').replace('0R22','0R47').replace('C20686','C23411')+'\n'+extra+'\n')
 import runpy; runpy.run_path('silk.py')
+runpy.run_path('spacers.py')
