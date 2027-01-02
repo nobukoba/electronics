@@ -1,8 +1,12 @@
 # LVDS to Fast NIM 16ch　Trial T / Rev L-T
 
-2027-01-02 JST。120 × 39 mm、6層。Trial SからのDFM修正版。ケースR18、部品配置、回路、信号経路、18測定点を維持。試作用の検討データ。製造承認前。
+2027-01-02 JST。120 × 39 mm、6層。Trial SからのDFM修正版。基板の部品配置、回路、信号経路、18測定点を維持。試作用の検討データ。製造承認前。
 
 [KiCad原本・検査済みGerber・BOM・CPL・検査記録・ケース・デバッグ手順のZIP](TrialT-review.zip) を展開し、trial-T/lvds16.kicad_pcb を開く。製造用の検査入力は内包の LVDS16-TrialT.zip。実機デバッグは debug/README.md から開始する。
+
+## 現行ケース [R19](case-R19/)
+
+左右の短い側壁はスリットなし。造形には [R19の上下セット](case-R19/R19.zip) を使用する。TrialT-review.zip 内のR18は旧版。
 
 ## 2027-01-02　見積と性能比較
 
