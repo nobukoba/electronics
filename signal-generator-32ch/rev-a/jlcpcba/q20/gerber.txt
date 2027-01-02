@@ -1,0 +1,24 @@
+KEL: all 68 plated 0.90 mm holes match the drawing
+8 round NPTH profiles and 469 plated features
+.gtl min trace width mm 0.105
+.gtl mask flashes checked 698
+.gtl NPTH copper lower bound mm 0.209883
+.g1 USB GND via edge to cutout 0.192143
+.g1 R14 GND via edge to cutout 0.308539
+.g1 214 isolated via lands, min antipad clearance 0.215499
+.g1 NPTH copper lower bound mm 0.250499
+.g2 USB GND via edge to cutout 0.192143
+.g2 R14 GND via edge to cutout 0.308539
+.g2 214 isolated via lands, min antipad clearance 0.215499
+.g2 NPTH copper lower bound mm 0.250499
+.g3 min trace width mm 0.105
+.g3 NPTH copper lower bound mm 0.595
+.g4 USB GND via edge to cutout 0.192143
+.g4 R14 GND via edge to cutout 0.308539
+.g4 214 isolated via lands, min antipad clearance 0.215499
+.g4 NPTH copper lower bound mm 0.250499
+.gbl min trace width mm 0.105
+.gbl mask flashes checked 83
+.gbl NPTH copper lower bound mm 0.595
+connected layer counts Counter({2: 204, 4: 180, 3: 10})
+review []
