@@ -34,3 +34,5 @@
 このディレクトリでKiCad 10同梱Pythonのbuild.pyを実行後、kicad-cli pcb drc --refill-zones --save-board --all-track-errors -o drc.txt sg32.kicad_pcb を実行する。KiCad Pythonでaudit.pyとgeom.py、matplotlib環境でplot.py、ngspiceをPATHに通した環境でac.pyを実行する。入力はQ30と右寄せB案の移動量。自動生成時にこの検討用基板を上書きする。
 
 PG連鎖、全電源ピン・GND、小容量デカップリング、試験点、LVDSなどは未完。最終版では帰還の検出位置、電源面、GND帰路、信号との競合を再確認。三角印、対称穴の金具、ケース、JLCDFM、見積もりも要確認。[試験手順の起点](../../../bench/README.md)。現物版の端子・GND・試験点を再照合し、無通電検査後に起動・停止・負荷過渡、32ch同時切替時のリップル、ジッタ、温度を測る。現状の配置での実測、3D電磁界検証、実機用診断表は未完。
+
+[C62の3D電磁界比較と回路への反映](em/README.md)。局所解析では電源・GND各2本を維持する。
