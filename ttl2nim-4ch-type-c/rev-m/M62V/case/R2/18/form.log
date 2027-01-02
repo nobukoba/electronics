@@ -1,0 +1,5 @@
+base 1 True BoundBox (-7.215, -10.25, -1.5, 50.965, 56.5, 10.145) mm3 12048.72 12338.98
+closed STL True 23376
+lid 1 True BoundBox (-7.215, -10.25, 7.1, 50.965, 56.5, 18) mm3 12788.0 13025.35
+closed STL True 41754
+done
