@@ -1,5 +1,7 @@
 # SG32 75 × 50 mm 強化入力フィルター
 
+[JLCDFM実行結果（部分配線・製造不可）](DFM.md)
+
 [電源の配線見直し・JLCDFM事前検査・C62の三次元解析](ROUTING.md)
 
 [回路図](sg32.kicad_sch) ｜ [部分配線](sg32.kicad_pcb) ｜ [BOM](BOM-without-J1.csv) ｜ [元の検討版](../README.md)
