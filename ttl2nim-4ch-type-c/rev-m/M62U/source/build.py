@@ -34,7 +34,8 @@ for j in range(1,5):
    v='VAMP' if typ=='P' else 'VNEG'
    s='\n'.join(l for l in s.splitlines() if not l.startswith('(text "'+v+'"(exclude_from_sim no)(at '+('165.1 ' if typ=='P' else '209.55 ')))+'\n'
 p.write_text(s,encoding='utf8')
-p=p.with_suffix('.kicad_pcb').resolve();b=k.LoadBoard(str(p))
+p=p.with_suffix('.kicad_pcb').resolve();p.write_bytes(p.read_bytes().replace(b'Jan. 2, 2027',b'Jan. 3, 2027'))
+b=k.LoadBoard(str(p))
 def pt(x,y):return k.VECTOR2I(round((x+87.125)*1e6),round((y+46.5)*1e6))
 def xy(a):return round(a.x/1e6-87.125,5),round(a.y/1e6-46.5,5)
 def code(n):return b.FindNet(n if n=='GND' else '/'+n).GetNetCode()

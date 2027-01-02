@@ -35,7 +35,9 @@ CH1を固定して単独・同期・他3本を±0.25、±0.5、±1、±2 nsず�
 
 KiCad 10の[DRC・回路図照合](pcb/parity.rpt)と[ERC](schematics/erc.rpt)で違反・未配線ゼロ。対象外の項目はレポート参照。[四隅の離隔](pcb/clearance.txt)と[M62Tのケース](../M62T/case/)を使用した[干渉計算](case/mechanical.log)を確認。変更・追加受動部品は2.2×1.22×1.25 mmの箱で近似し、ケース・金具・端子まで最小1.85 mm。造形公差や組立荷重は未検証。
 
-[JLCDFM検査](https://jlcdfm.com/viewer?pcbUploadFileId=662278452746604546)には[Gerber](dfm/M62U-gerber.zip)、[BOM](assembly/M62U-BOM.csv)、[CPL](assembly/M62U-CPL.csv)を使用。表面GNDのパッド直結を外し開口警告4件を解消。PCBはDanger 0、Warning 22。内訳は[LEMOと測定点の近接](dfm/tht.csv)16件と長穴幅6件。SMTはDanger 0、Warning 0、外形突出0。追加抵抗はC22936。品番照合は在庫・実装可否の確約を含まない。NPTHファイルはNonPlated指定だが画面上はPlatedのため製造前に穴区分、長穴幅、手付け穴と測定点の保護を確認する。
+裏面シルクは上段「By NK & Codex」、下段「Jan. 3, 2027」。[現行Gerber](dfm/M62U-gerber.zip)は日付の数字のみ変更し、KiCadで再検査。日付変更後のJLCDFMは未実施。
+
+[日付変更前のJLCDFM検査](https://jlcdfm.com/viewer?pcbUploadFileId=662278452746604546)には[変更前のGerber](https://github.com/nobukoba/electronics/blob/bcf7829114ac8be267d21edda466d7be7d33c287/ttl2nim-4ch-type-c/rev-m/M62U/dfm/M62U-gerber.zip)、[BOM](assembly/M62U-BOM.csv)、[CPL](assembly/M62U-CPL.csv)を使用。表面GNDのパッド直結を外し開口警告4件を解消。PCBはDanger 0、Warning 22。内訳は[LEMOと測定点の近接](dfm/tht.csv)16件と長穴幅6件。SMTはDanger 0、Warning 0、外形突出0。追加抵抗はC22936。品番照合は在庫・実装可否の確約を含まない。NPTHファイルはNonPlated指定だが画面上はPlatedのため製造前に穴区分、長穴幅、手付け穴と測定点の保護を確認する。
 
 ## 再現
 
