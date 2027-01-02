@@ -1,0 +1,6 @@
+revision,channel,minus100,zero,plus100,low_ns,expected
+ROUTE4,CH09,4,4,4,1.3,candidate
+ROUTE4,CH09,4,4,4,0.78,short
+ROUTE4,CH09,2,4,4,0,edges
+ROUTE4,CH09,4,4,4,,missing
+ROUTE3,CH09,4,4,4,1.3,revision
