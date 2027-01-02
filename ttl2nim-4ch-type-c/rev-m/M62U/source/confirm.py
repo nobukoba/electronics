@@ -4,7 +4,14 @@ r=Path(os.environ['REV'])/'M62U'
 old=zipfile.ZipFile('previous-gerber.zip')
 g=zipfile.ZipFile('M62U-gerber.zip')
 assert len(g.namelist())==12
-assert all(g.read(f)==old.read(f) for f in old.namelist() if not f.endswith('gbo'))
+def norm(z,f):
+ return [l for l in z.read(f).splitlines() if b'CreationDate' not in l and b'Created by' not in l and b'DRILL file' not in l]
+for f in old.namelist():
+ if f.endswith(('gts','gbs','gtp','gm1','NPTH.drl')):assert norm(g,f)==norm(old,f),f
+ if f.endswith('-PTH.drl'):
+  assert set(norm(old,f))-set(norm(g,f))=={b'X6.9Y56.4'}
+  assert set(norm(g,f))-set(norm(old,f))=={b'X7.06Y56.4'}
+
 def data(ext):return g.read(next(x for x in g.namelist() if x.endswith(ext))).decode().replace('\r','')
 def coords(l):
  a,b=re.match(r'X(-?\d+)Y(-?\d+)',l).groups()
@@ -15,15 +22,18 @@ def segs(seq):
    q=coords(l)
    if 'D01' in l:yield sh.LineString([p,q])
    p=q
-def mark(ext):
+def strokes(ext):
  a=data(ext)
- d=re.search(r'%ADD(\d+)C,0.150000',a)[1]
- lines=list(segs(a.split('\nD'+d+'*\n')[-1].splitlines()))
- print(ext,d,len(lines));assert len(lines)==25
- return sh.union_all(lines).buffer(.075)
+ d=re.search(r'%ADD(\d+)C,0.180000',a)[1]
+ segments=list(segs(re.split(r'\nD\d+\*',a.split('\nD'+d+'*\n')[-1])[0].splitlines()))
+ return [s for s in segments if any(s.distance(sh.Point(x,y))<3.5 for x in [3.45,50.05] for y in [3.7,56.6])]
+def mark(ext):
+ lines=strokes(ext)
+ print(ext,len(lines));assert len(lines)==24
+ return sh.union_all(lines).buffer(.09)
 h=mark('gto')
-assert h.equals(mark('gbo'))
-print('Matched top/bottom hex outlines, 25 strokes per layer. Non-silk layers identical.')
+assert h.equals(mark('gbo')) and len(h.geoms)==4 and all(len(p.interiors)==1 for p in h.geoms)
+print('Matched top/bottom hex outlines, 24 strokes per layer.')
 def report(name,m,lim):
  g=h.distance(m)
  print(name,round(g,5))

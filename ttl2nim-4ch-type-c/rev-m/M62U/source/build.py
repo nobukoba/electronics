@@ -132,6 +132,9 @@ trace('GND',(24.905,32.27),(24.9,32.275),(23.475,32.275))
 place('C84',31.6,30.96,0)
 trace('VNEG',(30.825,30.96),(29.8,30.96));via('VNEG',29.8,30.96)
 trace('GND',(32.375,30.96),(33.355,30.96));via('GND',33.355,30.96)
+stitch=[t for t in b.GetTracks() if isinstance(t,k.PCB_VIA) and t.GetNetname()=='GND' and xy(t.GetPosition())==(4.9,1.45)]
+assert len(stitch)==1
+stitch[0].SetPosition(pt(5.06,1.45))
 k.ZONE_FILLER(b).Fill(b.Zones());k.SaveBoard(str(p),b)
 for ext in ['BOM','CPL']:
  rows=list(csv.reader(open('../M62T/M62T-'+ext+'.csv')))

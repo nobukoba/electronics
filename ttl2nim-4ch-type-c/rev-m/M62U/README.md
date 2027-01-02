@@ -40,18 +40,17 @@ CH1を固定して単独・同期・他3本を±0.25、±0.5、±1、±2 nsず�
 - [形状](case/shape.log)と[再読込検査](case/check.log)で各半体1ソリッド、STL閉形状、上下と端子・金具の体積干渉ゼロ。基板周囲に片側0.20 mmを加えた挿入経路も干渉なし。組立STEPは端子と金具中心の簡略モデル。
 - USB樹脂部14.4 × 7.52 mmとDC外径14 mmを個別に確認。各方向に0.25 mm拡大した条件でケースとの最小距離はUSB 0.239 mm、DC 0.05 mm。DC側は実プラグと造形公差の確認が必要。
 - 単体基板の積層時はM2対辺4 mm以下を想定。ケース収納時はスペーサーを外し、上下と基板を皿ネジとナットで共締めする。四隅の穴中心は板端から左右3.45 mm、上下3.70 mm。積層時の工具と偏心を含む半径3.35 mmの円筒は端子まで最小0.50 mm。工具の実測は未実施。
-- [両面の六角形](dfm/silk-check.txt)は幅0.15 mm。座面禁止範囲の半径3.00 mmに対し、線内縁は3.02 mm以上。板端まで0.265 mm以上。H1のUSB側だけビアから離すため両面とも0.88 mmを空けた。4層銅箔・マスク・ドリル・ペースト・外形は前回と同一。
+- [四隅の六角形と想定金具の比較](pcb/M62U-spacer.png)では白線がシルク、グレーが対辺4.00 mm、対角4.62 mmのM2金具。白線の左右の中心間隔は6.20 mm。回転半径2.31 mmに遊び0.25、位置・部品差0.20、組立余裕0.15 mmを加えて2.91 mm。半径3 mmを空けた。線幅0.18 mmで内縁半径は最小3.0099 mm、板端まで0.260 mm。シルクは組立目安。金具の実寸は購入時に確認する。
+- H1脇のGNDビアを基板左上基準で (6.90, 3.90) から (7.06, 3.90) mmに移し、表裏全8か所の輪郭を閉じた。[Gerber照合](dfm/silk-check.txt)で穴と線の最小隙間0.270 mm。J9シールドパッドとビアランド間は0.21 mm。過去の回路計算と解析用座標は移動前のもの。
 
 ## 基板と実装
 
 KiCad 10の[DRC・回路図照合](pcb/parity.rpt)と[ERC](schematics/erc.rpt)で違反・未配線ゼロ。対象外の項目はレポート参照。[四隅の離隔](pcb/clearance.txt)と[M62Uのケース](case/)を使用した[干渉計算](case/mechanical.log)を確認。変更・追加受動部品は2.2×1.22×1.25 mmの箱で近似し、ケース・金具・端子まで最小1.85 mm。造形公差や組立荷重は未検証。
 
-裏面シルクは上段「By NK & Codex」、下段「Jan. 3, 2027」。[現行Gerber](dfm/M62U-gerber.zip)は表裏両方のシルクを含む12ファイル。日付と六角形の変更後はKiCadとGerberで再検査。JLCDFMは更新前の結果。
-
-[日付変更前のJLCDFM検査](https://jlcdfm.com/viewer?pcbUploadFileId=662278452746604546)には[変更前のGerber](https://github.com/nobukoba/electronics/blob/bcf7829114ac8be267d21edda466d7be7d33c287/ttl2nim-4ch-type-c/rev-m/M62U/dfm/M62U-gerber.zip)、[BOM](assembly/M62U-BOM.csv)、[CPL](assembly/M62U-CPL.csv)を使用。表面GNDのパッド直結を外し開口警告4件を解消。PCBはDanger 0、Warning 22。内訳は[LEMOと測定点の近接](dfm/tht.csv)16件と長穴幅6件。SMTはDanger 0、Warning 0、外形突出0。追加抵抗はC22936。品番照合は在庫・実装可否の確約を含まない。NPTHファイルはNonPlated指定だが画面上はPlatedのため製造前に穴区分、長穴幅、手付け穴と測定点の保護を確認する。
+裏面シルクは上段「By NK & Codex」、下段「Jan. 3, 2027」。[現行Gerber](dfm/M62U-gerber.zip)は表裏両方のシルクを含む12ファイル。2027-01-03 00:49 JSTに[最終版JLCDFM](https://jlcdfm.com/viewer?pcbUploadFileId=662295458518466561)の結果を記録。入力ZIP、[BOM](assembly/M62U-BOM.csv)、[CPL](assembly/M62U-CPL.csv)のハッシュは[一覧](SHA256SUMS)を参照。4層、表面実装データ31品種・115点、LEMO手付け除外。表示行のDanger / Warning / Good合計はPCB 0 / 22 / 831、SMT 0 / 0 / 53。Goodは表示上限を含み、全数を示さない。初回0.15 mmの線幅警告48件は0.18 mmで解消。最終の線幅は0 / 0 / 74、シルク対穴は0 / 0 / 7、ビア対パッドは0 / 0 / 3。残りは[LEMOと測定点の近接](dfm/tht.csv)16件と長穴幅6件。NPTHはデータでNonPlated、画面でPlated。製造前に穴区分、長穴幅、手付け穴と測定点の保護を確認する。
 
 ## 再現
 
-sourceを作業用M62Uにコピーし、隣のM62Tに旧基板ZIP・BOM・CPLを配置。KiCad 10 Pythonでbuild.py、inspect_pcb.py、copper.pyを実行。PowerShellの変数cli、pyにKiCad CLIとPythonを指定しexport.ps1を実行。tht.pyにはShapely 2を使う。隣のM62Tに旧組立のfit.stepを置き、FreeCAD Pythonでsmooth.py、check.pyの順に実行。両版のtiming/layout.jsonを用意しmech.pyを実行。confirm.pyの比較用previous-gerber.zipはc1d9da5のM62U-gerber.zipを使う。
+sourceを作業用M62Uにコピーし、隣のM62Tに旧基板ZIP・BOM・CPLを配置。KiCad 10 Pythonでbuild.py、inspect_pcb.py、copper.pyを実行。PowerShellの変数cli、pyにKiCad CLIとPythonを指定しexport.ps1を実行。tht.pyにはShapely 2を使う。隣のM62Tに旧組立のfit.stepを置き、FreeCAD Pythonでsmooth.py、check.pyの順に実行。両版のtiming/layout.jsonを用意しmech.pyを実行。confirm.pyの比較用previous-gerber.zipは5b2cc1aのM62U-gerber.zipを使う。
 
 回路解析の環境とTIモデルは[前版の手順](../M62T/analysis/timing/)を参照。REVはrev-m、KIBINはKiCadのbin、TI_MODELSはTIアーカイブのディレクトリ。simulation.zipを展開しtiming内に空のfinalを作り、timingからrunfinal.py、post.py、detail.pyの順で実行する。既存JSONを再利用するため再計算時は新しい作業先を使う。
