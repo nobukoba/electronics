@@ -1,0 +1,19 @@
+extra mm2 66.79750000000008
+old base collision mm3 62.79278103702039
+base True 1 BoundBox (-7.215, -4.5, 2, 50.965, 53.5, 12.2)
+PCB extension-base 0.0 0.3
+USB boot-base 0.0 0.3059
+DC boot-base 0.0 0.3
+lid True 1 BoundBox (-7.215, -4.5, 7.1, 50.965, 53.5, 18)
+PCB extension-lid 0.0 0.3
+USB boot-lid 0.0 0.3
+DC boot-lid 0.0 0.3
+halves 0.0 0.0
+standard boot interference mm3 10.758000000000099
+PCB-long USB boot 0.0 0.3
+optional trim-standard boot 0.0 0.3
+trim mm2 11.342500000000033
+PCB-DC boot 0.0 0.35
+PCB extension-components 0.0 0.0
+PCB extension-hardware 0.0 1.0308
+vertical drop 0.0 0.3

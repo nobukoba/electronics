@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" width="900" height="390">
+<rect width="900" height="390" fill="#f7fafb"/>
+<g font-family="sans-serif" font-size="15" fill="#173746">
+<text x="35" y="34" font-size="21" font-weight="bold">M62R　電源端子側の基板外形</text>
+<text x="865" y="32" text-anchor="end">単位 mm　部品面から見た図</text>
+<g transform="translate(45 147) scale(16)">
+<path d="M0 8V0H3.3L5.5 -2.2H18.1L18.35 -2.45H31.85L34.3 0H49.5V8" fill="#d4eae4" stroke="#08715c" stroke-width=".12"/>
+<path d="M0 0H49.5" stroke="#527677" stroke-dasharray=".36 .25" stroke-width=".09"/>
+<g fill="white" stroke="#08715c" stroke-width=".11"><circle cx="2.25" cy="2.25" r="1.25"/><circle cx="47.25" cy="2.25" r="1.25"/></g>
+<path d="M4.65 -1.35H18.375V-2.45" fill="none" stroke="#c45124" stroke-dasharray=".3 .17" stroke-width=".105"/>
+<g fill="#234762"><rect x="5.98" y="-1.25" width="8.94" height="6.9" rx=".24"/><rect x="20.8" y="-1.5" width="10.1" height="9" rx=".20"/></g>
+<path stroke="#08715c" stroke-width=".1" d="M10.45 -2.2V-4M25.85 -2.45V-4"/>
+</g>
+<text x="212" y="75" text-anchor="middle">延長 2.20</text><text x="459" y="75" text-anchor="middle">延長 2.45</text>
+<g text-anchor="middle" fill="white" font-weight="bold"><text x="212" y="172">J9　USB-C</text><text x="212" y="202">Good　0.94</text><text x="459" y="172">J10　DC</text><text x="459" y="202">Good　0.95</text></g>
+<text x="610" y="139">旧基板端</text><text x="613" y="230">取付穴位置は変更なし</text>
+<text x="45" y="309" fill="#ad4119">橙破線　プラグ樹脂部が当たる場合の後加工位置（検査対象外）</text>
+<text x="45" y="338">未加工時はUSB-Cの金属シェル先端から樹脂部まで、完全挿入時に1.25 mm以上の隙間を想定。</text>
+<text x="45" y="365">後加工案は旧基板端から1.35 mmを残す。銅箔・部品を避け、実物で着座を確認。</text>
+</g></svg>
