@@ -25,18 +25,14 @@ ngspiceの集中定数感度試験。ACは5 Ω負荷、100 Hz～30 MHzで200点/
 
 ## 裏面シルク
 
-R6の rcnp-header.svg から基板用にRCNPロゴを生成し、その下に「By NK & Codex」と「Jan. 2, 2027」を配置。下図は裏面シルクGerberを基板裏から見た拡大図。緑は表示用。KiCad 10、gerbonara、Shapelyを使って proof.py を実行し、続いてMatplotlibで render.py を実行すると再生成できる。
+R6の rcnp-header.svg から基板用にRCNPロゴを生成し、その下に「By NK & Codex」と「Jan. 2, 2027」を配置。下図は裏面シルクGerberを基板裏から見た拡大図。緑は表示用。KiCad 10、fontTools, gerbonara、Shapelyを使って proof.py を実行し、続いてMatplotlibで render.py を実行すると再生成できる。
 
 ![裏面シルクの拡大図](rear-silk.png)
 
-### 基板用ロゴの調整
+### 公式ロゴ
 
-- 必須の変更はケース用の太字補正を外すこと。silk_logo.py（fontTools、Shapely）で元SVGの図形の輪郭を0.09 mm内側に寄せ、細いセリフを残すため文字だけ0.02 mm外に広げた。生成済みの silk_logo.json を markings.py から読む。幅13.56 mm、図形の代表線幅0.54 mm。インク面積は54.65から40.17 mm²に減少。
-- 細線の欠けや太りに対し、Gerberの各輪郭を±0.08 mm動かしても5図形と内部の抜き8か所を保つことを追加確認。マスク開口とビア穴までの最短距離はそれぞれ2.37、0.56 mmで検討基準0.15 mm以上。実際の印刷精度は未確認。
-- 署名、日付、配線は維持。造形条件の異なるケースは変更対象外。KiCadの違反・回路図との差異は各0件。未配線417件の検討版。
+[RCNP公式ヘッダー](https://www.rcnp.osaka-u.ac.jp/ja/common/img/head_logo.svg) の先頭パスとR6保存版の一致を確認し、silk_logo.py でパスのハッシュを検査。シンボルと文字をまとめて幅13.56 mmに等比変換。線幅補正、文字間隔の調整は行わない。旧位置ではビアに重なるため全体を0.85 mm上へ移動。署名、日付、ケース、配線は変更なし。
 
-### 公式図との照合と切れ込み修正
+silk_logo.py で silk_logo.json を再生成可能。proof.py で曲線を折れ線化した公式図と裏面Gerberを照合。Nの一点で差が約0.00226 mmあり、全体の輪郭差0.003 mm未満、面積差（対称差）0.0001 mm²未満を確認。輪郭を±0.08 mm動かしても5図形と内部の抜き8か所を維持。マスク開口まで0.88 mm、ビア穴まで0.62 mm、文字間0.23 mm以上。実印刷は未確認。未配線417件の検討版。
 
-[RCNP公式ヘッダー](https://www.rcnp.osaka-u.ac.jp/ja/common/img/head_logo.svg) の先頭パスとR6保存版の先頭パスが一致することを確認。前版は細線化で左下の交差部に切れ込み、右上などに段差が生じた。連結性の検査だけでは検出できなかった。SVG曲線の微小な折れを最大0.005 mmの許容差で整理してから細線化し、外周16頂点と内部6か所の頂点数を検査する。Gerberと設計輪郭の差は0.001 mm未満。上端の開きは原図通り。実印刷は未確認。
-
-![左が公式シンボル、右が修正後の裏面Gerber](official-vs-gerber.png)
+![左が公式ロゴ、右が裏面Gerber](official-vs-gerber.png)

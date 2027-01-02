@@ -22,12 +22,18 @@ with tempfile.TemporaryDirectory() as td:
    q=p.buffer(d)
    assert not q.is_empty and q.geom_type=='Polygon' and len(q.interiors)==len(p.interiors)
  from shapely.affinity import scale,translate
- emblem,=[p for p in logo if len(p.interiors)==6]
- rings=json.loads(Path('silk_logo.json').read_text())[-1]
- expected=translate(scale(Polygon(rings[0],rings[1:]),-1,-1,origin=(0,0)),137.5,-75.1)
- error=expected.boundary.hausdorff_distance(emblem.boundary)
- print('emblem boundary error mm',error)
- assert error < .001
+ from silk_logo import official
+ raw=official()
+ expected=translate(scale(raw,-1,-1,origin=(0,0)),137.5,-74.25)
+ actual=unary_union(logo)
+ error=expected.boundary.hausdorff_distance(actual.boundary)
+ print('official boundary error mm',error)
+ assert error < .003
+ assert expected.symmetric_difference(actual).area < .0001
+ assert min(p.distance(q) for i,p in enumerate(logo) for q in logo[i+1:])>=.15
+ def rings_of(g):
+  return [[[list(pt) for pt in r.coords] for r in [p.exterior,*p.interiors]] for p in g.geoms]
+ Path('comparison.json').write_text(json.dumps([rings_of(raw),rings_of(translate(scale(actual,-1,-1,origin=(0,0)),137.5,-74.25))]))
  print('ink area',sum(p.area for p in logo))
  print('gap',min(p.distance(q) for i,p in enumerate(logo) for q in logo[i+1:]))
  ink=unary_union(shapes)

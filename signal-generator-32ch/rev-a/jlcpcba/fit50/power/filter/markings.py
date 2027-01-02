@@ -22,7 +22,7 @@ def markings():
             hole=poly.NewHole() if j else -1
             assert ring[0]==ring[-1]
             for x,y in ring[:-1]:
-                poly.Append(round((137.5-x)*1e6),round((75.1+y)*1e6),0,hole)
+                poly.Append(round((137.5-x)*1e6),round((74.25+y)*1e6),0,hole)
         poly.Fracture()
         assert poly.OutlineCount()==1 and poly.HoleCount(0)==0
         path=poly.Outline(0)
