@@ -1,0 +1,11 @@
+M3 length; minimum head recess, nut recess, tip recess, tip beyond nut, usable thread across nut (mm)
+20 0.3 2.6 5.35 -4.25 0
+22 0.3 2.6 3.35 -2.25 0
+25 0.3 2.6 0.35 0.75 2.2
+26 0.3 2.6 -0.65 1.75 2.2
+28 0.3 2.6 -2.65 3.75 2.2
+H1 3.469999999999999 46.71 nominal min gap (bounding boxes) pad (0.6163, 'R38', '2') fab (0.8093, 'R38')
+H2 71.53 46.71 nominal min gap (bounding boxes) pad (0.7568, 'C56', '2') fab (1.1088, 'C56')
+H3 71.53 3.2900000000000063 nominal min gap (bounding boxes) pad (3.6428, 'J1', '') fab (1.9, 'J1')
+H4 3.469999999999999 3.2900000000000063 nominal min gap (bounding boxes) pad (3.6428, 'J1', '') fab (1.9, 'J1')
+Stock board range 1.5384 +/-10%: nominal total shims 0.10775999999999986 0.41544000000000003

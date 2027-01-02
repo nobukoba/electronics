@@ -1,0 +1,135 @@
+lid 32 vents, 724.605 mm2, 16.47%
+base 24 vents, 747.933 mm2, 17.00%
+case halves: 0.0000000 mm3
+cover approach +0.1: 0.0000000 mm3
+cover approach +0.5: 0.0000000 mm3
+cover approach +0.95: 0.0000000 mm3
+cover approach +1.2: 0.0000000 mm3
+cover approach +2.0: 0.0000000 mm3
+cover approach +6.0: 0.0000000 mm3
+cover approach +20.0: 0.0000000 mm3
+M3 shaft 5.97,5.79: 0.0000000 mm3
+M3 PCB 5.97,5.79: 0.0000000 mm3
+nut 5.97,5.79: 0.0000000 mm3
+seat 5.97,5.79: 0.0000000 mm3
+access 5.97,5.79: 0.0000000 mm3
+driver 5.97,5.79: 0.0000000 mm3
+M3 shaft 74.03,5.79: 0.0000000 mm3
+M3 PCB 74.03,5.79: 0.0000000 mm3
+nut 74.03,5.79: 0.0000000 mm3
+seat 74.03,5.79: 0.0000000 mm3
+access 74.03,5.79: 0.0000000 mm3
+driver 74.03,5.79: 0.0000000 mm3
+M3 shaft 5.97,49.21: 0.0000000 mm3
+M3 PCB 5.97,49.21: 0.0000000 mm3
+nut 5.97,49.21: 0.0000000 mm3
+seat 5.97,49.21: 0.0000000 mm3
+access 5.97,49.21: 0.0000000 mm3
+driver 5.97,49.21: 0.0000000 mm3
+M3 shaft 74.03,49.21: 0.0000000 mm3
+M3 PCB 74.03,49.21: 0.0000000 mm3
+nut 74.03,49.21: 0.0000000 mm3
+seat 74.03,49.21: 0.0000000 mm3
+access 74.03,49.21: 0.0000000 mm3
+driver 74.03,49.21: 0.0000000 mm3
+nominal PCB: 0.0000000 mm3
+PCB edge allowance: 0.0000000 mm3
+R5 envelope vs R14 resin KEL: 53.84800 mm3
+R5 envelope vs R14 resin DC: 8.61300 mm3
+R5 envelope vs R14 resin USB: 4.71540 mm3
+KEL nominal assembled: 0.0000000 mm3
+KEL lowered into base: 0.0000000 mm3
+KEL lid lowered: 0.0000000 mm3
+DC nominal assembled: 0.0000000 mm3
+DC lowered into base: 0.0000000 mm3
+DC lid lowered: 0.0000000 mm3
+USB nominal assembled: 0.0000000 mm3
+USB lowered into base: 0.0000000 mm3
+USB lid lowered: 0.0000000 mm3
+R5 envelope vs R14 resin KEL ejectors: 0.00000 mm3
+R5 envelope vs R14 resin DC grip: 15.24000 mm3
+R5 envelope vs R14 resin USB grip: 0.00000 mm3
+USB exposed stem to resin: 0.0000000 mm3
+USB exposed stem to PCB: 0.0000000 mm3
+USB exposed stem gap to PCB 0.500 mm
+DC exposed stem to resin: 0.0000000 mm3
+DC exposed stem to PCB: 0.0000000 mm3
+DC exposed stem gap to PCB 3.750 mm
+USB shell +/-0.25 resin: 0.0000000 mm3
+USB shell remaining resin clearance 0.150 mm
+DC shell +/-0.25 resin: 0.0000000 mm3
+DC shell remaining resin clearance 0.150 mm
+USB stem +/-0.25 resin: 0.0000000 mm3
+USB stem remaining resin clearance 0.420 mm
+USB stem +/-0.25 vs PCB: 0.0000000 mm3
+DC stem +/-0.25 resin: 0.0000000 mm3
+DC stem remaining resin clearance 1.900 mm
+DC stem +/-0.25 vs PCB: 0.0000000 mm3
+USB shoulder +/-0.25 resin: 0.0000000 mm3
+USB shoulder remaining resin clearance 0.250 mm
+USB shoulder +/-0.25 vs PCB: 0.0000000 mm3
+DC shoulder +/-0.25 resin: 0.0000000 mm3
+DC shoulder remaining resin clearance 0.200 mm
+DC shoulder +/-0.25 vs PCB: 0.0000000 mm3
+DC barrel 9.5 seated 9.0 insertion vs resin: 0.0000000 mm3
+DC barrel 9.5 seated 9.0 insertion vs PCB: 0.0000000 mm3
+USB outside mating face insertion vs resin: 0.0000000 mm3
+USB outside mating face insertion vs PCB: 0.0000000 mm3
+KEL ejectors sweep: 0.0000000 mm3
+DC grip sweep: 0.0000000 mm3
+USB grip sweep: 0.0000000 mm3
+KEL ejectors swept distance to resin 0.200 mm
+DC grip swept distance to resin 0.450 mm
+USB grip swept distance to resin 0.500 mm
+USB grip board: 0.0000000 mm3
+USB grip board separation 0.8499999999999943
+DC grip board: 0.0000000 mm3
+DC grip board separation 0.6999999999999993
+plug separation 3.0
+rear grips expanded: 0.0000000 mm3
+expanded plug separation 2.500 mm
+simultaneous rear plugs: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+KiCad USB STEP: 0.0000000 mm3
+USB BoundBox (27.93, 43.72, 7.55, 36.87, 51.5, 11.81)
+USB STEP in base: 0.0000000 mm3
+USB STEP lid +0.1: 0.0000000 mm3
+USB STEP lid +0.5: 0.0000000 mm3
+USB STEP lid +1: 0.0000000 mm3
+USB STEP lid +2: 0.0000000 mm3
+USB STEP lid +4: 0.0000000 mm3
+USB STEP lid +8: 0.0000000 mm3
+mark 0: verified full 1.00 mm engraving; remaining wall 1.4 mm
+mark 1: verified full 1.00 mm engraving; remaining wall 1.0 mm
+hardware 0: 0.0000000 mm3
+board vs hardware 0: 0.0000000 mm3
+hardware 1: 0.0000000 mm3
+board vs hardware 1: 0.0000000 mm3
+hardware 2: 0.0000000 mm3
+board vs hardware 2: 0.0000000 mm3
+hardware 3: 0.0000000 mm3
+board vs hardware 3: 0.0000000 mm3
+hardware 4: 0.0000000 mm3
+board vs hardware 4: 0.0000000 mm3
+hardware 5: 0.0000000 mm3
+board vs hardware 5: 0.0000000 mm3
+hardware 6: 0.0000000 mm3
+board vs hardware 6: 0.0000000 mm3
+hardware 7: 0.0000000 mm3
+board vs hardware 7: 0.0000000 mm3
+M3x25 D6x1.75 90deg Z1..26 AF5.5 nut Z2.75..5.15
+hardware vs connectors 0: 0.0000000 mm3
+screw/nut 0: 0.0000000 mm3
+hardware vs connectors 1: 0.0000000 mm3
+hardware vs connectors 2: 0.0000000 mm3
+screw/nut 2: 0.0000000 mm3
+hardware vs connectors 3: 0.0000000 mm3
+hardware vs connectors 4: 0.0000000 mm3
+screw/nut 4: 0.0000000 mm3
+hardware vs connectors 5: 0.0000000 mm3
+hardware vs connectors 6: 0.0000000 mm3
+screw/nut 6: 0.0000000 mm3
+hardware vs connectors 7: 0.0000000 mm3
+base BoundBox (0, 0, 0, 80, 55, 9.1) solid, 12.107 cm3
+lid BoundBox (0, 0, 8.2, 80, 55, 26.5) solid, 16.178 cm3

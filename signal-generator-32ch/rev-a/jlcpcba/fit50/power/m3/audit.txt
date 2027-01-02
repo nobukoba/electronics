@@ -1,0 +1,10 @@
+Unchanged tracks and vias 4006
+1 3.47 46.71 via edge from axis 3.5994 clearance from R3.16 0.4394
+2 71.53 46.71 via edge from axis 3.2134 clearance from R3.16 0.0534
+3 71.53 3.29 via edge from axis 7.2262 clearance from R3.16 4.0662
+4 3.47 3.29 via edge from axis 7.61 clearance from R3.16 4.45
+GND via centers in reference zone 195
+GND via centers in reference zone 195
+GND via centers in reference zone 195
+R38 (107545000, 66772500) 90.0 ['/RAW5', '/IN_DAMP']
+C78 (107650000, 62975000) 90.0 ['/IN_DAMP', '/GND']
