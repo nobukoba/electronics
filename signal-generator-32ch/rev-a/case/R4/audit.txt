@@ -1,0 +1,17 @@
+RCNP: depth 1.00, wall 1.40, separation 1.310
+  X 27.29: rolling D1.00 max contour error 0.0088, island inscribed diameters [1.743]
+  X 34.45: rolling D1.00 max contour error 0.0066, island inscribed diameters [2.176, 1.265, 2.183, 2.183, 2.001, 2.001]
+  X 37.68: rolling D1.00 max contour error 0.0080, island inscribed diameters []
+  X 48.05: rolling D1.00 max contour error 0.0091, island inscribed diameters []
+  X 59.76: rolling D1.00 max contour error 0.0088, island inscribed diameters [1.743]
+OUTPUT: depth 1.00, wall 1.00, separation 1.300
+  X 29.74: rolling D1.00 max contour error 0.0018, island inscribed diameters [3.009]
+  X 36.73: rolling D1.00 max contour error 0.0062, island inscribed diameters []
+  X 42.74: rolling D1.00 max contour error 0.0083, island inscribed diameters []
+  X 48.74: rolling D1.00 max contour error 0.0062, island inscribed diameters [1.46]
+  X 54.56: rolling D1.00 max contour error 0.0062, island inscribed diameters []
+  X 60.57: rolling D1.00 max contour error 0.0083, island inscribed diameters []
+lid: slot to fastener edge 3.236
+lid: 24 through slots 3.6 x 16.5, web 1.700, open area 1358.53 mm2 (18.57 percent)
+base: slot to fastener edge 10.741
+base: 12 through slots 3.2 x 18, web 2.300, open area 664.70 mm2 (9.09 percent)
