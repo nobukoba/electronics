@@ -1,0 +1,5 @@
+GND via centers in reference zone 195
+GND via centers in reference zone 195
+GND via centers in reference zone 195
+R38 (107545000, 66772500) 90.0 ['/RAW5', '/IN_DAMP']
+C78 (107650000, 62975000) 90.0 ['/IN_DAMP', '/GND']
