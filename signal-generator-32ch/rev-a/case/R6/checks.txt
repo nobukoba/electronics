@@ -1,0 +1,88 @@
+case halves: 0.0000000 mm3
+cover approach +0.1: 0.0000000 mm3
+cover approach +0.5: 0.0000000 mm3
+cover approach +0.95: 0.0000000 mm3
+cover approach +1.2: 0.0000000 mm3
+cover approach +2.0: 0.0000000 mm3
+cover approach +6.0: 0.0000000 mm3
+cover approach +20.0: 0.0000000 mm3
+M2 shaft 6.5,6.5: 0.0000000 mm3
+M2 PCB 6.5,6.5: 0.0000000 mm3
+nut 6.5,6.5: 0.0000000 mm3
+seat 6.5,6.5: 0.0000000 mm3
+access 6.5,6.5: 0.0000000 mm3
+driver 6.5,6.5: 0.0000000 mm3
+M2 shaft 6.5,70.5: 0.0000000 mm3
+M2 PCB 6.5,70.5: 0.0000000 mm3
+nut 6.5,70.5: 0.0000000 mm3
+seat 6.5,70.5: 0.0000000 mm3
+access 6.5,70.5: 0.0000000 mm3
+driver 6.5,70.5: 0.0000000 mm3
+M2 shaft 88.5,6.5: 0.0000000 mm3
+M2 PCB 88.5,6.5: 0.0000000 mm3
+nut 88.5,6.5: 0.0000000 mm3
+seat 88.5,6.5: 0.0000000 mm3
+access 88.5,6.5: 0.0000000 mm3
+driver 88.5,6.5: 0.0000000 mm3
+M2 shaft 88.5,70.5: 0.0000000 mm3
+M2 PCB 88.5,70.5: 0.0000000 mm3
+nut 88.5,70.5: 0.0000000 mm3
+seat 88.5,70.5: 0.0000000 mm3
+access 88.5,70.5: 0.0000000 mm3
+driver 88.5,70.5: 0.0000000 mm3
+nominal PCB: 0.0000000 mm3
+PCB edge allowance: 0.0000000 mm3
+R5 envelope vs R6 resin KEL: 53.84800 mm3
+R5 envelope vs R6 resin DC: 21.76000 mm3
+R5 envelope vs R6 resin USB: 6.02250 mm3
+KEL nominal assembled: 0.0000000 mm3
+KEL lowered into base: 0.0000000 mm3
+KEL lid lowered: 0.0000000 mm3
+DC nominal assembled: 0.0000000 mm3
+DC lowered into base: 0.0000000 mm3
+DC lid lowered: 0.0000000 mm3
+USB nominal assembled: 0.0000000 mm3
+USB lowered into base: 0.0000000 mm3
+USB lid lowered: 0.0000000 mm3
+R5 envelope vs R6 resin KEL ejectors: 0.00000 mm3
+R5 envelope vs R6 resin DC grip: 2.25750 mm3
+R5 envelope vs R6 resin USB grip: 24.35040 mm3
+KEL ejectors sweep: 0.0000000 mm3
+DC grip sweep: 0.0000000 mm3
+USB grip sweep: 0.0000000 mm3
+KEL ejectors swept distance to resin 0.200 mm
+DC grip swept distance to resin 0.450 mm
+USB grip swept distance to resin 0.300 mm
+simultaneous rear plugs: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+rear fastener access: 0.0000000 mm3
+KiCad USB STEP: 0.0000000 mm3
+USB BoundBox (27.53, 66.72, 7.55, 36.47, 74.5, 11.81)
+USB STEP in base: 0.0000000 mm3
+USB STEP lid +0.1: 0.0000000 mm3
+USB STEP lid +0.5: 0.0000000 mm3
+USB STEP lid +1: 0.0000000 mm3
+USB STEP lid +2: 0.0000000 mm3
+USB STEP lid +4: 0.0000000 mm3
+USB STEP lid +8: 0.0000000 mm3
+mark 0: verified full 1.00 mm engraving; remaining wall 1.4 mm
+mark 1: verified full 1.00 mm engraving; remaining wall 1.0 mm
+hardware 0: 0.0000000 mm3
+board vs hardware 0: 0.0000000 mm3
+hardware 1: 0.0000000 mm3
+board vs hardware 1: 0.0000000 mm3
+hardware 2: 0.0000000 mm3
+board vs hardware 2: 0.0000000 mm3
+hardware 3: 0.0000000 mm3
+board vs hardware 3: 0.0000000 mm3
+hardware 4: 0.0000000 mm3
+board vs hardware 4: 0.0000000 mm3
+hardware 5: 0.0000000 mm3
+board vs hardware 5: 0.0000000 mm3
+hardware 6: 0.0000000 mm3
+board vs hardware 6: 0.0000000 mm3
+hardware 7: 0.0000000 mm3
+board vs hardware 7: 0.0000000 mm3
+nominal M2x30 90 deg D4 head Z29.90; nut AF4 Z0.65..2.25; engagement 1.60, tip Z-0.10; fit feet
+base BoundBox (0, 0, 0, 95, 77, 9.1) solid, 20.291 cm3
+lid BoundBox (0, 0, 8.2, 95, 77, 30) solid, 26.227 cm3
