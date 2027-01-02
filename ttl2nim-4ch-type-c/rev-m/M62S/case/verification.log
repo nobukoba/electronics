@@ -1,0 +1,32 @@
+0 valid closed True True BoundBox (-7.22477, -7.95241, 1.99023, 50.9748, 55.1, 12.2)
+1 valid closed True True BoundBox (-7.22205, -7.95241, 7.09733, 50.972, 53.5048, 18.0048)
+slide 0.0
+board overlap 11 0.0
+board overlap 12 0.0
+board overlap 13 0.0
+board overlap 14 0.0
+board overlap 15 0.0
+board overlap 16 0.0
+board overlap 17 0.0
+board overlap 18 0.0
+board overlap 25 0.0
+board overlap 26 0.0
+board overlap 29 0.0
+board overlap 30 0.0
+board overlap 31 0.0
+board overlap 32 0.0
+board overlap 33 0.0
+board overlap 34 0.0
+board overlap 35 0.0
+tool/spacer -1.425 -1.75 3 (0.85, 15)
+tool/spacer -1.425 -1.75 3.35 (0.5, 15)
+tool/spacer -1.425 49.75 3 (1.53, 26)
+tool/spacer -1.425 49.75 3.35 (1.18, 26)
+tool/spacer 45.175 -1.75 3 (0.85, 18)
+tool/spacer 45.175 -1.75 3.35 (0.5, 18)
+tool/spacer 45.175 49.75 3 (7.85, 16)
+tool/spacer 45.175 49.75 3.35 (7.5, 16)
+USB 0 base lid pcb neighbor 0.675 0.781 0.65 3.6225
+DC 0 base lid pcb neighbor 0.3 0.3 0.35 3.3145
+USB 0.25 base lid pcb neighbor 0.3879 0.3879 0.4 3.2898
+DC 0.25 base lid pcb neighbor 0.05 0.05 0.1 2.9784
