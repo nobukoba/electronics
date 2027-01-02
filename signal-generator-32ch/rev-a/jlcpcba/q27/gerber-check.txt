@@ -1,0 +1,6 @@
+SG32-RevA-QUOTE-27.zip U1 196/196 Cu 0.40 mask 0.50 pitch 1.00
+nearest L4 drill to exposed pad, conservative box [(0.3, 2.85, 48.65), (0.3, 3.5, 48.65), (0.307, 5.85, 48.643)]
+slot centers [(7.8, 57.3), (12.5, 54.3), (12.5, 60.3), (25.18, 58.22), (25.18, 62.4), (33.82, 58.22), (33.82, 62.4)]
+minimum drill to top mask clearance and TP2/3/5 (0.14058, (39.5, 35.5)) [(0.21714, (70.8368, 55.0)), (0.21621, (73.1736, 55.0)), (0.21683, (77.8472, 55.0))]
+possible top mask vs drill overlaps []
+400 plated vias, 0.30 drill / 0.51 copper verified on six layers

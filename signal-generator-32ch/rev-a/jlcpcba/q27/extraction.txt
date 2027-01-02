@@ -1,0 +1,4 @@
+64 continuous routes. N - P (mm) [0.0, 0.0, -0.0, 0.0, -0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0]
+PASS XDC / board / provisional J1 mapping
+186 GND vias, all connected to three planes
+Q27 footprint positions and values preserved
