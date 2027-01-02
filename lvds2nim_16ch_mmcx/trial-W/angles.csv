@@ -1,0 +1,5 @@
+rev,layer,horizontal,vertical,45deg,other,total
+V,F.Cu,279,396,264,0,939
+V,B.Cu,172,162,316,0,650
+F,F.Cu,279,396,264,0,939
+F,B.Cu,172,162,316,0,650
