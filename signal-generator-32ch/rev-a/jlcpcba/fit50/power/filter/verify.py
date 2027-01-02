@@ -14,3 +14,6 @@ for n in ['C77','R19','R20']:
   assert d>.1
 date,=[t for t in b.GetDrawings() if isinstance(t,k.PCB_TEXT) and t.GetText()=='Jan. 2, 2027']
 assert date.GetLayer()==k.B_SilkS and date.IsMirrored()
+credit,=[t for t in b.GetDrawings() if isinstance(t,k.PCB_TEXT) and t.GetText()=='By NK & Codex']
+assert credit.GetLayer()==k.B_SilkS and credit.IsMirrored()
+assert sum(1 for t in b.GetDrawings() if isinstance(t,k.PCB_SHAPE) and t.GetLayer()==k.B_SilkS)==5

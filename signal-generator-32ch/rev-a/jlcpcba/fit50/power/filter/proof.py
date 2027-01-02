@@ -1,0 +1,22 @@
+"""Crop of the back as seen in a mirror of the Gerber XY view."""
+import tempfile,subprocess,json,re
+from pathlib import Path
+from gerbonara import GerberFile
+from shapely.geometry import box,LineString,Polygon,Point
+from shapely.ops import unary_union
+with tempfile.TemporaryDirectory() as td:
+ subprocess.run(['C:/Program Files/KiCad/10.0/bin/kicad-cli.exe','pcb','export','gerbers','--layers','B.Silkscreen','--subtract-soldermask','-o',td+'/','sg32.kicad_pcb'],check=True)
+ g=GerberFile.open(next(Path(td).glob('*.gbo')))
+ shapes=[];holes=[]
+ for o in g.objects:
+  if not o.polarity_dark:
+   (x,y),(X,Y)=o.bounding_box()
+   holes.append(box(x,y,X,Y))
+  elif type(o).__name__=='Region':shapes.append(Polygon(o.outline).buffer(0))
+  else:shapes.append(LineString([(o.x1,o.y1),(o.x2,o.y2)]).buffer(o.aperture.diameter/2))
+ ink=unary_union(shapes)
+ vias=[Point(float(x),-float(y)).buffer(.15) for x,y in re.findall(r'\(via\s+\(at ([\d.]+) ([\d.]+)',Path('sg32.kicad_pcb').read_text(encoding='utf8'))]
+ print('min mask, via drill gap mm',ink.distance(unary_union(holes)),ink.distance(unary_union(vias)))
+ assert min(ink.distance(unary_union(a)) for a in [holes,vias])>=.15
+ rings=[[[[-x,y] for x,y in r.coords] for r in [p.exterior,*p.interiors]] for p in ink.geoms]
+ Path('preview.json').write_text(json.dumps(rings))

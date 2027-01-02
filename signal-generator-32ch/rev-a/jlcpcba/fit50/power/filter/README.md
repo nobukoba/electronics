@@ -22,3 +22,9 @@ ngspiceの集中定数感度試験。ACは5 Ω負荷、100 Hz～30 MHzで200点/
 ## 再現
 
 このディレクトリでKiCad 10付属Pythonからbuild.pyを実行する。親の電源配線版とQ30から生成し、このフォルダの検討用KiCadファイルを上書きする。kicad-cli sch erc -o erc.txt sg32.kicad_sch と kicad-cli pcb drc --refill-zones --save-board --schematic-parity --all-track-errors -o drc.txt sg32.kicad_pcb の後、KiCad Pythonでverify.pyを実行。ngspiceとNumPyを使ってsweep.py、damping.py、fine.pyを実行する。
+
+## 裏面シルク
+
+R8ケースの marks.json からRCNPロゴを取り込み、その下に「By NK & Codex」と「Jan. 2, 2027」を配置。下図は裏面シルクGerberを基板裏から見た拡大図。緑は表示用。KiCad 10、gerbonara、Shapelyを使って proof.py を実行し、続いてMatplotlibで render.py を実行すると再生成できる。
+
+![裏面シルクの拡大図](rear-silk.png)

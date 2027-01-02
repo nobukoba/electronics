@@ -2,6 +2,7 @@
 from pathlib import Path
 import re,uuid,shutil
 import pcbnew as k
+from markings import markings
 base=Path('../../../q30')
 def new(m):return m[1]+str(uuid.uuid5(uuid.NAMESPACE_URL,'SG32:pi:'+m[2]))
 def ids(s):return re.sub(r'(\(uuid "?)([0-9a-f-]{36})',new,s)
@@ -43,7 +44,7 @@ date_mark = """	(gr_text "Jan. 2, 2027"
 	)
 """
 assert "\t(gr_line" in s and "Jan. 2, 2027" not in s
-s = s.replace("\t(gr_line",date_mark+"\t(gr_line",1)
+s = s.replace("\t(gr_line",markings()+date_mark+"\t(gr_line",1)
 Path('sg32.kicad_pcb').write_text(s,'utf8')
 b=k.LoadBoard('sg32.kicad_pcb')
 def v(x,y):return k.VECTOR2I(round((x+100)*1e6),round((y+60)*1e6))
