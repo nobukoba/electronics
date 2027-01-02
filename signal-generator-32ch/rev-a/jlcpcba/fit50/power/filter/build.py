@@ -28,6 +28,22 @@ def drop(m):
  if '(net "/FB1")' in a or '(net "/GND")' in a and 109<x<111.7 and 72<y<74.5:return ''
  return a
 s=re.sub(r'(?ms)^\t\((?:via|segment)\n.*?^\t\)$',drop,s)
+# Keep the revision date readable from the back of the board.
+date_mark = """	(gr_text "Jan. 2, 2027"
+		(at 137.5 90 0)
+		(layer "B.SilkS")
+		(uuid "60407ae8-097f-47d6-9684-68103b7427ec")
+		(effects
+			(font
+				(size 1.25 1.25)
+				(thickness 0.2)
+			)
+			(justify mirror)
+		)
+	)
+"""
+assert "\t(gr_line" in s and "Jan. 2, 2027" not in s
+s = s.replace("\t(gr_line",date_mark+"\t(gr_line",1)
 Path('sg32.kicad_pcb').write_text(s,'utf8')
 b=k.LoadBoard('sg32.kicad_pcb')
 def v(x,y):return k.VECTOR2I(round((x+100)*1e6),round((y+60)*1e6))

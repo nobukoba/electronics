@@ -12,3 +12,5 @@ for n in ['C77','R19','R20']:
   d=min(math.hypot(max(0,a.GetX()-t.GetPosition().x,t.GetPosition().x-a.GetRight()),max(0,a.GetY()-t.GetPosition().y,t.GetPosition().y-a.GetBottom()))/1e6-.255 for t in vias)
   print(n,pad.GetNetname(),'via land gap mm',round(d,4))
   assert d>.1
+date,=[t for t in b.GetDrawings() if isinstance(t,k.PCB_TEXT) and t.GetText()=='Jan. 2, 2027']
+assert date.GetLayer()==k.B_SilkS and date.IsMirrored()
