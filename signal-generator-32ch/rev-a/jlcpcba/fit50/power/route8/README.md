@@ -1,6 +1,6 @@
 # SG32 FIT50 ROUTE8B　2027-01-02
 
-[ROUTE7B](../route7/)からマスク開口と配線の間隔、シルクとパッドの間隔を修正。[JLCDFM最終結果](https://jlcdfm.com/viewer?pcbUploadFileId=662255322056876034)。検査専用ZIPにNPTH 8個を外形層として収録。発注保留。75×50 mm、6層、切り欠きなし、ケースR10と手持ちKEL J1の後付けを維持。
+[ROUTE7B](../route7/)からマスク開口と配線の間隔、シルクとパッドの間隔を修正。[JLCDFM最終結果](https://jlcdfm.com/viewer?pcbUploadFileId=662255322056876034)。検査専用ZIPにNPTH 8個を外形層として収録。発注保留。75×50 mm、6層、切り欠きなし、ケースは[R11](../../../../case/R11/)、手持ちKEL J1を後付け。[2台の見積もりと在庫](quote.md)。
 
 ## JLCDFMの表示件数
 
@@ -12,7 +12,7 @@
 |[ROUTE8 中間](https://jlcdfm.com/viewer?pcbUploadFileId=662254629074366466)|1|0|1 / 835 / 896|未実施|
 |ROUTE8B 最終|0|0|0 / 835 / 897|250 / 0 / 60|
 
-最終の Solder mask opening exposing trace と Silkscreen to pad は各0 / 0 / 50。PCB Warningの内訳はBGAパッド50、配線間隔152、線幅300、パッド間隔12、環状幅300、THTとSMD間隔17、長穴幅4。USB-Cの0.62 mm長穴は寸法維持。J2とJ3の端面距離は各1 mmでGood。BOM 38/38品種照合、CPL 136点の移動量・回転・面を旧版と照合済み。在庫確認・発注は未実施。
+最終の Solder mask opening exposing trace と Silkscreen to pad は各0 / 0 / 50。PCB Warningの内訳はBGAパッド50、配線間隔152、線幅300、パッド間隔12、環状幅300、THTとSMD間隔17、長穴幅4。USB-Cの0.62 mm長穴は寸法維持。J2とJ3の端面距離は各1 mmでGood。BOM 38/38品種照合、CPL 136点の移動量・回転・面を旧版と照合済み。在庫は見積時に確認。発注は未実施。
 
 SMT Danger は全てU1。端子の内外左右各50件が0.05 mm、重なり面積比50件が0.64。[AMD UG475 表A-1](https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content#page=337)に従い銅径0.40、マスク開口径0.50 mmを維持。ペースト径0.40 mmを含め最終Gerberで196端子照合。実装前に工場の判定が必要。
 
