@@ -26,7 +26,15 @@ def place(p, scale, x, y):
     p = af.translate(p,-(a+c)/2,-(b+d)/2)
     return af.translate(af.scale(p,scale,scale,origin=(0,0)),x,y)
 parts = [place(p,.193,x,4.70).buffer(.02,quad_segs=3) for p,x in zip(letters,[-5.32,-1.86,1.97,5.52])]
-parts.append(place(symbol,.19,0,-2.44).buffer(-.09,join_style='mitre'))
+# Remove sub-5 um SVG curve stubs before offsetting the straight edges.
+original = place(symbol,.19,0,-2.44)
+straight = original.simplify(.005)
+assert original.boundary.hausdorff_distance(straight.boundary) <= .005
+def corners(p):
+    return len(p.exterior.coords)-1, sorted(len(r.coords)-1 for r in p.interiors)
+emblem = straight.buffer(-.09,join_style='mitre')
+assert corners(straight) == corners(emblem) == (16,[4,4,4,6,6,6])
+parts.append(emblem)
 assert [len(p.interiors) for p in parts]==[1,0,0,1,6]
 for p in parts:
     print(p.bounds, p.buffer(-.08).geom_type,len(p.buffer(-.08).interiors))

@@ -21,6 +21,13 @@ with tempfile.TemporaryDirectory() as td:
   for d in [-.08,.08]:
    q=p.buffer(d)
    assert not q.is_empty and q.geom_type=='Polygon' and len(q.interiors)==len(p.interiors)
+ from shapely.affinity import scale,translate
+ emblem,=[p for p in logo if len(p.interiors)==6]
+ rings=json.loads(Path('silk_logo.json').read_text())[-1]
+ expected=translate(scale(Polygon(rings[0],rings[1:]),-1,-1,origin=(0,0)),137.5,-75.1)
+ error=expected.boundary.hausdorff_distance(emblem.boundary)
+ print('emblem boundary error mm',error)
+ assert error < .001
  print('ink area',sum(p.area for p in logo))
  print('gap',min(p.distance(q) for i,p in enumerate(logo) for q in logo[i+1:]))
  ink=unary_union(shapes)
