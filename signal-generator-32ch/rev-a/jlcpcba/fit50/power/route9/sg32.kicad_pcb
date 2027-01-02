@@ -28891,26 +28891,26 @@
 			)
 		)
 	)
-	(gr_text "Jan. 2, 2027"
-		(at 145 107.85 0)
+	(gr_text "Jan. 3, 2027"
+		(at 137 108.72 0)
 		(layer "B.SilkS")
 		(uuid "60407ae8-097f-47d6-9684-68103b7427ec")
 		(effects
 			(font
-				(size 1.25 1.25)
-				(thickness 0.2)
+				(size 1 1)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "By NK & Codex"
-		(at 129 107.85 0)
+		(at 137 107.15 0)
 		(layer "B.SilkS")
 		(uuid "6e15d2d7-0d67-4197-9e12-a5906d466ede")
 		(effects
 			(font
-				(size 1.4 1.4)
-				(thickness 0.22)
+				(size 1 1)
+				(thickness 0.17)
 			)
 			(justify mirror)
 		)

@@ -1,6 +1,12 @@
-# SG32 ROUTE9　2027-01-02
+# SG32 ROUTE9　2027-01-03
 
-[ROUTE8B](../route8/evaluation/)から帰路と投入時の過渡応答を改善。[KiCad基板](sg32.kicad_pcb)・[回路図](sg32.kicad_sch)・[JLCDFM最終検査](https://jlcdfm.com/viewer?pcbUploadFileId=662278811598671874)。未発注。KEL J1は手付け、接続は相手側配列照合後。
+[ROUTE8B](../route8/evaluation/)から帰路と投入時の過渡応答を改善。[KiCad基板](sg32.kicad_pcb)・[回路図](sg32.kicad_sch)・[1月2日版のJLCDFM検査](https://jlcdfm.com/viewer?pcbUploadFileId=662278811598671874)。未発注。KEL J1は手付け、接続は相手側配列照合後。
+
+## 1月3日の裏面シルク変更
+
+署名と日付を上下2行に配置。文字高1 mm、線幅0.17 mm。両ZIPを再生成し、KiCad DRC・未配線・回路図差異0件。銅箔・マスク・穴位置は変更なし。以下のオンライン検査は変更前の結果。再入稿は未実施。
+
+![裏面シルクとマスク開口](silk.png)
 
 ## 変更方針と結果
 
