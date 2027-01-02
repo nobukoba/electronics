@@ -1,0 +1,17 @@
+edge +/- 0.1 xy shift +/- 0 overlap mm3 0.0 gap 0.35
+edge +/- 0.1 xy shift +/- 0.1 overlap mm3 0.0 gap 0.3
+edge +/- 0.1 xy shift +/- 0.25 overlap mm3 0.0 gap 0.15
+USB shoulder min gap 0.75 DC shoulder 0.6
+edge +/- 0.2 xy shift +/- 0 overlap mm3 0.0 gap 0.3
+edge +/- 0.2 xy shift +/- 0.1 overlap mm3 0.0 gap 0.2
+edge +/- 0.2 xy shift +/- 0.25 overlap mm3 0.0 gap 0.05
+USB shoulder min gap 0.65 DC shoulder 0.5
+KEL nominal gap 0.3
+KEL xy shift +/- 0.1 overlap mm3 0.0 gap 0.2
+KEL xy shift +/- 0.25 overlap mm3 0.0 gap 0.05
+J3 nominal gap 0.4
+J3 xy shift +/- 0.1 overlap mm3 0.0 gap 0.3
+J3 xy shift +/- 0.25 overlap mm3 0.0 gap 0.15
+J2 nominal gap 0.4
+J2 xy shift +/- 0.1 overlap mm3 0.0 gap 0.3
+J2 xy shift +/- 0.25 overlap mm3 0.0 gap 0.15

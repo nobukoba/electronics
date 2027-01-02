@@ -1,0 +1,9 @@
+sg32-F_Mask.gts 700 nearest via [62.1 24.8] hole to opening 0.27082 land to opening 0.16582 mm
+sg32-B_Mask.gbs 83 nearest via [40.   9.4] hole to opening 0.33302 land to opening 0.22802 mm
+sg32-F_Paste.gtp 607 nearest via [35.552 43.05 ] hole to opening 0.30919 land to opening 0.20419 mm
+sg32-F_Cu.gtl min edge gap 0.675 minus 0.2 0.475
+sg32-In1_Cu.g1 min edge gap 0.5005 minus 0.2 0.3005
+sg32-In2_Cu.g2 min edge gap 0.5005 minus 0.2 0.3005
+sg32-In3_Cu.g3 min edge gap 0.745 minus 0.2 0.545
+sg32-In4_Cu.g4 min edge gap 0.5005 minus 0.2 0.3005
+sg32-B_Cu.gbl min edge gap 0.745 minus 0.2 0.545
