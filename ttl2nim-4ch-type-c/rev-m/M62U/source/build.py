@@ -140,3 +140,5 @@ for ext in ['BOM','CPL']:
    if row[0]=='1R':row[1]+=','+','.join(names)
  else:rows=[placed.get(r[0],r) for r in rows]+[placed[n] for n in names]
  with open('M62U-'+ext+'.csv','w',newline='') as f:csv.writer(f).writerows(rows)
+import runpy
+runpy.run_path('hex.py')

@@ -1,0 +1,8 @@
+gto 10 25
+gbo 12 25
+Matched top/bottom hex outlines, 25 strokes per layer. Non-silk layers identical.
+edge 0.265
+rotation 3.02
+via drill 0.33727
+gts mask bounds 0.65
+gbs mask bounds 0.955
