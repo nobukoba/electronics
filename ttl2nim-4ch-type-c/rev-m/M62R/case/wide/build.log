@@ -1,0 +1,24 @@
+tool to hardware 1.6
+base volume removed 3.38798 bbox BoundBox (-7.215, -4.5, 2, 50.965, 53.5, 12.2)
+STEP 1 True STL closed True
+base pcb 0.0 0.0
+base usb 0.0 1.17048
+base dc 0.0 0.9
+base screws 0.0 0.0
+lid volume removed 6.20463 bbox BoundBox (-7.215, -4.5, 7.1, 50.965, 53.5, 18)
+STEP 1 True STL closed True
+lid pcb 0.0 0.0
+lid usb 0.0 0.4
+lid dc 0.0 0.25
+lid screws 0.0 0.0
+halves 0.0
+section X Z 7.575 4.49 [(51.35, 53.5)]
+section X Z 7.575 4.7 [(51.35, 52.35)]
+section X Z 0.8 8.76 [(49.0, 50.224), (51.35, 52.35)]
+section X Z 2.4 8.76 [(51.35, 52.35)]
+section X Z 13 8.76 [(51.35, 52.35)]
+section X Z 14.4 8.76 [(51.35, 52.35)]
+section X Z 7.575 11 [(51.35, 52.35)]
+section X Z 7.575 12.95 [(51.35, 52.35)]
+section X Z 15.4 9 [(51.35, 53.5)]
+section X Z 16 9 [(51.35, 53.5)]
