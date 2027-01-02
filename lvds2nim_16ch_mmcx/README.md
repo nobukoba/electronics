@@ -1,5 +1,7 @@
 # 16CH LVDS to Fast NIM
 
+**[最新の Stock H / R10 と別PCへの引き継ぎ手順](handoff/README.md)**　以下は旧版 Stock F の資料です。
+
 基板 Rev L-F（Stock F）と背面の電源端子周りを改良したケース R2。試作用設計で、実機未評価です。
 
 ![背面の34ピン入力、USB-C、DCジャック](rear.png)
